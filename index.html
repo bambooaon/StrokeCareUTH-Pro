@@ -1,0 +1,2216 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="StrokePharm Pro" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>StrokePharm Pro — คู่มือเภสัชวิทยาโรคหลอดเลือดสมองครบวงจร</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    html, body {
+      font-family: 'Inter', 'Sarabun', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      touch-action: manipulation;
+    }
+    * { -webkit-tap-highlight-color: transparent; }
+    .safe-top {
+      padding-top: max(0.75rem, env(safe-area-inset-top));
+      padding-left: max(0.75rem, env(safe-area-inset-left));
+      padding-right: max(0.75rem, env(safe-area-inset-right));
+    }
+    .safe-x {
+      padding-left: max(0.75rem, env(safe-area-inset-left));
+      padding-right: max(0.75rem, env(safe-area-inset-right));
+    }
+    .safe-bottom {
+      padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+    }
+    .tab-scroll {
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+    }
+    .tab-scroll::-webkit-scrollbar { display: none; }
+    .tab-btn { scroll-snap-align: start; min-height: 40px; }
+    input[type="number"], input[type="text"], select {
+      font-size: 16px;
+    }
+    @media (min-width: 640px) {
+      input[type="number"], input[type="text"], select {
+        font-size: 0.875rem;
+      }
+    }
+    .card-hover { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+    .card-hover:hover { transform: translateY(-1px); box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08); }
+    .badge-cor1 { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .badge-cor2a { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+    .badge-cor2b { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .badge-cor3h { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .badge-cor3nb { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+  </style>
+</head>
+<body class="min-h-[100dvh] flex flex-col">
+
+  <!-- Top Clinical Header (All 8 Tabs Always Visible in One View — iPhone / Android / iPad / Desktop) -->
+  <header class="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white shadow-lg sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto safe-top pb-2 sm:px-6 sm:py-3">
+      <div class="flex items-center justify-between gap-2 sm:gap-3">
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center shadow-md shrink-0">
+            <i data-lucide="brain" class="w-4 h-4 sm:w-5 sm:h-5 text-white"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+              <h1 class="text-sm sm:text-lg font-extrabold tracking-tight truncate">StrokePharm Pro</h1>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200 border border-cyan-400/30 whitespace-nowrap">AHA/ASA 2026</span>
+            </div>
+            <p class="hidden sm:block text-xs text-slate-300 truncate">เภสัชวิทยาโรคหลอดเลือดสมอง ปรับขนาดยา &amp; ภาวะฉุกเฉิน</p>
+          </div>
+        </div>
+
+        <!-- Color Legend Quick Pills -->
+        <div class="flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs shrink-0">
+          <span class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 flex items-center gap-1"><span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-400"></span><span class="hidden md:inline">แนะนำ/</span>ปลอดภัย</span>
+          <span class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30 flex items-center gap-1"><span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-400"></span>ระวัง</span>
+          <span class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/30 flex items-center gap-1"><span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-rose-400"></span>ห้ามใช้</span>
+        </div>
+      </div>
+
+      <!-- Always-Visible Single-View 8-Tab Grid (4x2 Mobile/iPad Portrait, 8x1 iPad Landscape/Desktop) -->
+      <nav id="main-tabs" class="mt-2 sm:mt-2.5 grid grid-cols-4 xl:grid-cols-8 gap-1 sm:gap-1.5" aria-label="หัวข้อคลินิก"></nav>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto safe-x sm:px-6 py-4 sm:py-6">
+    <div id="app-content"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-8 pt-5 safe-x safe-bottom text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p class="flex items-center gap-1.5 justify-center">
+        <i data-lucide="shield-check" class="w-4 h-4 text-blue-600"></i>
+        อ้างอิง: 2026 AHA/ASA Acute Ischemic Stroke Guideline, 2021 AHA/ASA Secondary Prevention, CHANCE/POINT/THALES/CSPS.com, 2025 DOAC Clinical Guidance
+      </p>
+      <p class="text-slate-400">เพื่อช่วยตัดสินใจทางคลินิก — โปรดตรวจสอบร่วมกับบริบทผู้ป่วยและแนวทางโรงพยาบาล</p>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // STATE & CLINICAL DATASETS (100% Grounded in Verified Guidelines)
+    // =========================================================================
+    const state = {
+      activeTab: 'acute',
+      weightKg: 65,
+      daptFilter: 'all',
+      evidenceFilter: 'all',
+      opdScenario: 'minor_ncis',
+      oacTiming: 'minor',
+      crcl: { age: 72, weight: 62, scr: 1.4, sex: 'M', childPugh: 'A' },
+      ddi: { primary: 'apixaban', comed: 'phenytoin', search: '' },
+      comorbidFilter: 'all',
+      mobileMenuOpen: false
+    };
+
+    const TABS = [
+      { id: 'acute', shortLabel: 'Acute 4.5h', label: 'Acute 4.5h & DAPT', icon: 'zap', iconActive: 'text-blue-600', iconIdle: 'text-cyan-300' },
+      { id: 'evidence', shortLabel: 'COR / LOE', label: 'COR/LOE & Risk', icon: 'award', iconActive: 'text-emerald-600', iconIdle: 'text-emerald-300' },
+      { id: 'emergency', shortLabel: 'ฉุกเฉิน/ผสมยา', label: 'ฉุกเฉิน & ผสมยา', icon: 'siren', iconActive: 'text-rose-600', iconIdle: 'text-rose-300' },
+      { id: 'opd', shortLabel: 'OPD ปรับยา', label: 'OPD Case & ปรับยา', icon: 'stethoscope', iconActive: 'text-indigo-600', iconIdle: 'text-indigo-300' },
+      { id: 'organ', shortLabel: 'ไต & ตับ', label: 'AKI / CKD & ตับ', icon: 'activity', iconActive: 'text-amber-600', iconIdle: 'text-amber-300' },
+      { id: 'pregnancy', shortLabel: 'ตั้งครรภ์/นม', label: 'ตั้งครรภ์ & ให้นม', icon: 'baby', iconActive: 'text-pink-600', iconIdle: 'text-pink-300' },
+      { id: 'ddi', shortLabel: 'เช็ค DDI', label: 'เช็ค Drug Interaction', icon: 'git-compare-arrows', iconActive: 'text-purple-600', iconIdle: 'text-purple-300' },
+      { id: 'comorbid', shortLabel: 'โรคร่วม', label: 'โรคร่วมที่ต้องระวัง', icon: 'heart-pulse', iconActive: 'text-teal-600', iconIdle: 'text-teal-300' }
+    ];
+
+    const DAPT_REGIMENS = [
+      {
+        id: 'asa-clopi-21',
+        category: 'minor',
+        title: 'ASA + Clopidogrel (ระยะสั้น 21 วัน)',
+        trial: 'CHANCE / POINT Trial',
+        cor: 'Class I',
+        corClass: 'badge-cor1',
+        loe: 'LOE A',
+        border: 'border-emerald-300 bg-emerald-50/40',
+        icon: 'check-circle-2',
+        iconColor: 'text-emerald-600',
+        indication: 'Minor non-cardioembolic AIS (NIHSS ≤ 3–5) หรือ High-risk TIA (ABCD2 ≥ 4) ที่ไม่ได้รับ IV Thrombolysis และเริ่มยาได้ภายใน 24 ชม.',
+        regimen: 'Loading: Clopidogrel 300–600 mg + ASA 160–325 mg วันแรก → ต่อด้วย Clopidogrel 75 mg + ASA 81–100 mg วันละครั้ง นาน 21 วัน',
+        nextStep: 'ครบ 21 วัน ลดเหลือยาเดี่ยว (SAPT: Clopidogrel 75 mg หรือ ASA 81–100 mg) เพื่อลดความเสี่ยง Major Bleeding',
+        caution: 'ระวัง CYP2C19 poor metabolizer (พบมากในชาวเอเชีย) และหลีกเลี่ยง Omeprazole/Esomeprazole ร่วมกับ Clopidogrel'
+      },
+      {
+        id: 'asa-clopi-90',
+        category: 'icas',
+        title: 'ASA + Clopidogrel (Plavix) × 90 วัน (Severe ICAS)',
+        trial: 'SAMMPRIS Trial (Aggressive Medical Management)',
+        cor: 'Class IIa',
+        corClass: 'badge-cor2a',
+        loe: 'LOE B-NR',
+        border: 'border-blue-300 bg-blue-50/40',
+        icon: 'shield-alert',
+        iconColor: 'text-blue-600',
+        indication: 'Recent Non-disabling Stroke หรือ TIA ภายใน 30 วัน ที่มีสาเหตุจากหลอดเลือดสมองใหญ่ตีบแคบรุนแรง 70%–99% (Severe ICAS)',
+        criteria: [
+          '<strong>อายุ:</strong> 30–80 ปี และมีระดับความพิการ <strong>mRS ≤ 3</strong>',
+          '<strong>ระยะเวลา:</strong> เกิด Non-disabling Ischemic Stroke หรือ TIA <strong>ภายใน 30 วัน</strong>',
+          '<strong>ตำแหน่ง &amp; ความตีบ:</strong> ตีบแคบ <strong>70%–99%</strong> ของ Major Intracranial Artery (<strong>MCA, Intracranial ICA, Vertebral หรือ Basilar artery</strong>; เส้นผ่านศูนย์กลาง 2.0–4.5 mm)',
+          '<strong>เกณฑ์คัดออก (Exclusion):</strong> ไม่มีข้อบ่งชี้ใช้ Anticoagulant (เช่น AF), ไม่มี Large infarct &gt;5 cm ที่เสี่ยงเลือดออก, ไม่มี Hemorrhagic transformation ใน 14–30 วัน, ไม่ได้ IVT ใน 24 ชม., ไม่มีแผนผ่าตัดใหญ่ใน 90 วัน'
+        ],
+        regimen: '<strong>DAPT 90 วันแรก:</strong> Aspirin (ASA) <strong>325 mg OD</strong> + Clopidogrel (Plavix) <strong>75 mg OD</strong> นาน <strong>90 วัน</strong> <em>(หมายเหตุ: CASSISS trial ในเอเชียใช้ ASA 100 mg + Clopidogrel 75 mg × 90 วัน)</em><br/><strong>การคุมปัจจัยเสี่ยงเข้มงวด (AMT):</strong> เป้าหมาย <strong>SBP &lt; 140 mmHg</strong> (<strong>&lt; 130 mmHg</strong> หากเป็น DM), High-intensity Statin ให้ <strong>LDL-C &lt; 70 mg/dL</strong>, คุม HbA1c และปรับพฤติกรรม',
+        nextStep: 'ครบ 90 วัน ลดเหลือ <strong>Aspirin 325 mg/วัน</strong> (หรือ 81–325 mg/วัน) ตลอดไป พร้อมเสริม PPI (Pantoprazole/Rabeprazole) ช่วงได้ DAPT',
+        caution: 'ห้ามใช้ Warfarin แทน Antiplatelet ใน ICAS (WASID Trial พบเลือดออกสูงกว่าโดยไม่ดีกว่า ASA) และหลีกเลี่ยง Omeprazole/Esomeprazole ร่วมกับ Plavix'
+      },
+      {
+        id: 'asa-tica-30',
+        category: 'minor',
+        title: 'ASA + Ticagrelor (ระยะสั้น 30 วัน)',
+        trial: 'THALES Trial',
+        cor: 'Class IIb',
+        corClass: 'badge-cor2b',
+        loe: 'LOE B-R',
+        border: 'border-amber-300 bg-amber-50/40',
+        icon: 'alert-triangle',
+        iconColor: 'text-amber-600',
+        indication: 'Minor stroke (NIHSS ≤ 5) หรือ High-risk TIA ภายใน 24 ชม. โดยเฉพาะรายที่มี Ipsilateral >30% ICAS หรือสงสัยดื้อ Clopidogrel (CYP2C19 LOF)',
+        regimen: 'Loading: Ticagrelor 180 mg + ASA 300–325 mg → ต่อด้วย Ticagrelor 90 mg วันละ 2 ครั้ง + ASA 75–100 mg วันละครั้ง นาน 30 วัน',
+        nextStep: 'ครบ 30 วัน ลดเหลือยาเดี่ยว (SAPT)',
+        caution: 'ความเสี่ยง Severe Bleeding และ ICH สูงกว่า ASA เดี่ยว และพบอาการเหนื่อย (Dyspnea) / Bradyarrhythmia ได้ ห้ามใช้ร่วมกับ ASA > 100 mg/วัน'
+      },
+      {
+        id: 'cilo-dapt',
+        category: 'longterm',
+        title: 'Cilostazol + ASA หรือ Clopidogrel (Plavix) ระยะยาว',
+        trial: 'CSPS.com Trial (Lancet Neurol — ข้อมูลเด่นในเอเชีย)',
+        cor: 'Class IIb',
+        corClass: 'badge-cor2b',
+        loe: 'LOE B-R',
+        border: 'border-teal-300 bg-teal-50/40',
+        icon: 'heart-handshake',
+        iconColor: 'text-teal-600',
+        indication: 'ผู้ป่วย Non-cardioembolic Ischemic Stroke ความเสี่ยงสูง (ยืนยันรอยโรคด้วย MRI) ที่กำลังได้รับ ASA หรือ Clopidogrel เดี่ยวอยู่',
+        criteria: [
+          '<strong>อายุ &amp; ระยะเวลา:</strong> อายุ <strong>20–85 ปี</strong> เริ่มยาได้ตั้งแต่ <strong>8–180 วัน</strong> หลังเกิดอาการ <em>(Subanalysis ยืนยันว่าเริ่มช่วง <strong>15–180 วัน</strong> ได้ผลลด Stroke ซ้ำชัดเจนที่สุดโดยไม่เพิ่มเลือดออก)</em>',
+          '<strong>ต้องเข้าเกณฑ์ High-Risk อย่างน้อย 1 ใน 3 ข้อ:</strong><br/>① หลอดเลือดสมองในกะโหลกศีรษะตีบ <strong>≥ 50%</strong> (ถึงระดับ A2, M2, P2)<br/>② หลอดเลือดเลี้ยงสมองนอกกะโหลกศีรษะตีบ <strong>≥ 50%</strong> (CCA, ICA, Vertebral, Brachiocephalic หรือ Subclavian)<br/>③ มีปัจจัยเสี่ยง <strong>≥ 2 ข้อ</strong> จาก 8 ข้อ: <strong>อายุ ≥65 ปี, HTN, DM, CKD, PAD, เคยเป็น Stroke มาก่อน, IHD, สูบบุหรี่ปัจจุบัน</strong>',
+          '<strong>เกณฑ์คัดออก (Exclusion):</strong> <strong>ภาวะหัวใจล้มเหลว (CHF) ทุกระดับ / Uncontrolled Angina</strong>, เกล็ดเลือดต่ำ (Plt ≤ 100,000/mm³), ตับ/ไตวายรุนแรง, ตั้งครรภ์/ให้นมบุตร, มะเร็งที่ต้องรักษา, แผลในกระเพาะอาหารที่กำลังเป็นอยู่ (กรณีใช้ ASA)'
+        ],
+        regimen: '<strong>Cilostazol:</strong> <strong>100 mg วันละ 2 ครั้ง (200 mg/วัน)</strong> กินก่อนอาหาร 30 นาที หรือหลังอาหาร 2 ชม.<br/>• <em>เทคนิค Step-up ลดปวดศีรษะ/ใจสั่น:</em> เริ่ม <strong>50 mg BID</strong> (หรือ 100 mg OD) แล้วปรับเป็น <strong>100 mg BID ภายใน 15 วัน</strong><br/><strong>ร่วมกับยาพื้น (เลือก 1 ชนิด):</strong> <strong>Aspirin (ASA) 81–100 mg OD</strong> <em>หรือ</em> <strong>Clopidogrel (Plavix) 75 mg OD</strong> <em>(ใน CSPS.com ใช้ Clopidogrel 50–75 mg OD)</em>',
+        nextStep: 'ให้ต่อเนื่องระยะยาว (<strong>≥ 1 ปี</strong>; ในการศึกษาติดตาม 0.5–3.5 ปี) ช่วยลด Recurrent Ischemic Stroke อย่างมีนัยสำคัญโดยไม่เพิ่ม Severe/Life-threatening Bleeding (GUSTO)',
+        caution: 'ห้ามใช้เด็ดขาดใน Heart Failure ทุกระดับ (Black-box warning) ระวังอาการปวดศีรษะ ใจสั่น ชีพจรเร็ว และต้องลด Cilostazol เหลือ 50 mg BID หากใช้ร่วมกับ CYP2C19/CYP3A4 inhibitors (เช่น Omeprazole, Diltiazem)'
+      },
+      {
+        id: 'triple-harm',
+        category: 'harm',
+        title: 'Triple Antiplatelet หรือ DAPT ASA+Clopidogrel ระยะยาว (2–3 ปี)',
+        trial: 'TARDIS / MATCH / SPS3',
+        cor: 'Class III: Harm',
+        corClass: 'badge-cor3h',
+        loe: 'LOE A / B-R',
+        border: 'border-rose-300 bg-rose-50/50',
+        icon: 'ban',
+        iconColor: 'text-rose-600',
+        indication: 'ไม่แนะนำใน Non-cardioembolic stroke ทั่วไป (Triple: ASA+Clopidogrel+Dipyridamole หรือ DAPT ระยะยาว >90 วันโดยไม่มีข้อบ่งชี้เฉพาะ)',
+        regimen: 'ห้ามสั่งใช้เป็น Routine Long-term Secondary Prevention',
+        nextStep: 'เปลี่ยนกลับเป็น SAPT (ASA หรือ Clopidogrel) หรือพิจารณา Cilostazol-based DAPT ในกลุ่มเสี่ยงสูงแทน',
+        caution: 'เพิ่มความเสี่ยง Major Bleeding และ Intracranial Hemorrhage อย่างมีนัยสำคัญ (Adjusted cOR 2.54 ใน TARDIS) โดยไม่ลดอัตราการตีบซ้ำ'
+      }
+    ];
+
+    const EVIDENCE_ROWS = [
+      {
+        group: 'thrombolytic',
+        drug: 'Alteplase (0.9 mg/kg) หรือ Tenecteplase (0.25 mg/kg)',
+        scenario: 'AIS ภายใน 4.5 ชม. จากเวลาที่ปกติครั้งสุดท้าย (ไม่มีข้อห้าม)',
+        cor: 'Class I',
+        corClass: 'badge-cor1',
+        loe: 'LOE A',
+        benefit: 'เพิ่มโอกาสฟื้นตัวทางระบบประสาทอย่างชัดเจน (2026 AHA/ASA แนะนำทั้ง TNK และ Alteplase เทียบเท่ากัน; TNK ฉีด bolus ครั้งเดียวสะดวกกว่า)',
+        risk: 'Symptomatic ICH (~2–6%), Angioedema (พบบ่อยขึ้นถ้าได้ ACEi), ต้องคุม BP <185/110 ก่อนให้ และ <180/105 ตลอด 24 ชม.'
+      },
+      {
+        group: 'thrombolytic',
+        drug: 'Extended-Window IV Thrombolysis (4.5–9 ชม. / Wake-up)',
+        scenario: 'มี Salvageable penumbra จาก Perfusion imaging หรือ DWI-FLAIR mismatch',
+        cor: 'Class IIa',
+        corClass: 'badge-cor2a',
+        loe: 'LOE B-R',
+        benefit: 'ขยายโอกาสเปิดหลอดเลือดในผู้ป่วยที่มาช้ากว่า 4.5 ชม. หรือตื่นมาพบอาการ',
+        risk: 'ต้องอาศัย Automated perfusion/MRI คัดเลือกผู้ป่วยอย่างแม่นยำ เพื่อไม่ให้เพิ่มความเสี่ยงเลือดออกในสมอง'
+      },
+      {
+        group: 'doac',
+        drug: 'DOACs (Apixaban, Dabigatran, Rivaroxaban, Edoxaban)',
+        scenario: 'Non-valvular Atrial Fibrillation (NVAF) สำหรับป้องกัน Stroke ซ้ำ',
+        cor: 'Class I',
+        corClass: 'badge-cor1',
+        loe: 'LOE A',
+        benefit: 'ประสิทธิภาพป้องกัน Ischemic stroke เทียบเท่าหรือดีกว่า Warfarin, ลด ICH ได้ชัดเจน, ขนาดยาคงที่ ไม่ต้องเจาะ INR, ปฏิกิริยากับอาหารน้อย',
+        risk: 'ต้องปรับตาม CrCl (Cockcroft-Gault), ห้ามใช้ใน Mechanical Valve / Mod-Severe MS / Child-Pugh C / ตั้งครรภ์, ยาต้านฤทธิ์ราคาสูง'
+      },
+      {
+        group: 'warfarin',
+        drug: 'Warfarin (Target INR 2.0–3.0; Mechanical Mitral 2.5–3.5)',
+        scenario: 'Mechanical Heart Valve, Moderate-to-Severe Mitral Stenosis, Triple-positive APS, หรือ ESRD ที่ไม่เหมาะกับ DOAC',
+        cor: 'Class I',
+        corClass: 'badge-cor1',
+        loe: 'LOE A / B',
+        benefit: 'เป็นยาหลักเพียงกลุ่มเดียวที่ได้ผลและปลอดภัยใน Mechanical valve / Valvular AF / APS; มียาต้านฤทธิ์แพร่หลาย (Vitamin K + 4F-PCC/FFP)',
+        risk: 'ความเสี่ยง ICH สูงกว่า DOAC, ดัชนีการรักษาแคบ ต้องติดตาม INR สม่ำเสมอ, Drug & Food interaction (Vitamin K) สูงมาก, ห้ามใช้ในตั้งครรภ์ (สัปดาห์ 6–12)'
+      },
+      {
+        group: 'antiplatelet',
+        drug: 'Aspirin 160–325 mg (Acute) → SAPT (ASA 81–100 / Clopidogrel 75 mg)',
+        scenario: 'Non-cardioembolic AIS ทุกราย (ให้ภายใน 24–48 ชม. หรือหลัง IVT 24 ชม. เมื่อ CT ไม่พบเลือดออก)',
+        cor: 'Class I',
+        corClass: 'badge-cor1',
+        loe: 'LOE A',
+        benefit: 'ลดการเกิด Stroke ซ้ำและอัตราการตายระยะสั้นและระยะยาว ราคาถูก เข้าถึงง่าย',
+        risk: 'GI bleeding / Peptic ulcer (ควรเสริม PPI ในกลุ่มเสี่ยง), ห้ามให้ภายใน 24 ชม. หลัง IV Thrombolysis'
+      },
+      {
+        group: 'antiplatelet',
+        drug: 'Short-term DAPT (ASA + Clopidogrel × 21 วัน)',
+        scenario: 'Minor non-cardioembolic stroke (NIHSS ≤ 3–5) หรือ High-risk TIA ภายใน 24 ชม.',
+        cor: 'Class I',
+        corClass: 'badge-cor1',
+        loe: 'LOE A',
+        benefit: 'ลดการเกิด Recurrent ischemic stroke ใน 90 วันได้อย่างมีนัยสำคัญเมื่อเริ่มเร็วภายใน 24 ชม.',
+        risk: 'หากให้นานเกิน 21–90 วันโดยไม่มีข้อบ่งชี้เฉพาะ ความเสี่ยง Major bleeding จะแซงประโยชน์'
+      },
+      {
+        group: 'doac',
+        drug: 'DOACs ใน Mechanical Heart Valve หรือ Moderate-Severe MS',
+        scenario: 'ผู้ป่วยลิ้นหัวใจเทียมชนิดโลหะ หรือลิ้นหัวใจไมทรัลตีบปานกลาง-รุนแรง',
+        cor: 'Class III: Harm',
+        corClass: 'badge-cor3h',
+        loe: 'LOE B-R',
+        benefit: 'ไม่มีประโยชน์เหนือ Warfarin',
+        risk: 'เพิ่มทั้งภาวะลิ่มเลือดอุดตัน (Thromboembolism) และเลือดออก (RE-ALIGN / INVICTUS) — ห้ามใช้เด็ดขาด'
+      }
+    ];
+
+    const OPD_SCENARIOS = {
+      minor_ncis: {
+        title: '1. Non-cardioembolic Minor Stroke / High-risk TIA (ไม่มี AF)',
+        badge: 'พบมากที่สุดใน OPD',
+        color: 'emerald',
+        firstLine: 'DAPT: ASA 81–100 mg + Clopidogrel 75 mg OD นาน 21 วัน → จากนั้นลดเหลือ SAPT (Clopidogrel 75 mg OD หรือ ASA 81–100 mg OD) ตลอดชีวิต',
+        adjust: 'หากแพ้ ASA → ใช้ Clopidogrel 75 mg OD เดี่ยว (Class IIa) | หากสงสัย CYP2C19 LOF / ดื้อ Clopidogrel → พิจารณา Ticagrelor 90 mg BID + ASA × 30 วัน แล้วปรับต่อ',
+        bp: 'เป้าหมาย BP < 130/80 mmHg (เริ่มยาลดความดันหลังพ้นระยะเฉียบพลัน >72 ชม. ด้วย ACEi/ARB, Thiazide, หรือ CCB)',
+        statin: 'High-Intensity Statin (Atorvastatin 40–80 mg หรือ Rosuvastatin 20–40 mg) เป้าหมาย LDL-C < 70 mg/dL (หรือ < 55 mg/dL หากความเสี่ยงสูงมาก)',
+        gi: 'เสริม PPI (แนะนำ Pantoprazole หรือ Rabeprazole หากใช้ร่วมกับ Clopidogrel; หลีกเลี่ยง Omeprazole/Esomeprazole)'
+      },
+      icas_severe: {
+        title: '2. Severe Intracranial Atherosclerosis (ICAS 70–99% / CSPS.com)',
+        badge: 'SAMMPRIS & CSPS.com',
+        color: 'blue',
+        firstLine: '• <strong>SAMMPRIS (ตีบ 70–99% ภายใน 30 วัน, mRS ≤3):</strong> ASA 325 mg OD + Clopidogrel 75 mg OD นาน <strong>90 วัน</strong> (Class IIa) → จากนั้น SAPT (ASA 81–325 mg OD)<br/>• <strong>CSPS.com (ตีบ ≥50% หรือ ≥2 ปัจจัยเสี่ยง, 15–180 วัน):</strong> Cilostazol 100 mg BID (เริ่ม 50 mg BID แล้วปรับใน 15 วัน) + ASA 81–100 mg OD หรือ Clopidogrel 75 mg OD ต่อเนื่อง ≥1 ปี (เฉพาะรายที่ไม่มี Heart Failure)',
+        adjust: 'ห้ามใช้ Warfarin แทน Antiplatelet ใน ICAS (Class III) และหากใช้ Cilostazol ร่วมกับ CYP2C19/3A4 inhibitor ให้ลดขนาด Cilostazol เหลือ 50 mg BID',
+        bp: 'ตามเกณฑ์ SAMMPRIS: คุม <strong>SBP &lt; 140 mmHg</strong> (หรือ <strong>&lt; 130 mmHg</strong> หากเป็นเบาหวาน) โดยค่อยๆ ปรับลงหลังพ้นระยะเฉียบพลันเพื่อไม่ให้เกิด hypoperfusion',
+        statin: 'High-Intensity Statin (เช่น Rosuvastatin 20–40 mg หรือ Atorvastatin 40–80 mg) + Ezetimibe หากจำเป็น เป้าหมาย <strong>LDL-C &lt; 70 mg/dL</strong>',
+        gi: 'เสริม PPI (แนะนำ Pantoprazole หรือ Rabeprazole เท่านั้นเมื่อใช้ร่วมกับ Plavix/Cilostazol) ตลอดช่วง DAPT'
+      },
+      nvaf: {
+        title: '3. Cardioembolic Stroke จาก Non-Valvular AF (NVAF)',
+        badge: 'DOAC First-Line',
+        color: 'indigo',
+        firstLine: 'เลือก DOACs เป็นอันดับแรกเหนือ Warfarin (Class I, LOE A): Apixaban 5 mg BID, Rivaroxaban 20 mg OD (พร้อมอาหาร), Dabigatran 150 mg BID, หรือ Edoxaban 60 mg OD (ปรับขนาดตาม CrCl/อายุ/น้ำหนัก)',
+        adjust: 'เวลาเริ่ม Anticoagulant หลัง AIS (แนวทาง ELAN / 1-3-6-12 rule): TIA/Minor stroke เริ่มภายใน 1–2 วัน, Moderate 3–4 วัน, Severe/Large infarct 6–7+ วัน (หลัง CT ยืนยันไม่มี Hemorrhagic transformation)',
+        bp: 'คุม BP < 130/80 mmHg อย่างสม่ำเสมอ เพื่อลดความเสี่ยง ICH จากยาละลายลิ่มเลือด (HAS-BLED)',
+        statin: 'ให้ Statin ตามความเสี่ยง ASCVD ร่วม (High-intensity หากมี Atherosclerosis ร่วมด้วย)',
+        gi: 'หยุด Antiplatelet เมื่อเริ่ม DOAC ยกเว้นมีข้อบ่งชี้ Acute Coronary Syndrome/PCI ล่าสุด; เสริม PPI หากมีประวัติแผลในกระเพาะหรืออายุ >75 ปี'
+      },
+      valvular_aps: {
+        title: '4. Mechanical Heart Valve / Mod-Severe MS / APS',
+        badge: 'Warfarin เท่านั้น',
+        color: 'rose',
+        firstLine: 'Warfarin เท่านั้น (ห้ามใช้ DOACs เด็ดขาด — Class III: Harm)',
+        adjust: 'Target INR: Valvular AF / APS / Mechanical Aortic = 2.0–3.0 | Mechanical Mitral Valve = 2.5–3.5 | ติดตาม INR ทุก 1–4 สัปดาห์จนคงที่ (TTR ≥ 65–70%)',
+        bp: 'คุม BP < 130/80 mmHg และสอนผู้ป่วยสังเกตอาการเลือดออกผิดปกติ (จ้ำเลือด ปัสสาวะแดง อุจจาระดำ)',
+        statin: 'ให้ Statin ตามข้อบ่งชี้ ASCVD (ระวัง Simvastatin/Atorvastatin อาจเพิ่ม INR เล็กน้อยช่วงเริ่มยา ควรเช็ค INR ซ้ำ)',
+        gi: 'ให้คำแนะนำอาหารที่มีวิตามิน K คงที่ (ผักใบเขียวกินได้แต่ให้ปริมาณสม่ำเสมอ ไม่ต้องงดขาด) และเช็คสมุนไพร/ยาแก้ปวดทุกครั้ง'
+      },
+      recurrent_asa: {
+        title: '5. ผู้ป่วย Stroke ซ้ำขณะกิน Aspirin อยู่แล้ว (Breakthrough Stroke)',
+        badge: 'ทบทวนสาเหตุ + เปลี่ยนยา',
+        color: 'amber',
+        firstLine: '1) ตรวจหาสาเหตุซ่อนเร้นก่อนเสมอ: Paroxysmal AF (Holter/ECG), Carotid/ICAS stenosis, Medication non-adherence, NSAID interaction (Ibuprofen บัง ASA)',
+        adjust: '2) หากยืนยัน Non-cardioembolic และกินยาครบ: พิจารณาเปลี่ยนเป็น Clopidogrel 75 mg OD หรือให้ Short-term DAPT (ASA+Clopidogrel 21 วัน หรือ ASA+Ticagrelor 30 วัน) หรือเพิ่ม Cilostazol 100 mg BID (ถ้าไม่มี HF)',
+        bp: 'ตรวจสอบ Home BP / 24h ABPM เพื่อคุมความดันให้ได้เป้าหมาย < 130/80 mmHg',
+        statin: 'ปรับเพิ่มเป็น High-Intensity Statin + Ezetimibe (เป้าหมาย LDL < 55 mg/dL) และคุม HbA1c < 7%',
+        gi: 'ทบทวนการใช้ NSAIDs/สเตียรอยด์ และให้ PPI หากปรับเป็น DAPT'
+      }
+    };
+
+    const OAC_TIMING_DATA = {
+      tia: {
+        label: 'TIA (ไม่มีรอยโรคใหม่)',
+        short: 'TIA',
+        color: 'emerald',
+        imaging: 'CT/MRI ไม่พบ Acute ischemic lesion และไม่มีเลือดออกในสมอง',
+        nihss: 'อาการหายสนิท (NIHSS 0)',
+        elan: 'เริ่ม DOAC ได้ทันที (ภายใน 24 ชม.) หลัง CT/MRI ตัดภาวะเลือดออก',
+        ehra: 'Day 1 (เริ่มได้ตั้งแต่วันแรกหลังตัดภาวะเลือดออก)',
+        repeatCt: 'ไม่ต้องทำ Repeat CT หากอาการหายสนิทและ CT แรกปกติ',
+        pearl: 'หากได้รับ Aspirin ไปแล้ว ให้หยุด Aspirin ทันทีที่เริ่ม DOAC (ไม่จำเป็นต้องให้คู่กัน)'
+      },
+      minor: {
+        label: 'Minor Infarct (ขนาดเล็ก ≤ 1.5 cm)',
+        short: 'Minor (≤1.5 cm)',
+        color: 'emerald',
+        imaging: 'รอยโรคขนาด ≤ 1.5 cm ใน Anterior หรือ Posterior circulation (รวมถึง Multiple tiny spots / Embolic shower ที่แต่ละจุด ≤ 1.5 cm)',
+        nihss: 'อาการเล็กน้อย (มักพบ NIHSS 1–5 หรือ < 8)',
+        elan: 'เริ่ม DOAC ภายใน 48 ชั่วโมง (Early arm — กลุ่มเปรียบเทียบเดิมคือ วันที่ 3–4)',
+        ehra: 'Day 3 (วันที่ 3 หลังเกิดอาการ)',
+        repeatCt: 'หากได้ IVT/EVT ให้รอครบ 24 ชม. และทำ Follow-up CT ยืนยันไม่มีเลือดออกก่อนเริ่มยา',
+        pearl: 'ใน ELAN Trial (NEJM 2023) Minor stroke คิดเป็น 37% ของผู้ป่วยทั้งหมด การเริ่มภายใน 48 ชม. ไม่เพิ่ม sICH (พบ sICH เพียง 0.2%)'
+      },
+      moderate: {
+        label: 'Moderate Infarct (ขนาดกลาง)',
+        short: 'Moderate',
+        color: 'blue',
+        imaging: 'รอยโรคใน Cortical superficial branch ของ MCA / ACA / PCA หรือ Internal border zone (หรือมี Minor lesions 2 จุดรวมกัน)',
+        nihss: 'อาการปานกลาง (มักพบ NIHSS 6–15)',
+        elan: 'เริ่ม DOAC ภายใน 48 ชั่วโมง (Early arm — กลุ่มเปรียบเทียบเดิมคือ วันที่ 6–7)',
+        ehra: 'Day 6 (วันที่ 6 หลังเกิดอาการ)',
+        repeatCt: 'แนะนำทำ Repeat CT/MRI ก่อนเริ่มยาเพื่อยืนยันว่าไม่มี Parenchymal Hematoma (PH1/PH2)',
+        pearl: 'จุดเปลี่ยนสำคัญของ ELAN: เดิมต้องรอถึงวันที่ 6 (1-3-6-12 rule) แต่ ELAN แสดงให้เห็นว่าสามารถเริ่ม DOAC เร็วภายใน 48 ชม. ได้อย่างปลอดภัยหากไม่มี PH'
+      },
+      major: {
+        label: 'Major Infarct (ขนาดใหญ่ / Brainstem-Cerebellum ≥ 1.5 cm)',
+        short: 'Major (Large)',
+        color: 'amber',
+        imaging: 'รอยโรคครอบคลุม Complete vascular territory (MCA/ACA/PCA) หรือมี ≥ 2 Moderate lesions หรือรอยโรคที่ Brainstem / Cerebellum ขนาด ≥ 1.5 cm',
+        nihss: 'อาการรุนแรง (มักพบ NIHSS ≥ 16)',
+        elan: 'เริ่ม DOAC วันที่ 6–7 (Early arm — กลุ่มเปรียบเทียบเดิมคือ วันที่ 12–14)',
+        ehra: 'Day 12 ถึง Day 14 (วันที่ 12–14 หลังเกิดอาการ)',
+        repeatCt: 'จำเป็นต้องทำ Repeat CT Brain ก่อนเริ่มยาทุกครั้ง เพื่อตัด Hemorrhagic transformation (PH1/PH2) และ Mass effect',
+        pearl: 'ระหว่างรอเริ่ม DOAC ให้ Aspirin 81–325 mg OD ชั่วคราวได้ (ห้าม Bridge ด้วย Heparin/LMWH เพราะเพิ่ม ICH) และคุม BP ให้เหมาะสมก่อนเริ่มยา'
+      },
+      ht: {
+        label: 'มีเลือดออกแทรกในเนื้อสมองตาย (Hemorrhagic Transformation)',
+        short: 'มีเลือดออก (HT)',
+        color: 'rose',
+        imaging: 'แยกตาม ECASS: HI1–HI2 (Petechial ไม่มี Mass effect) vs PH1–PH2 (Confluent Parenchymal Hematoma มีก้อนเลือด/กดเบียด)',
+        nihss: 'ขึ้นกับขนาดก้อนเลือดและอาการทางระบบประสาทที่เปลี่ยนแปลง',
+        elan: 'HI1–HI2 (ไม่มีอาการ): พิจารณาประเมินซ้ำที่ 7–10 วัน • PH1–PH2: คัดออกจาก ELAN (ห้ามเริ่มเร็ว!)',
+        ehra: 'PH1–PH2: ชะลออย่างน้อย 14–21 วัน (ถึง ≥ 4 สัปดาห์หากเป็นก้อนเลือดใหญ่/Symptomatic ICH)',
+        repeatCt: 'ต้องทำ Serial CT Brain ยืนยันว่าก้อนเลือดหยุดขยายตัว/ยุบลง และอาการคงที่ก่อนเริ่มยา',
+        pearl: 'ประเมินร่วมกับแพทย์ระบบประสาท/ศัลยแพทย์ หากความเสี่ยงเลือดออกสูงมาก (เช่น Multiple microbleeds / Probable CAA) พิจารณา LAA Occlusion เป็นทางเลือก'
+      }
+    };
+
+    const DDI_PRIMARY_DRUGS = [
+      { id: 'apixaban', name: 'Apixaban (DOAC - Xa)' },
+      { id: 'rivaroxaban', name: 'Rivaroxaban (DOAC - Xa)' },
+      { id: 'dabigatran', name: 'Dabigatran (DOAC - IIa)' },
+      { id: 'edoxaban', name: 'Edoxaban (DOAC - Xa)' },
+      { id: 'warfarin', name: 'Warfarin (VKA)' },
+      { id: 'clopidogrel', name: 'Clopidogrel (P2Y12)' },
+      { id: 'ticagrelor', name: 'Ticagrelor (P2Y12)' },
+      { id: 'aspirin', name: 'Aspirin (ASA)' },
+      { id: 'cilostazol', name: 'Cilostazol (PDE3i)' }
+    ];
+
+    const DDI_COMEDS = [
+      { id: 'phenytoin', name: 'Phenytoin / Carbamazepine / Phenobarbital (ยากันชักกระตุ้นเอนไซม์)' },
+      { id: 'levetiracetam', name: 'Levetiracetam / Lamotrigine (ยากันชักรุ่นใหม่)' },
+      { id: 'omeprazole', name: 'Omeprazole / Esomeprazole (PPI ยับยั้ง CYP2C19)' },
+      { id: 'pantoprazole', name: 'Pantoprazole / Rabeprazole (PPI ทางเลือกปลอดภัย)' },
+      { id: 'ketoconazole', name: 'Ketoconazole / Itraconazole / Ritonavir (Strong CYP3A4 + P-gp Inhibitor)' },
+      { id: 'rifampicin', name: 'Rifampicin / St. John\'s Wort (Strong CYP3A4 + P-gp Inducer)' },
+      { id: 'amiodarone', name: 'Amiodarone / Verapamil / Diltiazem (ยาโรคหัวใจ P-gp/CYP Inhibitor)' },
+      { id: 'clarithromycin', name: 'Clarithromycin / Erythromycin (Macrolide Antibiotic)' },
+      { id: 'nsaids', name: 'NSAIDs (Ibuprofen, Naproxen, Diclofenac, Celecoxib)' },
+      { id: 'ssri', name: 'SSRIs / SNRIs (Fluoxetine, Sertraline, Escitalopram)' },
+      { id: 'herbs', name: 'สมุนไพร: แปะก๊วย (Ginkgo), กระเทียมสกัด, โสม, ขมิ้นชันปริมาณสูง' }
+    ];
+
+    function evaluateDDI(primary, comed) {
+      // Strong CYP3A4 / P-gp Inducers (Phenytoin, Carbamazepine, Phenobarbital, Rifampicin)
+      if (comed === 'phenytoin' || comed === 'rifampicin') {
+        if (['apixaban', 'rivaroxaban', 'dabigatran', 'edoxaban'].includes(primary)) {
+          return {
+            level: 'CRITICAL',
+            badge: 'ห้ามใช้ร่วมกัน (Contraindicated)',
+            color: 'rose',
+            mechanism: 'กระตุ้น P-gp และ/หรือ CYP3A4 อย่างรุนแรง ทำให้ระดับยา DOACs ลดลงมาก (>50%)',
+            effect: 'เสี่ยงสูงมากต่อการเกิด Ischemic Stroke ซ้ำ / ลิ่มเลือดอุดตัน (Treatment Failure)',
+            action: comed === 'phenytoin'
+              ? 'เปลี่ยนยากันชักเป็น Levetiracetam หรือ Lamotrigine แทน (หรือหากจำเป็นต้องใช้ยากันชักเดิม ให้เปลี่ยนเป็น Warfarin และติดตาม INR ใกล้ชิด)'
+              : 'หลีกเลี่ยงการใช้ร่วมกัน พิจารณาเปลี่ยนยาต้านวัณโรค/สมุนไพร หรือใช้ Warfarin/LMWH แทนพร้อมติดตามใกล้ชิด'
+          };
+        }
+        if (primary === 'warfarin') {
+          return {
+            level: 'MAJOR',
+            badge: 'Major — ปรับขนาด & เจาะ INR ถี่',
+            color: 'amber',
+            mechanism: 'กระตุ้น CYP2C9/CYP3A4 เร่งการทำลาย Warfarin (Phenytoin อาจเพิ่ม INR ช่วงสั้นแล้วลด INR ภายหลัง)',
+            effect: 'ระดับ INR แกว่งมาก เสี่ยง Subtherapeutic (ลิ่มเลือดอุดตัน) และเมื่อหยุดยา Inducer เสี่ยง INR พุ่งเลือดออกรุนแรง',
+            action: 'หลีกเลี่ยงหากเป็นไปได้ (เปลี่ยนเป็น Levetiracetam); หากจำเป็นต้องใช้ ให้ตรวจ INR ทุก 3–5 วันช่วงเริ่ม/หยุดยาและปรับขนาด Warfarin'
+          };
+        }
+        if (primary === 'ticagrelor' || primary === 'cilostazol') {
+          return {
+            level: 'CRITICAL',
+            badge: 'ห้ามใช้ร่วมกัน / ประสิทธิภาพลดมาก',
+            color: 'rose',
+            mechanism: 'กระตุ้น CYP3A4 เร่งการกำจัด Ticagrelor / Cilostazol ออกจากร่างกาย',
+            effect: 'ลดฤทธิ์ต้านเกล็ดเลือดอย่างมีนัยสำคัญ เสี่ยงหลอดเลือดอุดตันซ้ำ',
+            action: 'หลีกเลี่ยงการใช้ร่วมกัน พิจารณาเปลี่ยนยากันชักเป็น Levetiracetam หรือเปลี่ยนยาต้านเกล็ดเลือด'
+          };
+        }
+        return {
+          level: 'MODERATE',
+          badge: 'Moderate — ติดตามอาการ',
+          color: 'amber',
+          mechanism: 'อาจเปลี่ยนแปลงระดับยาผ่าน CYP แต่ผลกระทบต่อ ASA/Clopidogrel น้อยกว่า DOACs',
+          effect: 'Carbamazepine/Phenytoin อาจรบกวนระดับ active metabolite บางส่วน',
+          action: 'ใช้ได้ด้วยความระมัดระวัง หรือเลือก Levetiracetam เป็นยากันชักหลักในผู้ป่วย Stroke'
+        };
+      }
+
+      // Safe ASMs: Levetiracetam / Lamotrigine
+      if (comed === 'levetiracetam') {
+        return {
+          level: 'SAFE',
+          badge: 'ปลอดภัย / ทางเลือกแนะนำ (Preferred)',
+          color: 'emerald',
+          mechanism: 'Levetiracetam และ Lamotrigine ไม่กระตุ้นหรือยับยั้งเอนไซม์ CYP3A4 / CYP2C9 (หมายเหตุ: ข้อมูลบางส่วนเฝ้าระวัง P-gp กับ Levetiracetam เล็กน้อย แต่ทางคลินิกถือว่าปลอดภัยกว่ากลุ่ม Inducer มาก)',
+          effect: 'ไม่มีปฏิกิริยารุนแรงกับ DOACs, Warfarin หรือ Antiplatelets',
+          action: 'สามารถใช้ร่วมกันได้ตามขนาดปกติ (ปรับขนาด Levetiracetam ตามการทำงานของไต CrCl)'
+        };
+      }
+
+      // Omeprazole / Esomeprazole
+      if (comed === 'omeprazole') {
+        if (primary === 'clopidogrel') {
+          return {
+            level: 'CRITICAL',
+            badge: 'หลีกเลี่ยง — ลดฤทธิ์ Clopidogrel',
+            color: 'rose',
+            mechanism: 'Omeprazole และ Esomeprazole ยับยั้งเอนไซม์ CYP2C19 ซึ่งจำเป็นต่อการเปลี่ยน Clopidogrel (Prodrug) เป็น Active metabolite',
+            effect: 'ลดฤทธิ์ต้านเกล็ดเลือดของ Clopidogrel เพิ่มความเสี่ยง Stroke ซ้ำ / Stent thrombosis',
+            action: 'เปลี่ยน PPI เป็น Pantoprazole หรือ Rabeprazole ทันที (มีผลต่อ CYP2C19 น้อยที่สุด)'
+          };
+        }
+        if (primary === 'cilostazol') {
+          return {
+            level: 'MODERATE',
+            badge: 'Moderate — ลดขนาด Cilostazol',
+            color: 'amber',
+            mechanism: 'Omeprazole ยับยั้ง CYP2C19 ทำให้ระดับ Cilostazol เพิ่มขึ้น ~25–70%',
+            effect: 'เพิ่มอาการข้างเคียง เช่น ปวดศีรษะ ใจสั่น ชีพจรเต้นเร็ว',
+            action: 'ลดขนาด Cilostazol เหลือ 50 mg วันละ 2 ครั้ง หรือเปลี่ยนเป็น Pantoprazole/Rabeprazole'
+          };
+        }
+        if (primary === 'warfarin') {
+          return {
+            level: 'MODERATE',
+            badge: 'Moderate — ติดตาม INR',
+            color: 'amber',
+            mechanism: 'ยับยั้ง CYP2C19 ลดการกำจัด R-Warfarin เล็กน้อย',
+            effect: 'อาจทำให้ INR สูงขึ้นเล็กน้อย',
+            action: 'ใช้ได้เพื่อป้องกัน GI bleeding แต่ควรตรวจ INR หลังเริ่มยา 1 สัปดาห์ (Pantoprazole มีผลน้อยกว่า)'
+          };
+        }
+        return {
+          level: 'SAFE',
+          badge: 'ใช้ร่วมกันได้ (ช่วยป้องกัน GI Bleed)',
+          color: 'emerald',
+          mechanism: 'ไม่มีปฏิกิริยาทางเภสัชจลนศาสตร์ที่มีนัยสำคัญกับยานี้',
+          effect: 'ช่วยลดความเสี่ยงเลือดออกในทางเดินอาหาร',
+          action: 'ใช้ร่วมกันได้ตามข้อบ่งชี้'
+        };
+      }
+
+      // Pantoprazole / Rabeprazole
+      if (comed === 'pantoprazole') {
+        return {
+          level: 'SAFE',
+          badge: 'ปลอดภัย / PPI ทางเลือกอันดับหนึ่ง',
+          color: 'emerald',
+          mechanism: 'มีผลยับยั้ง CYP2C19 น้อยมาก ไม่รบกวนการเปลี่ยน Clopidogrel และไม่รบกวนระดับ DOACs/Warfarin',
+          effect: 'ป้องกันเลือดออกทางเดินอาหารได้อย่างปลอดภัยในผู้ป่วยที่ใช้ DAPT, Warfarin และ DOACs',
+          action: 'แนะนำให้ใช้เป็น PPI หลักในผู้ป่วยโรคหลอดเลือดสมองที่มีความเสี่ยงเลือดออกทางเดินอาหาร'
+        };
+      }
+
+      // Strong CYP3A4 + P-gp Inhibitors (Ketoconazole, Itraconazole, Ritonavir)
+      if (comed === 'ketoconazole') {
+        if (['apixaban', 'rivaroxaban', 'dabigatran', 'ticagrelor'].includes(primary)) {
+          return {
+            level: 'CRITICAL',
+            badge: 'ห้ามใช้ร่วมกัน (Contraindicated)',
+            color: 'rose',
+            mechanism: 'ยับยั้งทั้ง CYP3A4 และ P-gp อย่างรุนแรง ทำให้ระดับยาเพิ่มขึ้น 2–3 เท่า',
+            effect: 'เสี่ยงสูงมากต่อภาวะเลือดออกรุนแรง (Major bleeding / ICH)',
+            action: 'ห้ามใช้ร่วมกัน พิจารณาเปลี่ยนยาต้านเชื้อรา/ต้านไวรัส หรือเปลี่ยนเป็น LMWH/Warfarin (พร้อมคุม INR ใกล้ชิด)'
+          };
+        }
+        if (primary === 'edoxaban') {
+          return {
+            level: 'MAJOR',
+            badge: 'Major — ลดขนาด Edoxaban เหลือ 30 mg OD',
+            color: 'amber',
+            mechanism: 'ยับยั้ง P-gp อย่างรุนแรง ทำให้ระดับ Edoxaban เพิ่มขึ้น',
+            effect: 'เพิ่มความเสี่ยงภาวะเลือดออก',
+            action: 'ลดขนาด Edoxaban จาก 60 mg เหลือ 30 mg วันละครั้ง และเฝ้าระวังอาการเลือดออกใกล้ชิด'
+          };
+        }
+        if (primary === 'warfarin' || primary === 'cilostazol') {
+          return {
+            level: 'MAJOR',
+            badge: 'Major — เพิ่มระดับยาสูงมาก',
+            color: 'amber',
+            mechanism: 'ยับยั้ง CYP2C9 / CYP3A4 อย่างแรง',
+            effect: 'Warfarin: INR พุ่งสูงเสี่ยงเลือดออก | Cilostazol: ปวดศีรษะ ใจสั่น ความดันต่ำ',
+            action: primary === 'warfarin' ? 'ลดขนาด Warfarin 25–50% และเจาะ INR ถี่ทุก 2–3 วัน' : 'ลดขนาด Cilostazol เหลือ 50 mg BID หรือหลีกเลี่ยง'
+          };
+        }
+        return {
+          level: 'MODERATE',
+          badge: 'Moderate — ระวังลดฤทธิ์/เลือดออก',
+          color: 'amber',
+          mechanism: 'Ketoconazole อาจลดการสร้าง Active metabolite ของ Clopidogrel ผ่าน CYP3A4',
+          effect: 'อาจลดฤทธิ์ Clopidogrel บางส่วน',
+          action: 'พิจารณาเลือกยาต้านเชื้อรากลุ่มอื่นหากเป็นไปได้'
+        };
+      }
+
+      // Amiodarone / Verapamil / Diltiazem
+      if (comed === 'amiodarone') {
+        if (primary === 'dabigatran') {
+          return {
+            level: 'MAJOR',
+            badge: 'Major — ปรับขนาด / แยกเวลา',
+            color: 'amber',
+            mechanism: 'Verapamil และ Amiodarone ยับยั้ง P-gp เพิ่มระดับ Dabigatran (Verapamil เพิ่มมากสุด ~50–180%)',
+            effect: 'เพิ่มความเสี่ยงเลือดออก โดยเฉพาะหาก CrCl 30–50 mL/min',
+            action: 'หากใช้ร่วมกับ Verapamil: ลด Dabigatran เป็น 110 mg BID และกินพร้อมกันหรือห่างกันตามฉลาก; หาก CrCl <50 + Verapamil/Dronedarone ให้หลีกเลี่ยง'
+          };
+        }
+        if (primary === 'warfarin') {
+          return {
+            level: 'MAJOR',
+            badge: 'Major — ลด Warfarin 30–50%',
+            color: 'amber',
+            mechanism: 'Amiodarone ยับยั้ง CYP2C9/CYP3A4 และมีค่าครึ่งชีวิตยาวมาก (หลายสัปดาห์ถึงเดือน)',
+            effect: 'INR พุ่งสูงขึ้นช้าๆ แต่นาน เสี่ยง Major bleeding',
+            action: 'ลดขนาด Warfarin ลง 30–50% เมื่อเริ่ม Amiodarone และติดตาม INR ต่อเนื่องอย่างน้อย 1–2 เดือน'
+          };
+        }
+        if (primary === 'edoxaban') {
+          return {
+            level: 'MODERATE',
+            badge: 'Moderate — ระวัง Verapamil/Dronedarone',
+            color: 'amber',
+            mechanism: 'ยับยั้ง P-gp เพิ่มระดับ Edoxaban (Amiodarone ปรับยาไม่จำเป็นในบางแนวทาง แต่ Dronedarone/Verapamil ต้องระวัง)',
+            effect: 'เพิ่มระดับยาและโอกาสเลือดออก',
+            action: 'หากใช้ร่วมกับ Dronedarone/Cyclosporine ให้ลด Edoxaban เป็น 30 mg OD; หากใช้ Amiodarone ติดตามอาการเลือดออก'
+          };
+        }
+        if (primary === 'apixaban' || primary === 'rivaroxaban') {
+          return {
+            level: 'MODERATE',
+            badge: 'Moderate — เฝ้าระวังหากไตเสื่อม',
+            color: 'amber',
+            mechanism: 'ยับยั้ง CYP3A4 และ P-gp ระดับปานกลาง (Moderate)',
+            effect: 'เพิ่มระดับ DOAC เล็กน้อยถึงปานกลาง โดยเฉพาะในผู้ป่วย CKD (CrCl 15–50 mL/min)',
+            action: 'ใช้ร่วมกันได้หากไตปกติ แต่หากมี CKD ร่วมด้วยควรเฝ้าระวังเลือดออกหรือพิจารณาเลือกยาที่เหมาะสม'
+          };
+        }
+        if (primary === 'cilostazol') {
+          return {
+            level: 'MAJOR',
+            badge: 'Major — ลด Cilostazol เหลือ 50 mg BID',
+            color: 'amber',
+            mechanism: 'Diltiazem/Verapamil ยับยั้ง CYP3A4 เพิ่มระดับ Cilostazol ~50%',
+            effect: 'เพิ่มอาการใจสั่น ปวดศีรษะ ความดันตก',
+            action: 'ลดขนาด Cilostazol เหลือ 50 mg วันละ 2 ครั้ง'
+          };
+        }
+        return {
+          level: 'SAFE',
+          badge: 'ปลอดภัย / ความเสี่ยงต่ำ',
+          color: 'emerald',
+          mechanism: 'ไม่มีปฏิกิริยารุนแรงที่มีนัยสำคัญทางคลินิก',
+          effect: 'ใช้ร่วมกันได้ตามปกติ',
+          action: 'ติดตามอาการทางคลินิกตามมาตรฐาน'
+        };
+      }
+
+      // Clarithromycin / Erythromycin
+      if (comed === 'clarithromycin') {
+        if (['apixaban', 'rivaroxaban', 'dabigatran', 'edoxaban', 'ticagrelor', 'warfarin', 'cilostazol'].includes(primary)) {
+          return {
+            level: 'MAJOR',
+            badge: 'Major — เพิ่มความเสี่ยงเลือดออก',
+            color: 'amber',
+            mechanism: 'ยับยั้ง CYP3A4 และ P-gp อย่างแรง (Clarithromycin/Erythromycin)',
+            effect: 'เพิ่มระดับยาต้านการแข็งตัวของเลือด / Ticagrelor / Cilostazol เสี่ยงเลือดออกรุนแรง',
+            action: 'เปลี่ยนยาปฏิชีวนะเป็น Azithromycin (ไม่ยับยั้ง CYP3A4) หรือกลุ่มอื่นแทน หากจำเป็นให้ติดตามใกล้ชิด/ปรับลด Edoxaban เป็น 30 mg OD'
+          };
+        }
+        return {
+          level: 'SAFE',
+          badge: 'ความเสี่ยงต่ำ',
+          color: 'emerald',
+          mechanism: 'ผลกระทบต่อ ASA/Clopidogrel น้อย',
+          effect: 'ใช้ร่วมกันได้',
+          action: 'ติดตามอาการทั่วไป (Azithromycin ยังคงเป็นทางเลือกที่สะอาดกว่าในผู้ป่วยหลายยา)'
+        };
+      }
+
+      // NSAIDs
+      if (comed === 'nsaids') {
+        if (primary === 'aspirin') {
+          return {
+            level: 'MAJOR',
+            badge: 'Major — เสี่ยง GI Bleed + Ibuprofen บังฤทธิ์ ASA',
+            color: 'rose',
+            mechanism: 'Pharmacodynamic: เสริมฤทธิ์กัดกระเพาะและเลือดออก; Ibuprofen/Naproxen แย่งจับ COX-1 ทำให้ ASA หมดฤทธิ์ต้านเกล็ดเลือด',
+            effect: 'เพิ่ม GI bleeding สูงมาก + เพิ่มความเสี่ยง Stroke/MI ซ้ำ + ทำให้ไตเสื่อม (AKI)',
+            action: 'หลีกเลี่ยง NSAIDs ใช้ Paracetamol หรือยาทาเฉพาะที่แทน; หากจำเป็นต้องกิน Ibuprofen ให้กินหลัง ASA อย่างน้อย 30–60 นาที และเสริม PPI'
+          };
+        }
+        return {
+          level: 'CRITICAL',
+          badge: 'Major — เสี่ยง GI Bleeding & AKI สูงมาก',
+          color: 'rose',
+          mechanism: 'Pharmacodynamic: ทำลายเยื่อบุกระเพาะ + ยับยั้งเกล็ดเลือด + ลดเลือดไปเลี้ยงไต (ทำให้ DOACs สะสม)',
+          effect: 'เพิ่มโอกาสเลือดออกทางเดินอาหารรุนแรง 2–4 เท่า และอาจกระตุ้น AKI จนระดับ DOACs พุ่งสูง',
+          action: 'หลีกเลี่ยง NSAIDs ทุกชนิด! ใช้ Paracetamol หรือกายภาพบำบัดแทน หากหลีกเลี่ยงไม่ได้ต้องให้ระยะสั้นที่สุด + PPI + ตรวจ SCr'
+        };
+      }
+
+      // SSRIs / SNRIs
+      if (comed === 'ssri') {
+        return {
+          level: 'MODERATE',
+          badge: 'Moderate — เพิ่มความเสี่ยงเลือดออก (GI/ICH)',
+          color: 'amber',
+          mechanism: 'SSRIs ลดปริมาณ Serotonin ในเกล็ดเลือด ทำให้การเกาะกลุ่มของเกล็ดเลือดลดลง (และ Fluoxetine/Fluvoxamine ยับยั้ง CYP2C19 ลดฤทธิ์ Clopidogrel)',
+          effect: 'เพิ่มความเสี่ยงเลือดออกทางเดินอาหารและเลือดออกในสมองเล็กน้อยถึงปานกลาง',
+          action: primary === 'clopidogrel'
+            ? 'หลีกเลี่ยง Fluoxetine/Fluvoxamine ให้เลือก Sertraline หรือ Escitalopram แทน และเสริม PPI หากมีปัจจัยเสี่ยง GI bleed'
+            : 'สามารถใช้รักษา Post-stroke depression ได้ แต่ควรเสริม PPI ในกลุ่มเสี่ยงสูงและเฝ้าระวังอาการเลือดออก'
+        };
+      }
+
+      // Herbs (Ginkgo, Garlic, Ginseng)
+      if (comed === 'herbs') {
+        return {
+          level: 'MAJOR',
+          badge: 'ระวังสูง — เสี่ยงเลือดออกผิดปกติ',
+          color: 'amber',
+          mechanism: 'แปะก๊วย (Ginkgo) และกระเทียมสกัดมีฤทธิ์ยับยั้งการเกาะกลุ่มเกล็ดเลือด (PAF inhibition) เสริมฤทธิ์ยาหลัก; โสมอาจรบกวน INR',
+          effect: 'เพิ่มความเสี่ยงเลือดออกในสมอง (ICH) จ้ำเลือด หรือ INR แกว่งใน Warfarin',
+          action: 'แนะนำให้ผู้ป่วยงดผลิตภัณฑ์เสริมอาหาร/สมุนไพรสกัดเข้มข้นเหล่านี้ระหว่างใช้ยา Antiplatelet, Warfarin และ DOACs'
+        };
+      }
+
+      return {
+        level: 'SAFE',
+        badge: 'ไม่พบปฏิกิริยารุนแรง',
+        color: 'emerald',
+        mechanism: 'ไม่พบข้อมูลปฏิกิริยาสำคัญระหว่างคู่นี้',
+        effect: 'ความเสี่ยงต่ำ',
+        action: 'ติดตามอาการทางคลินิกตามปกติ'
+      };
+    }
+
+    const DDI_QUICK_TABLE = [
+      { pair: 'DOACs + Phenytoin / Carbamazepine / Phenobarbital / Rifampicin', severity: 'ห้ามใช้', sevClass: 'bg-rose-100 text-rose-800 border-rose-300', mech: 'Strong P-gp / CYP3A4 Inducer → ระดับ DOAC ตกมาก เสี่ยง Stroke ซ้ำ', action: 'เปลี่ยนยากันชักเป็น Levetiracetam / Lamotrigine' },
+      { pair: 'Clopidogrel + Omeprazole / Esomeprazole', severity: 'หลีกเลี่ยง', sevClass: 'bg-rose-100 text-rose-800 border-rose-300', mech: 'ยับยั้ง CYP2C19 → ไม่เกิด Active metabolite', action: 'เปลี่ยน PPI เป็น Pantoprazole หรือ Rabeprazole' },
+      { pair: 'DOACs (Apix/Riva/Dabi) + Ketoconazole / Itraconazole / Ritonavir', severity: 'ห้ามใช้', sevClass: 'bg-rose-100 text-rose-800 border-rose-300', mech: 'Strong Dual CYP3A4 + P-gp Inhibitor → เลือดออกรุนแรง', action: 'เปลี่ยนยาต้านเชื้อรา หรือเปลี่ยนเป็น Warfarin/LMWH' },
+      { pair: 'Warfarin + Amiodarone / Bactrim / Metronidazole / Fluconazole', severity: 'Major', sevClass: 'bg-amber-100 text-amber-800 border-amber-300', mech: 'ยับยั้ง CYP2C9 → INR พุ่งสูงมาก', action: 'ลด Warfarin 25–50% และเจาะ INR ถี่' },
+      { pair: 'Dabigatran + Verapamil / Dronedarone', severity: 'Major', sevClass: 'bg-amber-100 text-amber-800 border-amber-300', mech: 'ยับยั้ง P-gp → เพิ่มระดับ Dabigatran 50–180%', action: 'ลดเป็น 110 mg BID หรือหลีกเลี่ยงถ้า CrCl < 50' },
+      { pair: 'Edoxaban + Cyclosporine / Dronedarone / Erythromycin / Ketoconazole', severity: 'ปรับขนาด', sevClass: 'bg-amber-100 text-amber-800 border-amber-300', mech: 'Strong P-gp Inhibitor → เพิ่มระดับ Edoxaban', action: 'ลดขนาด Edoxaban เหลือ 30 mg OD' },
+      { pair: 'ASA + Ibuprofen / Naproxen (NSAIDs)', severity: 'หลีกเลี่ยง', sevClass: 'bg-rose-100 text-rose-800 border-rose-300', mech: 'แย่งจับ COX-1 ลดฤทธิ์ ASA + เสี่ยง GI bleed/AKI', action: 'ใช้ Paracetamol แทน หากจำเป็นต้องแยกเวลา >30–60 นาที + PPI' },
+      { pair: 'Cilostazol + Omeprazole / Diltiazem / Erythromycin', severity: 'ปรับขนาด', sevClass: 'bg-amber-100 text-amber-800 border-amber-300', mech: 'ยับยั้ง CYP2C19 / CYP3A4 → ปวดศีรษะ ใจสั่น', action: 'ลด Cilostazol เหลือ 50 mg BID หรือเปลี่ยนเป็น Pantoprazole' }
+    ];
+
+    const COMORBIDITIES = [
+      {
+        group: 'warfarin',
+        title: 'ลิ้นหัวใจเทียมโลหะ (Mechanical Valve) & ลิ้นหัวใจไมทรัลตีบปานกลาง-รุนแรง',
+        icon: 'heart-crack',
+        color: 'rose',
+        alert: 'DOACs ห้ามใช้เด็ดขาด (Class III: Harm)',
+        detail: 'ต้องใช้ Warfarin เท่านั้น (INR 2.0–3.0 หรือ 2.5–3.5 สำหรับ Mechanical Mitral Valve) เพราะ DOACs เพิ่มทั้งอัตราการเกิดลิ่มเลือดที่ลิ้นหัวใจและภาวะเลือดออก'
+      },
+      {
+        group: 'warfarin',
+        title: 'Antiphospholipid Syndrome (APS โดยเฉพาะ Triple-Positive)',
+        icon: 'shield-alert',
+        color: 'rose',
+        alert: 'Warfarin เหนือกว่า DOACs',
+        detail: 'การใช้ Rivaroxaban/DOACs ในผู้ป่วย APS เสี่ยงสูงต่อการเกิด Arterial thrombosis (Stroke ซ้ำ) มากกว่า Warfarin — แนะนำ Warfarin เป้าหมาย INR 2.0–3.0'
+      },
+      {
+        group: 'antiplatelet',
+        title: 'ภาวะหัวใจล้มเหลว (Heart Failure ทุกระดับ NYHA I–IV)',
+        icon: 'heart-off',
+        color: 'rose',
+        alert: 'ห้ามใช้ Cilostazol เด็ดขาด!',
+        detail: 'Cilostazol (PDE3 inhibitor) มี Black-box warning ห้ามใช้ใน Heart failure ทุกระดับเพราะเพิ่มอัตราการเสียชีวิต; นอกจากนี้ควรระวัง Mannitol/3% NaCl ทำให้เกิดน้ำท่วมปอดได้'
+      },
+      {
+        group: 'doac',
+        title: 'ประวัติเลือดออกในทางเดินอาหาร (GI Bleeding / Peptic Ulcer / High HAS-BLED)',
+        icon: 'flame',
+        color: 'amber',
+        alert: 'เลือก Apixaban + เสริม PPI',
+        detail: 'Dabigatran 150 mg BID, Rivaroxaban 20 mg OD และ Edoxaban 60 mg OD มีอัตรา GI bleeding สูงกว่า Warfarin เล็กน้อย → ควรเลือก Apixaban (อัตรา GI bleed ต่ำสุดในกลุ่ม DOAC) หรือ Dabigatran 110 mg BID ร่วมกับ Pantoprazole/Rabeprazole และงด NSAIDs'
+      },
+      {
+        group: 'doac',
+        title: 'โรคหลอดเลือดหัวใจตีบ / ทำบอลลูนใส่ขดลวด (CAD / Recent PCI + AF)',
+        icon: 'activity',
+        color: 'blue',
+        alert: 'ลดระยะ Triple Therapy ให้สั้นที่สุด',
+        detail: 'หากผู้ป่วย AF เพิ่งทำ PCI: ให้ Triple therapy (DOAC + Clopidogrel + ASA) สั้นที่สุด (1 สัปดาห์ ถึงไม่เกิน 1 เดือน) แล้วลดเป็น Dual therapy (DOAC + Clopidogrel) นาน 6–12 เดือน จากนั้นเหลือ DOAC เดี่ยว หลีกเลี่ยง Ticagrelor/Prasugrel ในสูตร Triple therapy'
+      },
+      {
+        group: 'doac',
+        title: 'น้ำหนักตัวสุดขั้ว (ผอมมาก ≤60 kg หรืออ้วนมาก >120–150 kg / BMI >40–50)',
+        icon: 'scale',
+        color: 'amber',
+        alert: 'ปรับขนาด / เลือกยาที่มีข้อมูลรองรับ',
+        detail: 'น้ำหนัก ≤60 kg: ลดขนาด Edoxaban เหลือ 30 mg OD และนับเป็น 1 ใน 3 เกณฑ์ลดขนาด Apixaban | น้ำหนักมาก (<150 kg / BMI <50): Apixaban และ Rivaroxaban มีข้อมูลความปลอดภัยดีที่สุด (หลีกเลี่ยง Dabigatran/Edoxaban ใน BMI >40–50 หรือพิจารณา Warfarin)'
+      },
+      {
+        group: 'antiplatelet',
+        title: 'โรคหอบหืด / ปอดอุดกั้นเรื้อรัง (Asthma / COPD) & หัวใจเต้นช้า (Bradycardia)',
+        icon: 'wind',
+        color: 'teal',
+        alert: 'ระวัง Ticagrelor, ASA, Labetalol',
+        detail: 'Ticagrelor อาจทำให้เกิดอาการเหนื่อย (Dyspnea) และ Ventricular pauses; ผู้ป่วย Aspirin-exacerbated respiratory disease (AERD) ควรเปลี่ยนเป็น Clopidogrel; ในภาวะฉุกเฉินความดันสูง ห้ามใช้ Labetalol ใน Asthma/2nd-3rd degree AV block (ให้ใช้ Nicardipine แทน)'
+      },
+      {
+        group: 'doac',
+        title: 'ผู้สูงอายุ ≥ 75–80 ปี / หกล้มบ่อย / ภาวะเปราะบาง (Frailty) / มะเร็ง',
+        icon: 'user-check',
+        color: 'indigo',
+        alert: 'ประเมิน Renal + Bleeding Risk สม่ำเสมอ',
+        detail: 'อายุ ≥80 ปี: ลด Dabigatran เป็น 110 mg BID และนับเป็น 1 เกณฑ์ลดขนาด Apixaban (ถ้ามี ≥2/3 เกณฑ์); Apixaban มีข้อมูลความปลอดภัยในผู้สูงอายุเปราะบางดีที่สุด; ในผู้ป่วยมะเร็ง/เกล็ดเลือดต่ำ (<50,000/µL) ต้องระวังและประเมินความเสี่ยงเลือดออกเป็นรายกรณี'
+      }
+    ];
+
+    // =========================================================================
+    // RENDERING HELPERS
+    // =========================================================================
+    function renderTabs() {
+      const nav = document.getElementById('main-tabs');
+      nav.innerHTML = TABS.map(t => {
+        const active = state.activeTab === t.id;
+        return `
+          <button data-tab="${t.id}" title="${t.label}" class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-1.5 sm:px-2.5 py-1.5 sm:py-2 min-h-[46px] sm:min-h-[40px] rounded-xl text-[10px] sm:text-xs font-bold transition-all text-center leading-tight border ${
+            active
+              ? 'bg-white text-slate-900 border-white shadow-md scale-[1.01]'
+              : 'bg-white/10 text-slate-100 border-white/10 hover:bg-white/20 hover:text-white'
+          }">
+            <i data-lucide="${t.icon}" class="w-4 h-4 shrink-0 ${active ? t.iconActive : t.iconIdle}"></i>
+            <span class="sm:hidden truncate max-w-full">${t.shortLabel}</span>
+            <span class="hidden sm:inline truncate">${t.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      nav.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.dataset.tab;
+          renderApp();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    function calcThrombolytic(wt) {
+      const w = Math.max(30, Math.min(200, Number(wt) || 65));
+      // Alteplase 0.9 mg/kg max 90 mg
+      const altTotal = Math.min(90, +(w * 0.9).toFixed(1));
+      const altBolus = +(altTotal * 0.1).toFixed(1);
+      const altInf = +(altTotal * 0.9).toFixed(1);
+      const altVials = altTotal <= 50 ? 1 : 2;
+      const altDiscard = +(altVials * 50 - altTotal).toFixed(1);
+
+      // Tenecteplase 0.25 mg/kg max 25 mg (50 mg vial + 10 mL SWI = 5 mg/mL)
+      const tnkTotal = Math.min(25, +(w * 0.25).toFixed(2));
+      const tnkVol = +(tnkTotal / 5).toFixed(2);
+
+      return { w, altTotal, altBolus, altInf, altVials, altDiscard, tnkTotal, tnkVol };
+    }
+
+    function calcCrCl({ age, weight, scr, sex }) {
+      const a = Math.max(18, Math.min(110, Number(age) || 70));
+      const w = Math.max(30, Math.min(200, Number(weight) || 60));
+      const s = Math.max(0.3, Math.min(15, Number(scr) || 1.0));
+      let val = ((140 - a) * w) / (72 * s);
+      if (sex === 'F') val *= 0.85;
+      return Math.max(1, +val.toFixed(1));
+    }
+
+    // =========================================================================
+    // TAB 1: ACUTE 4.5H, THROMBOLYTIC CALCULATOR & DAPT
+    // =========================================================================
+    function renderAcuteTab() {
+      const calc = calcThrombolytic(state.weightKg);
+      const filteredDapt = state.daptFilter === 'all'
+        ? DAPT_REGIMENS
+        : DAPT_REGIMENS.filter(d => d.category === state.daptFilter);
+
+      return `
+        <div class="space-y-6">
+          <!-- Golden Time Banner -->
+          <div class="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-2xl p-5 text-white shadow-md">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-full mb-2">
+                  <i data-lucide="clock" class="w-3.5 h-3.5"></i> Acute Ischemic Stroke (≤ 4.5 ชั่วโมง) — 2026 AHA/ASA
+                </div>
+                <h2 class="text-xl sm:text-2xl font-extrabold">การเลือกยาและคำนวณขนาด Thrombolytic + DAPT</h2>
+                <p class="text-sm text-blue-100 mt-1">Door-to-CT ≤ 25 นาที • Door-to-Interpretation ≤ 45 นาที • Door-to-Needle ≤ 60 นาที</p>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-center shrink-0">
+                <div class="bg-white/15 backdrop-blur rounded-xl px-3.5 py-2 border border-white/20">
+                  <div class="text-[11px] text-blue-100">BP ก่อนให้ยา</div>
+                  <div class="text-base font-extrabold">&lt; 185/110</div>
+                </div>
+                <div class="bg-white/15 backdrop-blur rounded-xl px-3.5 py-2 border border-white/20">
+                  <div class="text-[11px] text-blue-100">BP หลังให้ 24h</div>
+                  <div class="text-base font-extrabold">&lt; 180/105</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Weight-Based Thrombolytic Calculator -->
+          <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
+                  <i data-lucide="calculator" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="text-base sm:text-lg font-bold text-slate-900">เครื่องคำนวณขนาดยาละลายลิ่มเลือด (IV Thrombolysis)</h3>
+                  <p class="text-xs text-slate-500">ปรับน้ำหนักผู้ป่วยเพื่อคำนวณขนาด Bolus, Infusion และปริมาตรการผสมอัตโนมัติ</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between sm:justify-start gap-2.5 sm:gap-3 bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200 w-full sm:w-auto">
+                <label for="weight-input" class="text-sm font-bold text-slate-700 whitespace-nowrap">น้ำหนัก (kg):</label>
+                <input id="weight-input" type="number" inputmode="decimal" min="30" max="200" step="1" value="${calc.w}" class="w-20 min-h-[42px] text-center font-extrabold text-lg text-blue-700 bg-white border border-blue-300 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                <input id="weight-slider" type="range" min="35" max="130" value="${Math.min(130, Math.max(35, calc.w))}" class="flex-1 min-w-[110px] sm:w-32 h-2 accent-blue-600" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-5">
+              <!-- Alteplase Card -->
+              <div class="rounded-xl border-2 border-blue-200 bg-blue-50/30 p-4 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2">
+                      <span class="p-1.5 rounded-lg bg-blue-600 text-white"><i data-lucide="syringe" class="w-4 h-4"></i></span>
+                      <h4 class="font-extrabold text-slate-900 text-base">Alteplase (rt-PA) — 0.9 mg/kg</h4>
+                    </div>
+                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-full badge-cor1">Class I, LOE A</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-1.5 sm:gap-2.5 text-center mb-3">
+                    <div class="bg-white rounded-xl p-2 sm:p-2.5 border border-blue-100 shadow-sm">
+                      <div class="text-[10px] sm:text-[11px] font-medium text-slate-500 leading-tight">Total (Max 90)</div>
+                      <div class="text-base sm:text-xl font-extrabold text-blue-700 mt-0.5">${calc.altTotal} <span class="text-[11px] sm:text-xs font-semibold">mg</span></div>
+                    </div>
+                    <div class="bg-emerald-50 rounded-xl p-2 sm:p-2.5 border border-emerald-200">
+                      <div class="text-[10px] sm:text-[11px] font-semibold text-emerald-700 leading-tight">10% Bolus (1m)</div>
+                      <div class="text-base sm:text-xl font-extrabold text-emerald-700 mt-0.5">${calc.altBolus} <span class="text-[11px] sm:text-xs font-semibold">mg</span></div>
+                    </div>
+                    <div class="bg-indigo-50 rounded-xl p-2 sm:p-2.5 border border-indigo-200">
+                      <div class="text-[10px] sm:text-[11px] font-semibold text-indigo-700 leading-tight">90% Inf (60m)</div>
+                      <div class="text-base sm:text-xl font-extrabold text-indigo-700 mt-0.5">${calc.altInf} <span class="text-[11px] sm:text-xs font-semibold">mg</span></div>
+                    </div>
+                  </div>
+                  <div class="text-xs text-slate-700 space-y-1.5 bg-white p-3 rounded-lg border border-slate-200">
+                    <p><strong class="text-blue-800">การผสม (1 mg/mL):</strong> ใช้ <strong>${calc.altVials} ขวด</strong> (50 mg + SWI 50 mL/ขวด) หมุนขวดเบาๆ <em>ห้ามเขย่า</em> → ดูดทิ้งส่วนเกิน <strong>${calc.altDiscard} mL</strong> ก่อนบริหารยา</p>
+                    <p><strong class="text-blue-800">อัตราการให้:</strong> ฉีด Bolus <strong>${calc.altBolus} mL</strong> ใน 1 นาที → ต่อด้วย IV Infusion pump <strong>${calc.altInf} mL/hr</strong> นาน 60 นาที</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tenecteplase Card -->
+              <div class="rounded-xl border-2 border-emerald-200 bg-emerald-50/30 p-4 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2">
+                      <span class="p-1.5 rounded-lg bg-emerald-600 text-white"><i data-lucide="zap" class="w-4 h-4"></i></span>
+                      <h4 class="font-extrabold text-slate-900 text-base">Tenecteplase (TNK) — 0.25 mg/kg</h4>
+                    </div>
+                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-full badge-cor1">2026 Class I, LOE A</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2.5 text-center mb-3">
+                    <div class="bg-white rounded-xl p-2.5 border border-emerald-100 shadow-sm">
+                      <div class="text-[11px] font-medium text-slate-500">Single IV Bolus (Max 25 mg)</div>
+                      <div class="text-xl font-extrabold text-emerald-700">${calc.tnkTotal} <span class="text-xs font-semibold">mg</span></div>
+                    </div>
+                    <div class="bg-teal-50 rounded-xl p-2.5 border border-teal-200">
+                      <div class="text-[11px] font-semibold text-teal-700">ปริมาตรที่ดูด (5 mg/mL)</div>
+                      <div class="text-xl font-extrabold text-teal-700">${calc.tnkVol} <span class="text-xs font-semibold">mL</span></div>
+                    </div>
+                  </div>
+                  <div class="text-xs text-slate-700 space-y-1.5 bg-white p-3 rounded-lg border border-slate-200">
+                    <p><strong class="text-emerald-800">การผสม (5 mg/mL):</strong> ขวด 50 mg + SWI 10 mL (หมุนเบาๆ ห้ามเขย่า) ดูดเฉพาะ <strong>${calc.tnkVol} mL</strong> แล้วฉีด <strong>Single IV Bolus ใน 5–10 วินาที</strong> (Flush ด้วย NSS ก่อนและหลัง ห้ามใช้ Dextrose)</p>
+                    <p><strong class="text-emerald-800">จุดเด่นคลินิก:</strong> ไม่ต้องต่อสาย Infusion 60 นาที ลดความคลาดเคลื่อนและสะดวกมากในผู้ป่วย LVO ที่ต้องส่งต่อทำ Mechanical Thrombectomy (EVT)</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Post-IVT & Extended Window Strip -->
+            <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 flex items-start gap-2.5">
+                <i data-lucide="alert-circle" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+                <div><strong>ข้อควรระวังหลังให้ IVT:</strong> งดยาต้านเกล็ดเลือด (ASA/Clopidogrel) และยาต้านการแข็งตัวของเลือดทุกชนิดอย่างน้อย <strong>24 ชั่วโมง</strong> จนกว่า Follow-up CT Brain ที่ 24 ชม. จะยืนยันว่าไม่มีเลือดออกในสมอง</div>
+              </div>
+              <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 flex items-start gap-2.5">
+                <i data-lucide="sparkles" class="w-4 h-4 text-indigo-600 shrink-0 mt-0.5"></i>
+                <div><strong>Extended Window (4.5–9 ชม. / Wake-up Stroke — Class IIa, LOE B-R):</strong> พิจารณาให้ IVT ได้ในรายที่มี Salvageable penumbra จาก Automated perfusion imaging หรือ DWI-FLAIR mismatch</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- DAPT Section -->
+          <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                  <i data-lucide="pill" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="text-base sm:text-lg font-bold text-slate-900">สูตรยาต้านเกล็ดเลือดคู่ (DAPT) ในโรคหลอดเลือดสมอง</h3>
+                  <p class="text-xs text-slate-500">เปรียบเทียบ Clopidogrel, Aspirin (ASA), Ticagrelor และ Cilostazol ตามข้อบ่งชี้</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-1.5" id="dapt-filters">
+                ${[
+                  ['all', 'ทั้งหมด'],
+                  ['minor', 'Minor Stroke / TIA'],
+                  ['icas', 'ICAS 70–99%'],
+                  ['longterm', 'ระยะยาว (Cilostazol)'],
+                  ['harm', 'สูตรที่ห้ามใช้']
+                ].map(([val, lbl]) => `
+                  <button data-dapt="${val}" class="dapt-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+                    state.daptFilter === val
+                      ? 'bg-slate-900 text-white border-slate-900'
+                      : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                  }">${lbl}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${filteredDapt.map(item => `
+                <div class="rounded-xl border-2 ${item.border} p-4 card-hover flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-start justify-between gap-2 mb-2">
+                      <div class="flex items-center gap-2">
+                        <i data-lucide="${item.icon}" class="w-5 h-5 ${item.iconColor} shrink-0"></i>
+                        <div>
+                          <h4 class="font-bold text-slate-900 text-sm sm:text-base">${item.title}</h4>
+                          <div class="text-[11px] font-medium text-slate-500">${item.trial}</div>
+                        </div>
+                      </div>
+                      <div class="flex flex-col items-end gap-1 shrink-0">
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${item.corClass}">${item.cor}</span>
+                        <span class="text-[10px] font-semibold text-slate-500">${item.loe}</span>
+                      </div>
+                    </div>
+                    <div class="space-y-2 text-xs text-slate-700 mt-3">
+                      <p><strong class="text-slate-900">ข้อบ่งชี้:</strong> ${item.indication}</p>
+                      ${item.criteria ? `
+                        <div class="bg-white/90 p-3 rounded-xl border border-slate-200 space-y-1.5">
+                          <div class="font-extrabold text-slate-900 flex items-center gap-1.5">
+                            <i data-lucide="list-checks" class="w-4 h-4 text-blue-600 shrink-0"></i> เกณฑ์คัดเข้า &amp; คัดออก (Trial Criteria)
+                          </div>
+                          <ul class="space-y-1.5 pl-4 list-disc text-slate-700 leading-relaxed">
+                            ${item.criteria.map(c => `<li>${c}</li>`).join('')}
+                          </ul>
+                        </div>
+                      ` : ''}
+                      <div class="bg-white/90 p-3 rounded-xl border border-blue-200/80 leading-relaxed"><strong class="text-blue-800">ขนาดยาที่แนะนำ &amp; ระยะเวลา:</strong><div class="mt-1">${item.regimen}</div></div>
+                      <p class="leading-relaxed"><strong class="text-emerald-800">แผนต่อยอด:</strong> ${item.nextStep}</p>
+                    </div>
+                  </div>
+                  <div class="mt-3 pt-2.5 border-t border-slate-200/70 text-xs text-rose-800 flex items-start gap-1.5">
+                    <i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-rose-600 shrink-0 mt-0.5"></i>
+                    <span><strong>ข้อควรระวัง:</strong> ${item.caution}</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // TAB 2: LEVEL OF EVIDENCE, COR & RISK/BENEFIT
+    // =========================================================================
+    function renderEvidenceTab() {
+      const rows = state.evidenceFilter === 'all'
+        ? EVIDENCE_ROWS
+        : EVIDENCE_ROWS.filter(r => r.group === state.evidenceFilter);
+
+      return `
+        <div class="space-y-6">
+          <!-- COR & LOE Legend Cards -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <h3 class="font-bold text-slate-900 text-base flex items-center gap-2 mb-3">
+                <i data-lucide="award" class="w-5 h-5 text-emerald-600"></i> Class of Recommendation (COR) — น้ำหนักคำแนะนำ
+              </h3>
+              <div class="space-y-2 text-xs">
+                <div class="flex items-center justify-between p-2 rounded-lg badge-cor1">
+                  <strong>Class I (Strong)</strong><span>ประโยชน์ &gt;&gt;&gt; ความเสี่ยง — แนะนำให้ทำเป็นมาตรฐาน</span>
+                </div>
+                <div class="flex items-center justify-between p-2 rounded-lg badge-cor2a">
+                  <strong>Class IIa (Moderate)</strong><span>ประโยชน์ &gt;&gt; ความเสี่ยง — สมเหตุสมผลที่จะทำ</span>
+                </div>
+                <div class="flex items-center justify-between p-2 rounded-lg badge-cor2b">
+                  <strong>Class IIb (Weak)</strong><span>ประโยชน์ ≥ ความเสี่ยง — อาจพิจารณาในบางราย</span>
+                </div>
+                <div class="flex items-center justify-between p-2 rounded-lg badge-cor3nb">
+                  <strong>Class III: No Benefit</strong><span>ประโยชน์ = ความเสี่ยง — ไม่มีประโยชน์ ไม่แนะนำ</span>
+                </div>
+                <div class="flex items-center justify-between p-2 rounded-lg badge-cor3h">
+                  <strong>Class III: Harm</strong><span>ความเสี่ยง &gt; ประโยชน์ — เกิดโทษ ห้ามใช้เด็ดขาด</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <h3 class="font-bold text-slate-900 text-base flex items-center gap-2 mb-3">
+                <i data-lucide="book-open-check" class="w-5 h-5 text-blue-600"></i> Level of Evidence (LOE) — คุณภาพหลักฐาน
+              </h3>
+              <div class="space-y-2.5 text-xs text-slate-700">
+                <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-slate-900">Level A:</strong> หลักฐานคุณภาพสูงจาก RCT มากกว่า 1 การศึกษา หรือ Meta-analysis ของ RCT คุณภาพสูง</div>
+                <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-slate-900">Level B-R (Randomized):</strong> หลักฐานปานกลางจาก RCT 1 การศึกษาขึ้นไป</div>
+                <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-slate-900">Level B-NR (Nonrandomized):</strong> หลักฐานปานกลางจากการศึกษาแบบ Non-randomized / Observational</div>
+                <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-slate-900">Level C-LD / C-EO:</strong> ข้อมูลจำกัด (Limited Data) หรือความเห็นพ้องของผู้เชี่ยวชาญ (Expert Opinion)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Risk/Benefit Matrix -->
+          <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900">ตารางเปรียบเทียบ Risk / Benefit: Warfarin vs DOACs vs Antiplatelets</h3>
+                <p class="text-xs text-slate-500">เลือกกรองตามกลุ่มยาเพื่อดูหลักฐานอ้างอิงและสมดุลระหว่างประโยชน์กับความเสี่ยง</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${[
+                  ['all', 'ทั้งหมด'],
+                  ['thrombolytic', 'Thrombolytics'],
+                  ['doac', 'DOACs'],
+                  ['warfarin', 'Warfarin'],
+                  ['antiplatelet', 'Antiplatelets']
+                ].map(([val, lbl]) => `
+                  <button data-ev="${val}" class="ev-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+                    state.evidenceFilter === val
+                      ? 'bg-blue-600 text-white border-blue-600'
+                      : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                  }">${lbl}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Mobile Stacked Cards (iPhone / Android) -->
+            <div class="md:hidden space-y-3">
+              ${rows.map(r => `
+                <div class="rounded-xl border border-slate-200 bg-slate-50/50 p-3.5 space-y-2.5">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="font-extrabold text-slate-900 text-sm leading-snug">${r.drug}</div>
+                    <div class="text-right shrink-0">
+                      <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold ${r.corClass}">${r.cor}</span>
+                      <div class="text-[10px] font-semibold text-slate-500 mt-0.5">${r.loe}</div>
+                    </div>
+                  </div>
+                  <p class="text-xs text-slate-600"><strong class="text-slate-800">ข้อบ่งชี้:</strong> ${r.scenario}</p>
+                  <div class="grid grid-cols-1 gap-2 text-xs">
+                    <div class="p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-200 text-emerald-950"><strong>ประโยชน์:</strong> ${r.benefit}</div>
+                    <div class="p-2.5 rounded-lg bg-rose-50/70 border border-rose-200 text-rose-950"><strong>ความเสี่ยง:</strong> ${r.risk}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- iPad / Desktop Table -->
+            <div class="hidden md:block overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                    <th class="p-3 font-bold">ยา / สูตรการรักษา</th>
+                    <th class="p-3 font-bold">ข้อบ่งชี้ทางคลินิก</th>
+                    <th class="p-3 font-bold text-center">COR / LOE</th>
+                    <th class="p-3 font-bold text-emerald-800">ประโยชน์ (Benefit)</th>
+                    <th class="p-3 font-bold text-rose-800">ความเสี่ยง (Risk)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${rows.map(r => `
+                    <tr class="hover:bg-slate-50/80">
+                      <td class="p-3 font-bold text-slate-900 align-top min-w-[160px]">${r.drug}</td>
+                      <td class="p-3 text-slate-700 align-top min-w-[170px]">${r.scenario}</td>
+                      <td class="p-3 text-center align-top whitespace-nowrap">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold ${r.corClass}">${r.cor}</span>
+                        <div class="text-[11px] font-semibold text-slate-500 mt-1">${r.loe}</div>
+                      </td>
+                      <td class="p-3 text-emerald-900 bg-emerald-50/30 align-top min-w-[200px]">${r.benefit}</td>
+                      <td class="p-3 text-rose-900 bg-rose-50/30 align-top min-w-[200px]">${r.risk}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // TAB 3: EMERGENCY PROTOCOLS (HTN, CEREBRAL EDEMA, POST-IVT ICH, SEIZURE)
+    // =========================================================================
+    function renderEmergencyTab() {
+      return `
+        <div class="space-y-6">
+          <!-- 1. HTN Before & During Thrombolysis -->
+          <section class="bg-white rounded-2xl border-2 border-amber-300 shadow-sm overflow-hidden">
+            <div class="bg-amber-50 px-5 py-3.5 border-b border-amber-200 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center"><i data-lucide="gauge" class="w-5 h-5"></i></span>
+                <div>
+                  <h3 class="font-extrabold text-amber-950 text-base sm:text-lg">1. ความดันโลหิตสูงก่อนและระหว่างให้ Thrombolytic</h3>
+                  <p class="text-xs text-amber-800">ก่อนให้ IVT: <strong>&lt; 185/110 mmHg</strong> • ระหว่างและหลังให้ 24 ชม.: <strong>&lt; 180/105 mmHg</strong></p>
+                </div>
+              </div>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-200 text-amber-900">วัด BP: q15m×2h → q30m×6h → q1h×16h</span>
+            </div>
+            <div class="p-5 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+              <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/60">
+                <div class="flex items-center justify-between mb-2">
+                  <h4 class="font-extrabold text-blue-900">Nicardipine IV (นิยมสุด)</h4>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800">Infusion</span>
+                </div>
+                <ul class="space-y-1.5 text-slate-700 list-disc pl-4">
+                  <li><strong>การผสม:</strong> 20 mg ใน NSS/D5W 200 mL (<strong>0.1 mg/mL</strong>) หรือ 10 mg ใน 100 mL</li>
+                  <li><strong>ขนาดเริ่ม:</strong> <strong>5 mg/hr</strong> (50 mL/hr) ปรับเพิ่มทีละ <strong>2.5 mg/hr</strong> ทุก 5–15 นาที</li>
+                  <li><strong>ขนาดสูงสุด:</strong> <strong>15 mg/hr</strong> (150 mL/hr)</li>
+                  <li><strong>ข้อควรระวัง:</strong> Reflex tachycardia, Phlebitis (เปลี่ยนตำแหน่งสาย IV ทุก 12 ชม. หากให้ทาง Peripheral)</li>
+                </ul>
+              </div>
+
+              <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/60">
+                <div class="flex items-center justify-between mb-2">
+                  <h4 class="font-extrabold text-indigo-900">Labetalol IV</h4>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">Bolus / Inf</span>
+                </div>
+                <ul class="space-y-1.5 text-slate-700 list-disc pl-4">
+                  <li><strong>IV Push:</strong> <strong>10–20 mg</strong> ฉีดช้าๆ ใน 1–2 นาที (ให้ซ้ำได้ 1 ครั้งก่อน IVT)</li>
+                  <li><strong>Maintenance Infusion:</strong> ผสม 200 mg ใน NSS/D5W 200 mL (1 mg/mL) หยด <strong>2–8 mg/min</strong></li>
+                  <li><strong>ข้อห้ามเด็ดขาด:</strong> Asthma/COPD รุนแรง, Bradycardia, 2nd–3rd degree AV block, Decompensated HF</li>
+                </ul>
+              </div>
+
+              <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/60">
+                <div class="flex items-center justify-between mb-2">
+                  <h4 class="font-extrabold text-teal-900">Clevidipine IV & Non-IVT Rule</h4>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-teal-100 text-teal-800">Ultra-short</span>
+                </div>
+                <ul class="space-y-1.5 text-slate-700 list-disc pl-4">
+                  <li><strong>Clevidipine:</strong> เริ่ม <strong>1–2 mg/hr</strong> เพิ่มเป็น 2 เท่าทุก 2–5 นาที (Max <strong>21 mg/hr</strong>; ห้ามใช้ในผู้แพ้ถั่วเหลือง/ไข่)</li>
+                  <li><strong>หากไม่ได้ IVT:</strong> ยอมให้ Permissive HTN ได้ถึง <strong>&lt;220/120 mmHg</strong> ใน 48–72 ชม.แรก (หากสูงกว่านี้ลดลงเพียง 15% ใน 24 ชม.)</li>
+                  <li><strong>หลังทำ EVT สำเร็จ (2026):</strong> ห้ามลด SBP &lt;140 mmHg ใน 72 ชม.แรก (Class III: Harm)</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Cerebral Edema / Raised ICP -->
+          <section class="bg-white rounded-2xl border-2 border-indigo-300 shadow-sm overflow-hidden">
+            <div class="bg-indigo-50 px-5 py-3.5 border-b border-indigo-200 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center"><i data-lucide="brain-circuit" class="w-5 h-5"></i></span>
+                <div>
+                  <h3 class="font-extrabold text-indigo-950 text-base sm:text-lg">2. ภาวะสมองบวมและภาวะความดันในกะโหลกศีรษะสูง (Cerebral Edema / Raised ICP)</h3>
+                  <p class="text-xs text-indigo-800">เป้าหมาย: <strong>ICP &lt; 22 mmHg</strong> • <strong>CPP 60–70 mmHg</strong> • ยกหัวเตียง 30° • งดสารน้ำ Hypotonic</p>
+                </div>
+              </div>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-indigo-200 text-indigo-900">Osmotherapy</span>
+            </div>
+            <div class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+              <div class="rounded-xl border border-indigo-200 bg-indigo-50/30 p-4">
+                <h4 class="font-extrabold text-indigo-900 mb-2 flex items-center gap-1.5">
+                  <i data-lucide="droplets" class="w-4 h-4 text-indigo-600"></i> 20% Mannitol (Osmotic Diuretic)
+                </h4>
+                <ul class="space-y-1.5 text-slate-700 list-disc pl-4">
+                  <li><strong>ขนาดยา:</strong> <strong>0.25–1 g/kg</strong> IV drip ใน 15–30 นาที (ให้ซ้ำได้ทุก 4–6 ชม. ตามอาการ/ICP)</li>
+                  <li><strong>การผสมและบริหาร:</strong> ให้ผ่าน <strong>In-line filter (0.22–5 micron)</strong> เสมอ เพราะตกผลึกง่าย (อุ่นขวดถ้ามีผลึกก่อนให้)</li>
+                  <li><strong>Monitoring & Hold Criteria:</strong> ตรวจ Serum Osmolality และ Electrolytes ทุก 6 ชม. <strong>หยุดยาหาก Serum Osm &gt; 320 mOsm/L</strong> หรือ Osmolar gap &gt; 20</li>
+                  <li><strong>ข้อควรระวัง:</strong> ทำให้ความดันตกจากขับปัสสาวะ (Hypotension), AKI, และ Rebound ICP</li>
+                </ul>
+              </div>
+
+              <div class="rounded-xl border border-cyan-200 bg-cyan-50/30 p-4">
+                <h4 class="font-extrabold text-cyan-900 mb-2 flex items-center gap-1.5">
+                  <i data-lucide="waves" class="w-4 h-4 text-cyan-600"></i> 3% Hypertonic Saline (3% NaCl)
+                </h4>
+                <ul class="space-y-1.5 text-slate-700 list-disc pl-4">
+                  <li><strong>ขนาดยา:</strong> Bolus <strong>250 mL</strong> (หรือ 2–5 mL/kg) IV ใน 15–30 นาที หรือ Continuous <strong>0.5–1 mL/kg/hr</strong></li>
+                  <li><strong>การบริหาร:</strong> แนะนำให้ทาง <strong>Central line</strong> (กรณีฉุกเฉินให้ทาง Peripheral vein ขนาดใหญ่ชั่วคราวได้แต่ต้องเฝ้าระวัง Extravasation/Phlebitis ใกล้ชิด)</li>
+                  <li><strong>Monitoring:</strong> ตรวจ Serum Na ทุก 4–6 ชม. เป้าหมาย Na 145–155 mEq/L • <strong>ห้ามเพิ่ม Na เกิน 12 mEq/L ใน 24 ชม.</strong> (เสี่ยง CPM) และระวัง AKI หาก Na &gt; 160 mEq/L</li>
+                  <li><strong>ข้อดีเหนือ Mannitol:</strong> ไม่ทำให้ความดันตก เหมาะมากในผู้ป่วยที่ Hypotension หรือเริ่มมีไตวาย (แต่ระวังใน Heart failure)</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. Post-Thrombolytic Symptomatic ICH -->
+          <section class="bg-white rounded-2xl border-2 border-rose-400 shadow-sm overflow-hidden">
+            <div class="bg-rose-600 px-5 py-3.5 text-white flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center"><i data-lucide="siren" class="w-5 h-5"></i></span>
+                <div>
+                  <h3 class="font-extrabold text-base sm:text-lg">3. ภาวะเลือดออกในสมองหลังได้ยา Thrombolytic (Post-IVT sICH ≤ 24 ชม.)</h3>
+                  <p class="text-xs text-rose-100">อาการเตือน: ปวดศีรษะรุนแรงเฉียบพลัน ซึมลง อาเจียนพุ่ง ความดันพุ่งสูง หรือ NIHSS แย่ลง ≥ 4 คะแนน</p>
+                </div>
+              </div>
+              <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-white text-rose-700">STAT REVERSAL</span>
+            </div>
+            <div class="p-5 space-y-4">
+              <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+                <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+                  <div class="font-extrabold text-rose-800 mb-1">Step 1: หยุดยาทันที</div>
+                  <p class="text-slate-700">Stop Alteplase infusion ทันที (หากกำลังหยดอยู่) ส่ง <strong>STAT Non-contrast CT Brain</strong> และปรึกษาศัลยแพทย์ระบบประสาท</p>
+                </div>
+                <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+                  <div class="font-extrabold text-rose-800 mb-1">Step 2: เจาะเลือด STAT</div>
+                  <p class="text-slate-700">ส่ง CBC, PT/INR, aPTT, <strong>Fibrinogen level</strong>, และ Type &amp; Crossmatch ทันที</p>
+                </div>
+                <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-300">
+                  <div class="font-extrabold text-emerald-900 mb-1">Step 3: Cryoprecipitate (1st-Line)</div>
+                  <p class="text-slate-700">ให้ <strong>10 Units</strong> (หรือ 0.15 units/kg) IV ใน 10–30 นาที → เจาะ Fibrinogen ซ้ำที่ 30 นาที ให้ซ้ำถ้า <strong>Fibrinogen &lt; 150–200 mg/dL</strong></p>
+                </div>
+                <div class="p-3 rounded-xl bg-amber-50 border border-amber-300">
+                  <div class="font-extrabold text-amber-900 mb-1">Step 4: Antifibrinolytic + คุม BP</div>
+                  <p class="text-slate-700"><strong>Tranexamic acid 1,000 mg</strong> IV ใน 10 นาที (หรือ Aminocaproic acid 4–5 g IV ใน 1 ชม.) หาก Cryo ล่าช้า/ใช้ร่วม • ลด <strong>SBP &lt; 140 mmHg</strong></p>
+                </div>
+              </div>
+
+              <!-- Quick Anticoagulant Reversal Strip -->
+              <div class="p-3.5 rounded-xl bg-slate-900 text-slate-100 text-xs">
+                <div class="font-bold text-cyan-300 mb-2 flex items-center gap-1.5">
+                  <i data-lucide="shield-plus" class="w-4 h-4"></i> แถมด่วน: ยาต้านฤทธิ์หากเกิด ICH จาก Anticoagulants
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <div class="bg-white/10 rounded-lg p-2.5"><strong class="text-amber-300">Warfarin (INR ≥ 1.4):</strong> Vitamin K 10 mg IV ช้าๆ (30 นาที) + <strong>4F-PCC</strong> 25–50 units/kg IV (เร็วกว่า FFP)</div>
+                  <div class="bg-white/10 rounded-lg p-2.5"><strong class="text-emerald-300">Dabigatran:</strong> <strong>Idarucizumab (Praxbind)</strong> 5 g IV (2.5 g × 2 ขวดติดกัน)</div>
+                  <div class="bg-white/10 rounded-lg p-2.5"><strong class="text-cyan-300">Apixaban / Rivaroxaban / Edoxaban:</strong> <strong>Andexanet alfa</strong> หรือ <strong>4F-PCC</strong> 50 units/kg IV</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. Post-Stroke Seizure & ASM Bridge -->
+          <section class="bg-purple-50/70 rounded-2xl border-2 border-purple-200 p-5">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-purple-600 text-white flex items-center justify-center shrink-0">
+                <i data-lucide="zap-off" class="w-5 h-5"></i>
+              </div>
+              <div class="space-y-1.5 text-xs sm:text-sm text-purple-950">
+                <h3 class="font-extrabold text-base">4. การใช้ยากันชัก (Antiseizure Medications) ในผู้ป่วยโรคหลอดเลือดสมอง</h3>
+                <p>• <strong>ห้ามให้ยากันชักเพื่อป้องกัน (Primary Prophylaxis)</strong> ในผู้ป่วย Stroke ที่ไม่เคยชัก (<strong>Class III: No Benefit / Harm</strong>)</p>
+                <p>• <strong>หากเกิดอาการชักหลัง Stroke (Post-Stroke Seizure / Epilepsy):</strong> แนะนำเลือก <strong>Levetiracetam</strong> (500–1,000 mg IV/PO BID; ปรับตามไต) หรือ <strong>Lamotrigine</strong> เนื่องจากมีปฏิกิริยากับยา Stroke น้อยมาก</p>
+                <p>• <strong class="text-rose-700">หลีกเลี่ยงยากันชักกระตุ้นเอนไซม์ (Phenytoin, Carbamazepine, Phenobarbital)</strong> ในผู้ป่วยที่ใช้ <strong>DOACs หรือ Warfarin</strong> เพราะทำให้ระดับยาละลายลิ่มเลือดตกลงมากจนเกิด Stroke ซ้ำได้!</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // TAB 4: OPD CASE — DRUG ADJUSTMENT & SELECTION
+    // =========================================================================
+    function renderOpdTab() {
+      const sc = OPD_SCENARIOS[state.opdScenario];
+      return `
+        <div class="space-y-6">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+            <div class="flex items-center gap-2.5 mb-4">
+              <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center">
+                <i data-lucide="stethoscope" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold text-slate-900">OPD Case: แนวทางการเลือกยาและปรับขนาดยาผู้ป่วยนอก</h2>
+                <p class="text-xs text-slate-500">เลือกสถานการณ์ทางคลินิกเพื่อดูแผนการปรับยา Antiplatelet/Anticoagulant, ความดัน, ไขมัน และป้องกัน GI bleed</p>
+              </div>
+            </div>
+
+            <!-- Scenario Selector Buttons -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 mb-6">
+              ${Object.entries(OPD_SCENARIOS).map(([key, item]) => {
+                const active = state.opdScenario === key;
+                return `
+                  <button data-opd="${key}" class="opd-btn text-left p-3 rounded-xl border-2 transition ${
+                    active
+                      ? 'border-indigo-600 bg-indigo-50 shadow-sm'
+                      : 'border-slate-200 bg-white hover:bg-slate-50'
+                  }">
+                    <div class="text-[10px] font-bold uppercase tracking-wide ${active ? 'text-indigo-700' : 'text-slate-400'}">${item.badge}</div>
+                    <div class="text-xs font-bold text-slate-900 mt-1 leading-snug">${item.title}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Active OPD Plan Card -->
+            <div class="rounded-2xl border-2 border-indigo-200 bg-gradient-to-br from-white to-indigo-50/40 p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-indigo-100">
+                <h3 class="text-lg font-extrabold text-indigo-950">${sc.title}</h3>
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800">${sc.badge}</span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                <div class="bg-white rounded-xl p-4 border border-emerald-200 shadow-sm">
+                  <div class="font-bold text-emerald-800 mb-1.5 flex items-center gap-1.5"><i data-lucide="pill" class="w-4 h-4"></i> ยาหลักที่แนะนำ (First-Line Selection)</div>
+                  <p class="text-slate-700 leading-relaxed">${sc.firstLine}</p>
+                </div>
+                <div class="bg-white rounded-xl p-4 border border-blue-200 shadow-sm">
+                  <div class="font-bold text-blue-800 mb-1.5 flex items-center gap-1.5"><i data-lucide="sliders-horizontal" class="w-4 h-4"></i> การปรับยา / เปลี่ยนผ่าน (Adjustment & Timing)</div>
+                  <p class="text-slate-700 leading-relaxed">${sc.adjust}</p>
+                </div>
+                <div class="bg-white rounded-xl p-4 border border-amber-200 shadow-sm">
+                  <div class="font-bold text-amber-800 mb-1.5 flex items-center gap-1.5"><i data-lucide="gauge" class="w-4 h-4"></i> การคุมความดันโลหิต (BP Target)</div>
+                  <p class="text-slate-700 leading-relaxed">${sc.bp}</p>
+                </div>
+                <div class="bg-white rounded-xl p-4 border border-purple-200 shadow-sm">
+                  <div class="font-bold text-purple-800 mb-1.5 flex items-center gap-1.5"><i data-lucide="sparkles" class="w-4 h-4"></i> ไขมัน & ป้องกันเลือดออกทางเดินอาหาร</div>
+                  <p class="text-slate-700 leading-relaxed mb-1.5"><strong>Statin:</strong> ${sc.statin}</p>
+                  <p class="text-slate-700 leading-relaxed"><strong>GI / Monitoring:</strong> ${sc.gi}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Detailed ELAN Trial vs 1-3-6-12 Rule Module -->
+          <section class="bg-white rounded-2xl border-2 border-indigo-200 shadow-sm overflow-hidden">
+            <div class="bg-gradient-to-r from-indigo-900 to-blue-900 px-5 py-4 text-white">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0"><i data-lucide="calendar-clock" class="w-5 h-5 text-cyan-300"></i></span>
+                  <div>
+                    <h3 class="text-base sm:text-lg font-extrabold">เวลาเริ่ม Anticoagulant (DOAC) หลัง AIS ในผู้ป่วย AF: ELAN Trial vs 1-3-6-12 Rule</h3>
+                    <p class="text-xs text-blue-100">เปรียบเทียบแนวทางใหม่ <strong>ELAN (NEJM 2023 — อิงขนาดรอยโรค CT/MRI)</strong> กับ <strong>EHRA 1-3-6-12 Rule (อิง NIHSS)</strong></p>
+                  </div>
+                </div>
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">ELAN: sICH เพียง 0.2% ทั้ง 2 กลุ่ม</span>
+              </div>
+            </div>
+
+            <div class="p-4 sm:p-5 space-y-5">
+              <!-- Interactive Infarct Size Selector -->
+              <div>
+                <div class="text-xs font-bold text-slate-600 mb-2">เลือกขนาดรอยโรคบน CT/MRI หรือความรุนแรงอาการ เพื่อดูวันเริ่มยาและข้อควรระวัง:</div>
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                  ${Object.entries(OAC_TIMING_DATA).map(([key, item]) => {
+                    const active = state.oacTiming === key;
+                    return `
+                      <button data-oac="${key}" class="oac-timing-btn px-3 py-2.5 min-h-[44px] rounded-xl text-xs font-bold border-2 transition text-center ${
+                        active
+                          ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                          : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-indigo-50'
+                      }">${item.short}</button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <!-- Selected Infarct Detail Card -->
+              ${(() => {
+                const t = OAC_TIMING_DATA[state.oacTiming];
+                const borderCls = { emerald: 'border-emerald-300 bg-emerald-50/40', blue: 'border-blue-300 bg-blue-50/40', amber: 'border-amber-300 bg-amber-50/40', rose: 'border-rose-300 bg-rose-50/40' }[t.color];
+                return `
+                  <div class="rounded-2xl border-2 ${borderCls} p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">${t.label}</h4>
+                      <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-slate-700">${t.nihss}</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-700 bg-white/90 p-3 rounded-xl border border-slate-200">
+                      <strong class="text-slate-900">เกณฑ์ภาพรังสี (Imaging Definition):</strong> ${t.imaging}
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+                      <div class="bg-white rounded-xl p-3.5 border-2 border-emerald-300 shadow-sm">
+                        <div class="text-[11px] font-extrabold uppercase tracking-wide text-emerald-700 mb-1 flex items-center gap-1.5">
+                          <i data-lucide="sparkles" class="w-4 h-4"></i> แนวทาง ELAN Trial (NEJM 2023 — แนะนำ)
+                        </div>
+                        <p class="font-bold text-slate-900">${t.elan}</p>
+                      </div>
+                      <div class="bg-white rounded-xl p-3.5 border border-slate-300 shadow-sm">
+                        <div class="text-[11px] font-extrabold uppercase tracking-wide text-slate-600 mb-1 flex items-center gap-1.5">
+                          <i data-lucide="clock" class="w-4 h-4"></i> แนวทาง EHRA 1-3-6-12 Rule (เดิม)
+                        </div>
+                        <p class="font-bold text-slate-800">${t.ehra}</p>
+                      </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                      <div class="bg-white/80 p-3 rounded-xl border border-slate-200 text-slate-700">
+                        <strong class="text-blue-900">การทำ Repeat CT/MRI:</strong> ${t.repeatCt}
+                      </div>
+                      <div class="bg-white/80 p-3 rounded-xl border border-slate-200 text-slate-700">
+                        <strong class="text-indigo-900">Clinical Pearl:</strong> ${t.pearl}
+                      </div>
+                    </div>
+                  </div>
+                `;
+              })()}
+
+              <!-- Full Summary Table (Mobile Cards + iPad/Desktop Table) -->
+              <div>
+                <h4 class="font-bold text-slate-900 text-xs sm:text-sm mb-2.5 flex items-center gap-1.5">
+                  <i data-lucide="table" class="w-4 h-4 text-indigo-600"></i> ตารางสรุปเทียบวันเริ่มยา (ELAN Early vs ELAN Late vs 1-3-6-12 Rule)
+                </h4>
+
+                <!-- Mobile Stacked View -->
+                <div class="md:hidden space-y-2.5 text-xs">
+                  ${[
+                    ['TIA', 'ไม่มีรอยโรคใหม่ / NIHSS 0', 'ภายใน 24 ชม.', 'Day 1', 'bg-emerald-100 text-emerald-800'],
+                    ['Minor Stroke', 'รอยโรค ≤ 1.5 cm (หรือ Embolic shower)', '≤ 48 ชั่วโมง (Late: Day 3–4)', 'Day 3 (NIHSS < 8)', 'bg-emerald-100 text-emerald-800'],
+                    ['Moderate Stroke', 'Cortical superficial branch (MCA/ACA/PCA) หรือ 2 Minor', '≤ 48 ชั่วโมง (Late: Day 6–7)', 'Day 6 (NIHSS 8–15)', 'bg-blue-100 text-blue-800'],
+                    ['Major Stroke', 'Complete territory หรือ Brainstem/Cerebellum ≥ 1.5 cm', 'Day 6–7 (Late: Day 12–14)', 'Day 12–14 (NIHSS ≥ 16)', 'bg-amber-100 text-amber-900'],
+                    ['PH1 / PH2 (HT)', 'Confluent Parenchymal Hematoma / Mass effect', 'ห้ามเริ่มเร็ว (คัดออกจาก ELAN)', 'ชะลอ ≥ 14–21 วัน (+ Repeat CT)', 'bg-rose-100 text-rose-800']
+                  ].map(([lvl, img, elanT, ehraT, badge]) => `
+                    <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-1.5">
+                      <div class="flex items-center justify-between gap-2">
+                        <strong class="text-slate-900">${lvl}</strong>
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${badge}">${elanT}</span>
+                      </div>
+                      <p class="text-slate-600">${img}</p>
+                      <p class="text-slate-700"><strong>1-3-6-12 Rule:</strong> ${ehraT}</p>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <!-- iPad / Desktop Table -->
+                <div class="hidden md:block overflow-x-auto">
+                  <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                        <th class="p-2.5 font-bold">ระดับความรุนแรง</th>
+                        <th class="p-2.5 font-bold">นิยามขนาดรอยโรค (ELAN Imaging Criteria)</th>
+                        <th class="p-2.5 font-bold text-emerald-800">ELAN Early (แนะนำ)</th>
+                        <th class="p-2.5 font-bold text-slate-600">ELAN Late / 1-3-6-12 Rule</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                      <tr><td class="p-2.5 font-bold text-slate-900">TIA</td><td class="p-2.5 text-slate-700">ไม่พบรอยโรคใหม่บน CT/MRI, อาการหายสนิท</td><td class="p-2.5 font-bold text-emerald-700">ภายใน 24 ชม.</td><td class="p-2.5 text-slate-600">Day 1</td></tr>
+                      <tr><td class="p-2.5 font-bold text-slate-900">Minor Stroke</td><td class="p-2.5 text-slate-700">รอยโรค <strong>≤ 1.5 cm</strong> (Anterior/Posterior หรือ Embolic shower หลายจุดเล็กๆ)</td><td class="p-2.5 font-bold text-emerald-700">≤ 48 ชั่วโมง</td><td class="p-2.5 text-slate-600">Day 3–4 (NIHSS &lt; 8)</td></tr>
+                      <tr><td class="p-2.5 font-bold text-slate-900">Moderate Stroke</td><td class="p-2.5 text-slate-700">Cortical superficial branch (MCA/ACA/PCA), Internal border zone, หรือ <strong>2 Minor lesions</strong></td><td class="p-2.5 font-bold text-blue-700">≤ 48 ชั่วโมง</td><td class="p-2.5 text-slate-600">Day 6–7 (NIHSS 8–15)</td></tr>
+                      <tr><td class="p-2.5 font-bold text-slate-900">Major Stroke</td><td class="p-2.5 text-slate-700">Complete vascular territory, <strong>2 Moderate lesions</strong>, หรือ Brainstem/Cerebellum <strong>≥ 1.5 cm</strong></td><td class="p-2.5 font-bold text-amber-800">Day 6–7 (+ Repeat CT)</td><td class="p-2.5 text-slate-600">Day 12–14 (NIHSS ≥ 16)</td></tr>
+                      <tr class="bg-rose-50/40"><td class="p-2.5 font-bold text-rose-900">PH1 / PH2 (HT)</td><td class="p-2.5 text-rose-900">Parenchymal Hematoma (ก้อนเลือดในเนื้อสมองตาย/มี Mass effect)</td><td class="p-2.5 font-bold text-rose-700">ห้ามเริ่มเร็ว (คัดออก)</td><td class="p-2.5 font-semibold text-rose-800">ชะลอ ≥ 14–21 วัน (ถึง 4 สัปดาห์)</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Key Practical Rules Strip -->
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950">
+                  <strong>1. ระหว่างรอเริ่ม DOAC:</strong> ให้ <strong>Aspirin 81–325 mg OD</strong> ชั่วคราวได้ (หลังพ้น 24 ชม. หากได้ IVT) และ<strong>หยุด ASA ทันที</strong>เมื่อเริ่ม DOAC
+                </div>
+                <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-950">
+                  <strong>2. ห้าม Bridge ด้วย Heparin/LMWH:</strong> การให้ UFH/LMWH ขนาดรักษาในระยะเฉียบพลันของ AIS เพิ่มความเสี่ยง ICH โดยไม่ลด Stroke ซ้ำ
+                </div>
+                <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 text-blue-950">
+                  <strong>3. หลัง IVT / EVT:</strong> ใน ELAN มีผู้ป่วยที่ได้ IVT (~39%) และ EVT (~22%) ร่วมด้วย — เริ่มได้ตามเกณฑ์ ELAN หลัง CT ที่ 24 ชม. ยืนยันไม่มีเลือดออก
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- OPD Checklist Banner -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+              <h4 class="font-bold text-emerald-900 mb-1 flex items-center gap-1.5"><i data-lucide="calendar-check" class="w-4 h-4"></i> ตรวจซ้ำก่อนจ่ายยา DOAC ทุกนัด</h4>
+              <p class="text-emerald-800">คำนวณ CrCl (Cockcroft-Gault) อย่างน้อยปีละ 1 ครั้ง (หรือทุก 3–6 เดือนหาก CrCl &lt; 60 mL/min หรืออายุ ≥ 75 ปี) พร้อมเช็ค CBC/LFT</p>
+            </div>
+            <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+              <h4 class="font-bold text-blue-900 mb-1 flex items-center gap-1.5"><i data-lucide="scissors" class="w-4 h-4"></i> การหยุดยาก่อนผ่าตัด/ทำฟัน (Peri-op)</h4>
+              <p class="text-blue-800">Apixaban/Rivaroxaban หยุด 1 วัน (เสี่ยงเลือดออกต่ำ) หรือ 2 วัน (เสี่ยงสูง); Dabigatran หยุด 2–4 วันตาม CrCl; ไม่ต้อง Bridge heparin ใน NVAF ทั่วไป</p>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+              <h4 class="font-bold text-amber-900 mb-1 flex items-center gap-1.5"><i data-lucide="clipboard-check" class="w-4 h-4"></i> เช็ค Adherence & Red Flags</h4>
+              <p class="text-amber-800">ย้ำให้กิน Rivaroxaban 15/20 mg <strong>พร้อมอาหาร</strong> เสมอ, ห้ามแกะแคปซูล Dabigatran, และเช็คอาการจ้ำเลือด/อุจจาระดำทุก visit</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // TAB 5: AKI, CKD & ABNORMAL LIVER FUNCTION
+    // =========================================================================
+    function renderOrganTab() {
+      const crclVal = calcCrCl(state.crcl);
+      const { age, weight, scr, sex, childPugh } = state.crcl;
+
+      // Apixaban 2-of-3 criteria
+      const apixCriteria = (age >= 80 ? 1 : 0) + (weight <= 60 ? 1 : 0) + (scr >= 1.5 ? 1 : 0);
+
+      // Compute dynamic status for each DOAC
+      const apixRenal = crclVal < 15
+        ? { text: 'หลีกเลี่ยง / ไม่แนะนำ (CrCl < 15; ESRD พิจารณาเฉพาะราย)', cls: 'bg-rose-100 text-rose-800' }
+        : (crclVal < 30 || apixCriteria >= 2)
+          ? { text: `ลดขนาด: 2.5 mg BID (${crclVal < 30 ? 'CrCl 15–29' : `เข้าเกณฑ์ ${apixCriteria}/3 ข้อ`})`, cls: 'bg-amber-100 text-amber-900' }
+          : { text: 'ขนาดปกติ: 5 mg BID', cls: 'bg-emerald-100 text-emerald-800' };
+
+      const dabiRenal = crclVal < 30
+        ? { text: 'ห้ามใช้เด็ดขาด (Contraindicated CrCl < 30)', cls: 'bg-rose-100 text-rose-800' }
+        : (crclVal <= 50 || age >= 80)
+          ? { text: 'ลดขนาด: 110 mg BID (CrCl 30–50 หรือ อายุ ≥ 80)', cls: 'bg-amber-100 text-amber-900' }
+          : { text: 'ขนาดปกติ: 150 mg BID', cls: 'bg-emerald-100 text-emerald-800' };
+
+      const rivaRenal = crclVal < 15
+        ? { text: 'ห้ามใช้ / ไม่แนะนำ (CrCl < 15)', cls: 'bg-rose-100 text-rose-800' }
+        : crclVal < 50
+          ? { text: 'ลดขนาด: 15 mg OD (พร้อมอาหาร)', cls: 'bg-amber-100 text-amber-900' }
+          : { text: 'ขนาดปกติ: 20 mg OD (พร้อมอาหาร)', cls: 'bg-emerald-100 text-emerald-800' };
+
+      const edoxRenal = crclVal < 15
+        ? { text: 'ห้ามใช้ (CrCl < 15)', cls: 'bg-rose-100 text-rose-800' }
+        : crclVal > 95
+          ? { text: 'หลีกเลี่ยงใน NVAF (CrCl > 95 ประสิทธิภาพลดลง)', cls: 'bg-rose-100 text-rose-800' }
+          : (crclVal <= 50 || weight <= 60)
+            ? { text: `ลดขนาด: 30 mg OD (${crclVal <= 50 ? 'CrCl 15–50' : 'น้ำหนัก ≤ 60 kg'})`, cls: 'bg-amber-100 text-amber-900' }
+            : { text: 'ขนาดปกติ: 60 mg OD', cls: 'bg-emerald-100 text-emerald-800' };
+
+      const liverStatus = (drug) => {
+        if (childPugh === 'C') return { text: 'ห้ามใช้ (Child-Pugh C)', cls: 'bg-rose-100 text-rose-800' };
+        if (childPugh === 'B') {
+          if (drug === 'rivaroxaban') return { text: 'ห้ามใช้ (Child-Pugh B/C)', cls: 'bg-rose-100 text-rose-800' };
+          return { text: 'ใช้ด้วยความระวังสูง (Child-Pugh B)', cls: 'bg-amber-100 text-amber-900' };
+        }
+        return { text: 'ใช้ได้ปกติ (Child-Pugh A)', cls: 'bg-emerald-100 text-emerald-800' };
+      };
+
+      return `
+        <div class="space-y-6">
+          <!-- Interactive CrCl & Child-Pugh Calculator -->
+          <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+                  <i data-lucide="activity" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h2 class="text-base sm:text-lg font-extrabold text-slate-900">คำนวณ CrCl (Cockcroft-Gault) & ปรับขนาดยาในโรคไต/ตับ</h2>
+                  <p class="text-xs text-slate-500">ต้องใช้ <strong>Cockcroft-Gault CrCl</strong> (Actual Body Weight) ในการปรับขนาด DOACs เสมอ — <em>อย่าใช้ eGFR แทน</em></p>
+                </div>
+              </div>
+              <div class="px-4 py-2 rounded-xl border-2 ${crclVal < 30 ? 'bg-rose-50 border-rose-300 text-rose-800' : crclVal < 50 ? 'bg-amber-50 border-amber-300 text-amber-900' : 'bg-emerald-50 border-emerald-300 text-emerald-800'} text-center">
+                <div class="text-[11px] font-semibold">Calculated CrCl</div>
+                <div class="text-2xl font-extrabold">${crclVal} <span class="text-xs font-bold">mL/min</span></div>
+              </div>
+            </div>
+
+            <!-- Inputs Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-5">
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1" for="in-age">อายุ (ปี)</label>
+                <input id="in-age" type="number" min="18" max="110" value="${age}" class="organ-input w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1" for="in-wt">น้ำหนัก (kg)</label>
+                <input id="in-wt" type="number" min="30" max="200" value="${weight}" class="organ-input w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1" for="in-scr">SCr (mg/dL)</label>
+                <input id="in-scr" type="number" min="0.3" max="15" step="0.1" value="${scr}" class="organ-input w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1" for="in-sex">เพศ</label>
+                <select id="in-sex" class="organ-input w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                  <option value="M" ${sex === 'M' ? 'selected' : ''}>ชาย (×1.0)</option>
+                  <option value="F" ${sex === 'F' ? 'selected' : ''}>หญิง (×0.85)</option>
+                </select>
+              </div>
+              <div class="col-span-2 sm:col-span-1">
+                <label class="block text-xs font-bold text-slate-600 mb-1" for="in-cp">ตับ (Child-Pugh)</label>
+                <select id="in-cp" class="organ-input w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                  <option value="A" ${childPugh === 'A' ? 'selected' : ''}>Class A (ปกติ/อ่อน)</option>
+                  <option value="B" ${childPugh === 'B' ? 'selected' : ''}>Class B (ปานกลาง)</option>
+                  <option value="C" ${childPugh === 'C' ? 'selected' : ''}>Class C (ตับแข็งรุนแรง)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Live DOAC Recommendation: Mobile Cards (iPhone / Android) -->
+            <div class="md:hidden space-y-3">
+              ${[
+                ['Apixaban', apixRenal, liverStatus('apixaban'), 'ลดเหลือ 2.5 mg BID ถ้า CrCl 15–29 หรือ ≥2 ข้อ: อายุ ≥80, นน. ≤60 kg, SCr ≥1.5'],
+                ['Dabigatran', dabiRenal, liverStatus('dabigatran'), 'ขับทางไต 80%! ห้ามใช้เมื่อ CrCl < 30; 110 mg BID เมื่อ CrCl 30–50 / อายุ ≥80'],
+                ['Rivaroxaban', rivaRenal, liverStatus('rivaroxaban'), '15 mg OD พร้อมอาหารเมื่อ CrCl 15–49; ห้ามใช้ตั้งแต่ Child-Pugh B ขึ้นไป'],
+                ['Edoxaban', edoxRenal, liverStatus('edoxaban'), '30 mg OD เมื่อ CrCl 15–50 หรือ นน. ≤60 kg; ห้ามใช้เมื่อ CrCl >95 หรือ <15']
+              ].map(([name, renal, liv, note]) => `
+                <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 space-y-2">
+                  <div class="font-extrabold text-slate-900 text-sm">${name}</div>
+                  <div class="flex flex-col gap-1.5">
+                    <div class="text-[11px] font-semibold text-slate-500">ไต (CrCl ${crclVal} mL/min):</div>
+                    <span class="inline-block px-2.5 py-1.5 rounded-lg font-bold text-xs ${renal.cls}">${renal.text}</span>
+                    <div class="text-[11px] font-semibold text-slate-500 mt-1">ตับ (Child-Pugh ${childPugh}):</div>
+                    <span class="inline-block px-2.5 py-1.5 rounded-lg font-bold text-xs ${liv.cls}">${liv.text}</span>
+                  </div>
+                  <p class="text-[11px] text-slate-600 pt-1 border-t border-slate-200">${note}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Live DOAC Recommendation Table (iPad / Desktop) -->
+            <div class="hidden md:block overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                    <th class="p-3 font-bold">ยา (DOACs)</th>
+                    <th class="p-3 font-bold">คำแนะนำตามไต (CrCl ${crclVal})</th>
+                    <th class="p-3 font-bold">คำแนะนำตามตับ (Child-Pugh ${childPugh})</th>
+                    <th class="p-3 font-bold">เกณฑ์ปรับขนาดหลัก</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr>
+                    <td class="p-3 font-extrabold text-slate-900">Apixaban</td>
+                    <td class="p-3"><span class="inline-block px-2.5 py-1 rounded-lg font-bold text-xs ${apixRenal.cls}">${apixRenal.text}</span></td>
+                    <td class="p-3"><span class="inline-block px-2.5 py-1 rounded-lg font-bold text-xs ${liverStatus('apixaban').cls}">${liverStatus('apixaban').text}</span></td>
+                    <td class="p-3 text-xs text-slate-600">ลดเหลือ 2.5 mg BID ถ้า CrCl 15–29 หรือ ≥2 ข้อ: อายุ ≥80, นน. ≤60 kg, SCr ≥1.5</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-extrabold text-slate-900">Dabigatran</td>
+                    <td class="p-3"><span class="inline-block px-2.5 py-1 rounded-lg font-bold text-xs ${dabiRenal.cls}">${dabiRenal.text}</span></td>
+                    <td class="p-3"><span class="inline-block px-2.5 py-1 rounded-lg font-bold text-xs ${liverStatus('dabigatran').cls}">${liverStatus('dabigatran').text}</span></td>
+                    <td class="p-3 text-xs text-slate-600">ขับทางไต 80%! ห้ามใช้เมื่อ CrCl &lt; 30; 110 mg BID เมื่อ CrCl 30–50 / อายุ ≥80</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-extrabold text-slate-900">Rivaroxaban</td>
+                    <td class="p-3"><span class="inline-block px-2.5 py-1 rounded-lg font-bold text-xs ${rivaRenal.cls}">${rivaRenal.text}</span></td>
+                    <td class="p-3"><span class="inline-block px-2.5 py-1 rounded-lg font-bold text-xs ${liverStatus('rivaroxaban').cls}">${liverStatus('rivaroxaban').text}</span></td>
+                    <td class="p-3 text-xs text-slate-600">15 mg OD พร้อมอาหารเมื่อ CrCl 15–49; <strong>ห้ามใช้ตั้งแต่ Child-Pugh B ขึ้นไป</strong></td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-extrabold text-slate-900">Edoxaban</td>
+                    <td class="p-3"><span class="inline-block px-2.5 py-1 rounded-lg font-bold text-xs ${edoxRenal.cls}">${edoxRenal.text}</span></td>
+                    <td class="p-3"><span class="inline-block px-2.5 py-1 rounded-lg font-bold text-xs ${liverStatus('edoxaban').cls}">${liverStatus('edoxaban').text}</span></td>
+                    <td class="p-3 text-xs text-slate-600">30 mg OD เมื่อ CrCl 15–50 หรือ นน. ≤60 kg; <strong>ห้ามใช้เมื่อ CrCl &gt;95 หรือ &lt;15</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- AKI, Warfarin & Antiplatelets in Renal/Liver -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+            <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-4">
+              <h3 class="font-extrabold text-rose-900 mb-2 flex items-center gap-1.5"><i data-lucide="alert-octagon" class="w-4 h-4"></i> ภาวะไตวายเฉียบพลัน (AKI)</h3>
+              <ul class="space-y-1.5 text-rose-950 list-disc pl-4">
+                <li><strong>พักยา DOACs ชั่วคราว</strong> หากค่าไตแย่ลงเร็ว (Unstable AKI) เพราะยาจะสะสมและเสี่ยงเลือดออกรุนแรง (โดยเฉพาะ Dabigatran)</li>
+                <li>หากความเสี่ยงลิ่มเลือดสูงมาก ให้สลับใช้ <strong>IV UFH</strong> ชั่วคราวจนกว่าไตคงที่</li>
+                <li>หลีกเลี่ยง Mannitol และ NSAIDs ในผู้ป่วย AKI</li>
+              </ul>
+            </div>
+
+            <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-4">
+              <h3 class="font-extrabold text-blue-900 mb-2 flex items-center gap-1.5"><i data-lucide="droplet" class="w-4 h-4"></i> Warfarin ใน CKD / โรคตับ</h3>
+              <ul class="space-y-1.5 text-blue-950 list-disc pl-4">
+                <li><strong>CKD / ESRD:</strong> ไม่ต้องปรับขนาดตาม CrCl แต่เสี่ยงเลือดออกและ INR แกว่งง่ายขึ้น ควรเริ่มขนาดต่ำและเจาะ INR ถี่</li>
+                <li><strong>Abnormal LFT / Cirrhosis:</strong> ตับสร้าง Clotting factors ลดลง ทำให้ไวต่อ Warfarin มาก; หลีกเลี่ยงหากมี Coagulopathy (baseline INR สูง) หรือ Bleeding risk สูง</li>
+              </ul>
+            </div>
+
+            <div class="bg-teal-50 border-2 border-teal-200 rounded-2xl p-4">
+              <h3 class="font-extrabold text-teal-900 mb-2 flex items-center gap-1.5"><i data-lucide="pill" class="w-4 h-4"></i> Antiplatelets ใน CKD / โรคตับ</h3>
+              <ul class="space-y-1.5 text-teal-950 list-disc pl-4">
+                <li><strong>ASA & Clopidogrel:</strong> ไม่ต้องปรับขนาดใน CKD แต่ความเสี่ยงเลือดออกจาก Uremic platelet dysfunction สูงขึ้น</li>
+                <li><strong>Ticagrelor:</strong> ไม่ต้องปรับใน CKD แต่ <strong>ห้ามใช้ใน Severe Hepatic Impairment (Child-Pugh C)</strong></li>
+                <li><strong>Cilostazol:</strong> ไม่ต้องปรับใน CKD แต่อย่าใช้ในตับแข็งปานกลาง-รุนแรง (Child-Pugh B–C)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // TAB 6: PREGNANCY & LACTATION
+    // =========================================================================
+    function renderPregnancyTab() {
+      const rows = [
+        {
+          drug: 'IV Thrombolytics (Alteplase / TNK)',
+          t1: { label: 'พิจารณาเฉพาะราย (ไม่ผ่านรก)', cls: 'bg-amber-100 text-amber-900' },
+          t23: { label: 'พิจารณาเฉพาะราย (ไม่ผ่านรก)', cls: 'bg-amber-100 text-amber-900' },
+          lact: { label: 'ปลอดภัย / น่าจะปลอดภัย', cls: 'bg-emerald-100 text-emerald-800' },
+          note: 'Alteplase และ TNK โมเลกุลใหญ่ไม่ผ่านรก; การตั้งครรภ์ไม่ใช่ข้อห้ามเด็ดขาดใน Disabling AIS (ปรึกษาสูติแพทย์ร่วม; ระวังเลือดออกสูงขึ้นในช่วง Early postpartum)'
+        },
+        {
+          drug: 'Low-Dose Aspirin (81–100 mg/วัน)',
+          t1: { label: 'ใช้ได้ (นิยมหลัง 12 สัปดาห์)', cls: 'bg-emerald-100 text-emerald-800' },
+          t23: { label: 'ปลอดภัย (First-Line)', cls: 'bg-emerald-100 text-emerald-800' },
+          lact: { label: 'ปลอดภัย (ขนาดต่ำ)', cls: 'bg-emerald-100 text-emerald-800' },
+          note: 'เป็นยาต้านเกล็ดเลือดหลักที่ปลอดภัยที่สุดในหญิงตั้งครรภ์และให้นมบุตร (หลีกเลี่ยง ASA ขนาดสูง >150 mg/วัน ในไตรมาส 3 เพราะเสี่ยงปิด Ductus arteriosus)'
+        },
+        {
+          drug: 'Clopidogrel / Ticagrelor / Cilostazol',
+          t1: { label: 'ข้อมูลจำกัด — ใช้เมื่อจำเป็น', cls: 'bg-amber-100 text-amber-900' },
+          t23: { label: 'ข้อมูลจำกัด (หยุดก่อนคลอด 5–7 วัน)', cls: 'bg-amber-100 text-amber-900' },
+          lact: { label: 'หลีกเลี่ยง / ข้อมูลจำกัด', cls: 'bg-rose-100 text-rose-800' },
+          note: 'Clopidogrel ใช้ได้เฉพาะกรณีมีข้อบ่งชี้ชัดเจน (เช่น แพ้ ASA หรือเพิ่งใส่ Stent); หลีกเลี่ยง Ticagrelor และ Cilostazol ในตั้งครรภ์/ให้นมบุตร'
+        },
+        {
+          drug: 'LMWH (Enoxaparin) / UFH',
+          t1: { label: 'ปลอดภัย (ยาหลักอันดับ 1)', cls: 'bg-emerald-100 text-emerald-800' },
+          t23: { label: 'ปลอดภัย (ยาหลักอันดับ 1)', cls: 'bg-emerald-100 text-emerald-800' },
+          lact: { label: 'ปลอดภัยมาก', cls: 'bg-emerald-100 text-emerald-800' },
+          note: 'ไม่ผ่านรกและไม่ถูกดูดซึมทางเดินอาหารทารกในน้ำนม เป็น Anticoagulant มาตรฐานตลอดการตั้งครรภ์ (หยุดก่อนคลอด/บล็อกหลัง 12–24 ชม.)'
+        },
+        {
+          drug: 'Warfarin (VKA)',
+          t1: { label: 'ห้ามใช้! (Teratogenic สัปดาห์ 6–12)', cls: 'bg-rose-100 text-rose-800' },
+          t23: { label: 'หลีกเลี่ยง (ยกเว้น Mechanical Valve)', cls: 'bg-rose-100 text-rose-800' },
+          lact: { label: 'ปลอดภัยในให้นมบุตร!', cls: 'bg-emerald-100 text-emerald-800' },
+          note: 'ผ่านรกทำให้เกิด Warfarin embryopathy และ Fetal ICH (อาจพิจารณาใน Mechanical valve เฉพาะรายภายใต้สูติ-อายุรแพทย์โรคหัวใจ); ขับออกทางน้ำนมในรูป Inactive จึงให้นมบุตรได้ปลอดภัย'
+        },
+        {
+          drug: 'DOACs (Apixaban, Dabigatran, Rivaroxaban, Edoxaban)',
+          t1: { label: 'ห้ามใช้เด็ดขาด', cls: 'bg-rose-100 text-rose-800' },
+          t23: { label: 'ห้ามใช้เด็ดขาด', cls: 'bg-rose-100 text-rose-800' },
+          lact: { label: 'ห้ามใช้ / หลีกเลี่ยง', cls: 'bg-rose-100 text-rose-800' },
+          note: 'โมเลกุลเล็กผ่านรกและขับออกทางน้ำนมได้ ยังไม่มีข้อมูลความปลอดภัยในทารก — ต้องเปลี่ยนเป็น LMWH ทันทีที่วางแผนหรือทราบว่าตั้งครรภ์'
+        },
+        {
+          drug: 'Statins (Atorvastatin, Rosuvastatin)',
+          t1: { label: 'หลีกเลี่ยง / หยุดยา', cls: 'bg-rose-100 text-rose-800' },
+          t23: { label: 'หลีกเลี่ยง (เว้นความเสี่ยงสูงมาก)', cls: 'bg-amber-100 text-amber-900' },
+          lact: { label: 'ไม่แนะนำระหว่างให้นมบุตร', cls: 'bg-rose-100 text-rose-800' },
+          note: 'หยุด Statin เมื่อทราบว่าตั้งครรภ์และช่วงให้นมบุตร (ยกเว้นผู้ป่วย Homozygous FH หรือความเสี่ยง CV รุนแรงมากภายใต้ดุลยพินิจแพทย์)'
+        }
+      ];
+
+      return `
+        <div class="space-y-6">
+          <div class="bg-gradient-to-r from-pink-600 to-rose-600 rounded-2xl p-5 text-white shadow-md">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+                <i data-lucide="baby" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h2 class="text-lg sm:text-xl font-extrabold">การใช้ยาโรคหลอดเลือดสมองในหญิงตั้งครรภ์และให้นมบุตร</h2>
+                <p class="text-xs sm:text-sm text-pink-100 mt-0.5">หลักการสำคัญ: "What is good for the mother is good for the baby" — รักษาฉุกเฉิน (IVT/EVT) ได้เมื่อประโยชน์เหนือความเสี่ยง</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile Cards (iPhone / Android) -->
+          <div class="md:hidden space-y-3">
+            ${rows.map(r => `
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5">
+                <h3 class="font-extrabold text-slate-900 text-sm">${r.drug}</h3>
+                <div class="grid grid-cols-1 gap-1.5 text-xs">
+                  <div class="flex items-center justify-between gap-2 bg-slate-50 px-2.5 py-1.5 rounded-lg">
+                    <span class="font-semibold text-slate-600">ไตรมาส 1:</span>
+                    <span class="px-2 py-0.5 rounded font-bold text-[11px] text-right ${r.t1.cls}">${r.t1.label}</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 bg-slate-50 px-2.5 py-1.5 rounded-lg">
+                    <span class="font-semibold text-slate-600">ไตรมาส 2–3:</span>
+                    <span class="px-2 py-0.5 rounded font-bold text-[11px] text-right ${r.t23.cls}">${r.t23.label}</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 bg-slate-50 px-2.5 py-1.5 rounded-lg">
+                    <span class="font-semibold text-slate-600">ให้นมบุตร:</span>
+                    <span class="px-2 py-0.5 rounded font-bold text-[11px] text-right ${r.lact.cls}">${r.lact.label}</span>
+                  </div>
+                </div>
+                <p class="text-xs text-slate-700 leading-relaxed pt-1 border-t border-slate-100">${r.note}</p>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- iPad / Desktop Table -->
+          <section class="hidden md:block bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                    <th class="p-3.5 font-bold">กลุ่มยา / ชื่อยา</th>
+                    <th class="p-3.5 font-bold text-center">ไตรมาส 1 (0–12 wks)</th>
+                    <th class="p-3.5 font-bold text-center">ไตรมาส 2–3</th>
+                    <th class="p-3.5 font-bold text-center">ให้นมบุตร (Lactation)</th>
+                    <th class="p-3.5 font-bold">คำแนะนำทางคลินิกสำคัญ</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${rows.map(r => `
+                    <tr class="hover:bg-slate-50/70">
+                      <td class="p-3.5 font-bold text-slate-900 min-w-[160px]">${r.drug}</td>
+                      <td class="p-3.5 text-center"><span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold ${r.t1.cls}">${r.t1.label}</span></td>
+                      <td class="p-3.5 text-center"><span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold ${r.t23.cls}">${r.t23.label}</span></td>
+                      <td class="p-3.5 text-center"><span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold ${r.lact.cls}">${r.lact.label}</span></td>
+                      <td class="p-3.5 text-xs text-slate-700 min-w-[230px]">${r.note}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // TAB 7: DRUG INTERACTION CHECKER
+    // =========================================================================
+    function renderDdiTab() {
+      const res = evaluateDDI(state.ddi.primary, state.ddi.comed);
+      const colorMap = {
+        rose: 'border-rose-400 bg-rose-50 text-rose-950',
+        amber: 'border-amber-400 bg-amber-50 text-amber-950',
+        emerald: 'border-emerald-400 bg-emerald-50 text-emerald-950'
+      };
+      const badgeMap = {
+        rose: 'bg-rose-600 text-white',
+        amber: 'bg-amber-500 text-white',
+        emerald: 'bg-emerald-600 text-white'
+      };
+
+      const q = state.ddi.search.trim().toLowerCase();
+      const filteredTable = q
+        ? DDI_QUICK_TABLE.filter(r => (r.pair + r.mech + r.action).toLowerCase().includes(q))
+        : DDI_QUICK_TABLE;
+
+      return `
+        <div class="space-y-6">
+          <!-- Interactive Checker -->
+          <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+            <div class="flex items-center gap-2.5 mb-4">
+              <div class="w-9 h-9 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center">
+                <i data-lucide="git-compare-arrows" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold text-slate-900">เครื่องมือเช็คปฏิกิริยาระหว่างยา (Interactive Stroke DDI Checker)</h2>
+                <p class="text-xs text-slate-500">เลือกยาหลักกลุ่ม Stroke และยาร่วม (รวมถึงยากันชัก, PPI, ยาหัวใจ, ยาฆ่าเชื้อ, NSAIDs, สมุนไพร)</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+              <div>
+                <label for="ddi-primary" class="block text-xs font-bold text-slate-700 mb-1.5">1. ยาหลักโรคหลอดเลือดสมอง (Primary Stroke Drug)</label>
+                <select id="ddi-primary" class="w-full rounded-xl border-2 border-purple-200 bg-white px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:border-purple-500 focus:outline-none">
+                  ${DDI_PRIMARY_DRUGS.map(d => `<option value="${d.id}" ${state.ddi.primary === d.id ? 'selected' : ''}>${d.name}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label for="ddi-comed" class="block text-xs font-bold text-slate-700 mb-1.5">2. ยาร่วม / สมุนไพรที่ต้องการตรวจสอบ (Co-Medication)</label>
+                <select id="ddi-comed" class="w-full rounded-xl border-2 border-purple-200 bg-white px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:border-purple-500 focus:outline-none">
+                  ${DDI_COMEDS.map(d => `<option value="${d.id}" ${state.ddi.comed === d.id ? 'selected' : ''}>${d.name}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+
+            <!-- Checker Result Box -->
+            <div class="rounded-2xl border-2 p-5 ${colorMap[res.color]}">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full text-xs font-extrabold ${badgeMap[res.color]}">${res.badge}</span>
+                <span class="text-xs font-semibold opacity-80">ผลการประเมินปฏิกิริยาระหว่างยา</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+                <div class="bg-white/80 rounded-xl p-3 border border-black/5">
+                  <div class="font-bold text-slate-900 mb-1">กลไก (Mechanism)</div>
+                  <p class="text-slate-700">${res.mechanism}</p>
+                </div>
+                <div class="bg-white/80 rounded-xl p-3 border border-black/5">
+                  <div class="font-bold text-slate-900 mb-1">ผลทางคลินิก (Clinical Effect)</div>
+                  <p class="text-slate-700">${res.effect}</p>
+                </div>
+                <div class="bg-white/95 rounded-xl p-3 border border-black/10">
+                  <div class="font-bold text-slate-900 mb-1">แนวทางจัดการ (Action / ทางเลือก)</div>
+                  <p class="font-semibold text-slate-900">${res.action}</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Searchable Quick DDI Table -->
+          <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <h3 class="font-bold text-slate-900 text-base">คู่ยาปฏิกิริยาสำคัญที่พบบ่อยบนหอผู้ป่วยและ OPD</h3>
+              <div class="relative w-full sm:w-72">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+                <input id="ddi-search" type="text" value="${state.ddi.search}" placeholder="ค้นหาชื่อยา เช่น Phenytoin, PPI, Amiodarone..." class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-purple-500 focus:outline-none" />
+              </div>
+            </div>
+
+            <!-- Mobile Cards (iPhone / Android) -->
+            <div class="md:hidden space-y-3">
+              ${filteredTable.length ? filteredTable.map(r => `
+                <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 space-y-2 text-xs">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="font-extrabold text-slate-900 leading-snug">${r.pair}</div>
+                    <span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold border ${r.sevClass}">${r.severity}</span>
+                  </div>
+                  <p class="text-slate-700"><strong>กลไก:</strong> ${r.mech}</p>
+                  <p class="text-slate-900 font-semibold bg-white p-2 rounded-lg border border-slate-200"><strong>การจัดการ:</strong> ${r.action}</p>
+                </div>
+              `).join('') : `<div class="p-6 text-center text-xs text-slate-400">ไม่พบคู่ยาที่ตรงกับคำค้นหา</div>`}
+            </div>
+
+            <!-- iPad / Desktop Table -->
+            <div class="hidden md:block overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                    <th class="p-3 font-bold">คู่ยา (Drug Pair)</th>
+                    <th class="p-3 font-bold text-center">ระดับความรุนแรง</th>
+                    <th class="p-3 font-bold">กลไก & ผลกระทบ</th>
+                    <th class="p-3 font-bold">การจัดการทางคลินิก</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${filteredTable.length ? filteredTable.map(r => `
+                    <tr class="hover:bg-slate-50">
+                      <td class="p-3 font-bold text-slate-900">${r.pair}</td>
+                      <td class="p-3 text-center"><span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold border ${r.sevClass}">${r.severity}</span></td>
+                      <td class="p-3 text-slate-700">${r.mech}</td>
+                      <td class="p-3 font-semibold text-slate-900">${r.action}</td>
+                    </tr>
+                  `).join('') : `<tr><td colspan="4" class="p-6 text-center text-slate-400">ไม่พบคู่ยาที่ตรงกับคำค้นหา</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // TAB 8: COMORBIDITIES PRECAUTIONS
+    // =========================================================================
+    function renderComorbidTab() {
+      const items = state.comorbidFilter === 'all'
+        ? COMORBIDITIES
+        : COMORBIDITIES.filter(c => c.group === state.comorbidFilter);
+
+      const theme = {
+        rose: 'border-rose-300 bg-rose-50/40',
+        amber: 'border-amber-300 bg-amber-50/40',
+        blue: 'border-blue-300 bg-blue-50/40',
+        teal: 'border-teal-300 bg-teal-50/40',
+        indigo: 'border-indigo-300 bg-indigo-50/40'
+      };
+      const badgeTheme = {
+        rose: 'bg-rose-100 text-rose-800',
+        amber: 'bg-amber-100 text-amber-900',
+        blue: 'bg-blue-100 text-blue-800',
+        teal: 'bg-teal-100 text-teal-800',
+        indigo: 'bg-indigo-100 text-indigo-800'
+      };
+
+      return `
+        <div class="space-y-6">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center">
+                  <i data-lucide="heart-pulse" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h2 class="text-base sm:text-lg font-extrabold text-slate-900">ภาวะโรคร่วมที่ต้องระมัดระวังระหว่างใช้ Antiplatelet, Warfarin และ DOACs</h2>
+                  <p class="text-xs text-slate-500">ครอบคลุม Apixaban, Dabigatran, Rivaroxaban, Edoxaban, Warfarin และ Antiplatelets</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${[
+                  ['all', 'ทั้งหมด'],
+                  ['doac', 'DOACs'],
+                  ['warfarin', 'Warfarin'],
+                  ['antiplatelet', 'Antiplatelets']
+                ].map(([val, lbl]) => `
+                  <button data-comorbid="${val}" class="comorbid-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+                    state.comorbidFilter === val
+                      ? 'bg-teal-700 text-white border-teal-700'
+                      : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                  }">${lbl}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${items.map(c => `
+                <div class="rounded-xl border-2 ${theme[c.color]} p-4 card-hover">
+                  <div class="flex items-start justify-between gap-2 mb-2">
+                    <div class="flex items-center gap-2">
+                      <i data-lucide="${c.icon}" class="w-5 h-5 text-slate-800 shrink-0"></i>
+                      <h3 class="font-bold text-slate-900 text-sm sm:text-base">${c.title}</h3>
+                    </div>
+                  </div>
+                  <div class="mb-2.5">
+                    <span class="inline-block text-xs font-extrabold px-2.5 py-0.5 rounded-full ${badgeTheme[c.color]}">${c.alert}</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${c.detail}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // MAIN RENDER & EVENT BINDING
+    // =========================================================================
+    function renderApp() {
+      renderTabs();
+      const root = document.getElementById('app-content');
+      if (state.activeTab === 'acute') root.innerHTML = renderAcuteTab();
+      else if (state.activeTab === 'evidence') root.innerHTML = renderEvidenceTab();
+      else if (state.activeTab === 'emergency') root.innerHTML = renderEmergencyTab();
+      else if (state.activeTab === 'opd') root.innerHTML = renderOpdTab();
+      else if (state.activeTab === 'organ') root.innerHTML = renderOrganTab();
+      else if (state.activeTab === 'pregnancy') root.innerHTML = renderPregnancyTab();
+      else if (state.activeTab === 'ddi') root.innerHTML = renderDdiTab();
+      else if (state.activeTab === 'comorbid') root.innerHTML = renderComorbidTab();
+
+      bindTabEvents();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function bindTabEvents() {
+      // Acute tab events
+      const wtInput = document.getElementById('weight-input');
+      const wtSlider = document.getElementById('weight-slider');
+      if (wtInput && wtSlider) {
+        wtInput.addEventListener('input', (e) => {
+          const val = parseFloat(e.target.value);
+          if (!isNaN(val) && val >= 30 && val <= 200) {
+            state.weightKg = val;
+            renderApp();
+            const el = document.getElementById('weight-input');
+            if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+          }
+        });
+        wtSlider.addEventListener('input', (e) => {
+          state.weightKg = parseFloat(e.target.value);
+          renderApp();
+        });
+      }
+      document.querySelectorAll('.dapt-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.daptFilter = btn.dataset.dapt;
+          renderApp();
+        });
+      });
+
+      // Evidence tab events
+      document.querySelectorAll('.ev-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.evidenceFilter = btn.dataset.ev;
+          renderApp();
+        });
+      });
+
+      // OPD tab events
+      document.querySelectorAll('.opd-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.opdScenario = btn.dataset.opd;
+          renderApp();
+        });
+      });
+      document.querySelectorAll('.oac-timing-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.oacTiming = btn.dataset.oac;
+          renderApp();
+        });
+      });
+
+      // Organ tab events
+      const inAge = document.getElementById('in-age');
+      const inWt = document.getElementById('in-wt');
+      const inScr = document.getElementById('in-scr');
+      const inSex = document.getElementById('in-sex');
+      const inCp = document.getElementById('in-cp');
+      if (inAge && inWt && inScr && inSex && inCp) {
+        const updateOrgan = (focusId) => {
+          state.crcl = {
+            age: parseFloat(inAge.value) || 70,
+            weight: parseFloat(inWt.value) || 60,
+            scr: parseFloat(inScr.value) || 1.0,
+            sex: inSex.value,
+            childPugh: inCp.value
+          };
+          renderApp();
+          if (focusId) {
+            const el = document.getElementById(focusId);
+            if (el) el.focus();
+          }
+        };
+        inAge.addEventListener('change', () => updateOrgan('in-age'));
+        inWt.addEventListener('change', () => updateOrgan('in-wt'));
+        inScr.addEventListener('change', () => updateOrgan('in-scr'));
+        inSex.addEventListener('change', () => updateOrgan());
+        inCp.addEventListener('change', () => updateOrgan());
+      }
+
+      // DDI tab events
+      const ddiPrimary = document.getElementById('ddi-primary');
+      const ddiComed = document.getElementById('ddi-comed');
+      const ddiSearch = document.getElementById('ddi-search');
+      if (ddiPrimary && ddiComed) {
+        ddiPrimary.addEventListener('change', (e) => {
+          state.ddi.primary = e.target.value;
+          renderApp();
+        });
+        ddiComed.addEventListener('change', (e) => {
+          state.ddi.comed = e.target.value;
+          renderApp();
+        });
+      }
+      if (ddiSearch) {
+        ddiSearch.addEventListener('input', (e) => {
+          state.ddi.search = e.target.value;
+          const pos = e.target.selectionStart;
+          renderApp();
+          const el = document.getElementById('ddi-search');
+          if (el) { el.focus(); el.setSelectionRange(pos, pos); }
+        });
+      }
+
+      // Comorbid tab events
+      document.querySelectorAll('.comorbid-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.comorbidFilter = btn.dataset.comorbid;
+          renderApp();
+        });
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', renderApp);
+  </script>
+</body>
+</html>
