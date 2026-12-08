@@ -8,6 +8,8 @@
   <meta name="apple-mobile-web-app-title" content="StrokePharm Pro" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#0f172a" />
+  <!-- PWA_MANIFEST_LINK -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230ea5e9'/%3E%3Ccircle cx='32' cy='32' r='18' fill='white'/%3E%3Crect x='28' y='19' width='8' height='26' rx='3' fill='%231d4ed8'/%3E%3Crect x='19' y='28' width='26' height='8' rx='3' fill='%231d4ed8'/%3E%3C/svg%3E" />
   <title>StrokePharm Pro — คู่มือเภสัชวิทยาโรคหลอดเลือดสมองครบวงจร</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -76,11 +78,18 @@
           </div>
         </div>
 
-        <!-- Color Legend Quick Pills -->
-        <div class="flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs shrink-0">
-          <span class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 flex items-center gap-1"><span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-400"></span><span class="hidden md:inline">แนะนำ/</span>ปลอดภัย</span>
-          <span class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30 flex items-center gap-1"><span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-400"></span>ระวัง</span>
-          <span class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/30 flex items-center gap-1"><span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-rose-400"></span>ห้ามใช้</span>
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <!-- Color Legend Quick Pills -->
+          <div class="hidden sm:flex items-center gap-1.5 text-xs">
+            <span class="px-2 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span><span class="hidden lg:inline">แนะนำ/</span>ปลอดภัย</span>
+            <span class="px-2 py-1 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>ระวัง</span>
+            <span class="px-2 py-1 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/30 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-400"></span>ห้ามใช้</span>
+          </div>
+          <!-- PWA Install App Button -->
+          <button id="pwa-install-btn" type="button" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[36px] rounded-xl bg-cyan-500 hover:bg-cyan-400 active:bg-cyan-600 text-slate-950 text-[11px] sm:text-xs font-extrabold shadow-sm transition">
+            <i data-lucide="download" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+            <span>ติดตั้งแอป</span>
+          </button>
         </div>
       </div>
 
@@ -104,6 +113,40 @@
       <p class="text-slate-400">เพื่อช่วยตัดสินใจทางคลินิก — โปรดตรวจสอบร่วมกับบริบทผู้ป่วยและแนวทางโรงพยาบาล</p>
     </div>
   </footer>
+
+  <!-- In-Page PWA Install Guide Modal (Edge / Chrome / Safari) -->
+  <div id="pwa-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="pwa-modal-title">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-gradient-to-r from-slate-900 to-blue-950 text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center"><i data-lucide="smartphone" class="w-4 h-4 text-cyan-300"></i></span>
+          <h3 id="pwa-modal-title" class="font-extrabold text-sm sm:text-base">ติดตั้ง StrokePharm Pro เป็นแอป</h3>
+        </div>
+        <button id="pwa-modal-close" type="button" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white" aria-label="ปิดหน้าต่าง">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="pwa-modal-body" class="p-5 space-y-3 text-xs sm:text-sm text-slate-700">
+        <div id="pwa-status-banner" class="p-3 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 font-semibold text-xs"></div>
+        <div class="space-y-2.5">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-extrabold text-slate-900 mb-1">1. Google Chrome / Microsoft Edge (คอมพิวเตอร์ &amp; Android)</div>
+            <p class="text-xs text-slate-600">เปิดลิงก์เว็บจาก Netlify แล้วกดปุ่ม <strong>"ติดตั้งแอป"</strong> หรือคลิกไอคอน <strong>Install App (⊕ / จอคอมมีลูกศรลง)</strong> ที่แถบ URL ด้านบนขวา → กด <strong>Install</strong></p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-extrabold text-slate-900 mb-1">2. Safari (iPhone &amp; iPad)</div>
+            <p class="text-xs text-slate-600">เปิดลิงก์เว็บด้วย <strong>Safari</strong> → แตะปุ่ม <strong>แชร์ (Share ⬆️)</strong> ด้านล่างหรือมุมขวาบน → เลือก <strong>"เพิ่มไปยังหน้าจอโฮม" (Add to Home Screen)</strong> → แตะ <strong>เพิ่ม (Add)</strong></p>
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs">
+            <strong>สำหรับอัปโหลดขึ้น Netlify:</strong> ใช้ไฟล์แพ็กเกจ ZIP (<code>stroke_pharm_pro_netlify_pwa.zip</code>) ที่มีครบทั้ง <code>index.html</code>, <code>manifest.webmanifest</code>, <code>sw.js</code> และไอคอน PNG 180/192/512px ลากวางเข้า Netlify Drop ได้ทันที
+          </div>
+        </div>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+        <button id="pwa-modal-ok" type="button" class="px-4 py-2 min-h-[40px] rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">เข้าใจแล้ว</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     // =========================================================================
@@ -2210,7 +2253,96 @@
       });
     }
 
-    window.addEventListener('DOMContentLoaded', renderApp);
+    // =========================================================================
+    // PWA INSTALL & SERVICE WORKER CONTROLLER (Edge / Chrome / Safari / Netlify)
+    // =========================================================================
+    let deferredInstallPrompt = null;
+
+    function isStandaloneMode() {
+      return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    }
+
+    function openPwaModal(statusMsg) {
+      const modal = document.getElementById('pwa-modal');
+      const banner = document.getElementById('pwa-status-banner');
+      if (banner) banner.textContent = statusMsg;
+      if (modal) {
+        modal.classList.remove('hidden');
+        if (window.lucide) window.lucide.createIcons();
+      }
+    }
+
+    function closePwaModal() {
+      const modal = document.getElementById('pwa-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById('pwa-install-btn');
+      if (btn) {
+        btn.classList.remove('bg-cyan-500');
+        btn.classList.add('bg-emerald-400', 'hover:bg-emerald-300');
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      const btn = document.getElementById('pwa-install-btn');
+      if (btn) btn.innerHTML = '<i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i><span>ติดตั้งแล้ว</span>';
+      if (window.lucide) window.lucide.createIcons();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderApp();
+
+      // Safe Service Worker registration (activates automatically when hosted on HTTPS e.g. Netlify)
+      if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
+        try {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+        } catch (err) {}
+      }
+
+      const installBtn = document.getElementById('pwa-install-btn');
+      const closeBtn = document.getElementById('pwa-modal-close');
+      const okBtn = document.getElementById('pwa-modal-ok');
+      const modal = document.getElementById('pwa-modal');
+
+      if (installBtn) {
+        if (isStandaloneMode()) {
+          installBtn.innerHTML = '<i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i><span>โหมดแอป</span>';
+          if (window.lucide) window.lucide.createIcons();
+        }
+        installBtn.addEventListener('click', async () => {
+          if (isStandaloneMode()) {
+            openPwaModal('คุณกำลังใช้งาน StrokePharm Pro ในโหมดแอปเต็มหน้าจอเรียบร้อยแล้ว');
+            return;
+          }
+          if (deferredInstallPrompt) {
+            try {
+              deferredInstallPrompt.prompt();
+              const choice = await deferredInstallPrompt.userChoice;
+              deferredInstallPrompt = null;
+              if (choice && choice.outcome === 'accepted') return;
+            } catch (err) {}
+          }
+          const ua = navigator.userAgent || '';
+          const isIOS = /iPhone|iPad|iPod/i.test(ua);
+          const msg = isIOS
+            ? 'บน iPhone/iPad (Safari): แตะปุ่มแชร์ (Share) แล้วเลือก "เพิ่มไปยังหน้าจอโฮม" (Add to Home Screen)'
+            : 'หากปุ่มติดตั้งอัตโนมัติยังไม่ขึ้น ให้เปิดผ่านลิงก์ HTTPS (Netlify) แล้วกดไอคอน Install ที่แถบ URL ของ Chrome หรือ Edge';
+          openPwaModal(msg);
+        });
+      }
+      if (closeBtn) closeBtn.addEventListener('click', closePwaModal);
+      if (okBtn) okBtn.addEventListener('click', closePwaModal);
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closePwaModal();
+        });
+      }
+    });
   </script>
 </body>
 </html>
