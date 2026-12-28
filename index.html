@@ -108,7 +108,7 @@
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
       <p class="flex items-center gap-1.5 justify-center">
         <i data-lucide="shield-check" class="w-4 h-4 text-blue-600"></i>
-        อ้างอิง: 2026 AHA/ASA AIS &amp; Spontaneous ICH Guidelines (Ziai et al.), 2021 Secondary Prevention, ENRICH, INTERACT3/4, TRIDENT, ELAN, SAMMPRIS, CSPS.com
+        อ้างอิง: 2026 AHA/ASA AIS (Prabhakaran et al.; Gonzalez &amp; Bushnell, Circulation 2026) &amp; ICH Guidelines (Ziai et al.), ENRICH, INTERACT3/4, TRIDENT, ATLAS, OPTION, ORIENTAL-MeVO, ELAN/OPTIMAS, SAMMPRIS, CSPS.com
       </p>
       <p class="text-slate-400">เพื่อช่วยตัดสินใจทางคลินิก — โปรดตรวจสอบร่วมกับบริบทผู้ป่วยและแนวทางโรงพยาบาล</p>
     </div>
@@ -165,11 +165,14 @@
       mobileMenuOpen: false,
       ichSection: 'all',
       ichBp: { highSbp: false, lateOnset: false, largeVol: false, ckd: false },
-      ichRevDrug: 'vka_high'
+      ichRevDrug: 'vka_high',
+      aisSection: 'all',
+      aisEvt: 'early_lvo',
+      aisDaptAlg: { lkn: 'lt24', sev: 'minor', athero: true, cyp: 'no' }
     };
 
     const TABS = [
-      { id: 'acute', shortLabel: 'Acute 4.5h', label: 'Acute 4.5h & DAPT', icon: 'zap', iconActive: 'text-blue-600', iconIdle: 'text-cyan-300' },
+      { id: 'acute', shortLabel: 'AIS 2026', label: 'AIS 2026 & DAPT', icon: 'zap', iconActive: 'text-blue-600', iconIdle: 'text-cyan-300' },
       { id: 'ich', shortLabel: 'ICH 2026', label: 'ICH 2026 (เลือดออก)', icon: 'droplet', iconActive: 'text-rose-600', iconIdle: 'text-rose-300' },
       { id: 'evidence', shortLabel: 'COR / LOE', label: 'COR/LOE & Risk', icon: 'award', iconActive: 'text-emerald-600', iconIdle: 'text-emerald-300' },
       { id: 'emergency', shortLabel: 'ฉุกเฉิน/ผสมยา', label: 'ฉุกเฉิน & ผสมยา', icon: 'siren', iconActive: 'text-rose-600', iconIdle: 'text-rose-300' },
@@ -195,7 +198,39 @@
         indication: 'Minor non-cardioembolic AIS (NIHSS ≤ 3–5) หรือ High-risk TIA (ABCD2 ≥ 4) ที่ไม่ได้รับ IV Thrombolysis และเริ่มยาได้ภายใน 24 ชม.',
         regimen: 'Loading: Clopidogrel 300–600 mg + ASA 160–325 mg วันแรก → ต่อด้วย Clopidogrel 75 mg + ASA 81–100 mg วันละครั้ง นาน 21 วัน',
         nextStep: 'ครบ 21 วัน ลดเหลือยาเดี่ยว (SAPT: Clopidogrel 75 mg หรือ ASA 81–100 mg) เพื่อลดความเสี่ยง Major Bleeding',
-        caution: 'ระวัง CYP2C19 poor metabolizer (พบมากในชาวเอเชีย) และหลีกเลี่ยง Omeprazole/Esomeprazole ร่วมกับ Clopidogrel'
+        caution: 'ระวัง CYP2C19 poor metabolizer (พบมากในชาวเอเชีย) และหลีกเลี่ยง Omeprazole/Esomeprazole ร่วมกับ Clopidogrel และไม่แนะนำ Ticagrelor เดี่ยวแทน ASA ใน NIHSS ≤3 / High-risk TIA (Class 3: No Benefit, LOE B-R)'
+      },
+      {
+        id: 'asa-clopi-inspires',
+        category: 'minor',
+        title: 'ASA + Clopidogrel (NIHSS 4–5 หรือเริ่ม 24–72 ชม. จาก Atherosclerosis)',
+        trial: 'INSPIRES Trial — 2026 AHA/ASA Figure 2',
+        cor: 'Class IIa',
+        corClass: 'badge-cor2a',
+        loe: 'LOE B-R',
+        border: 'border-blue-300 bg-blue-50/40',
+        icon: 'clock',
+        iconColor: 'text-blue-600',
+        indication: 'NIHSS 4–5 ภายใน 24 ชม. หรือ NIHSS ≤5 / High-risk TIA (ABCD2 ≥4) ที่มาช้า 24–72 ชม. โดยสงสัยสาเหตุจาก Atherosclerosis (หลอดเลือดตีบ ≥50% หรือ Large-artery infarct)',
+        regimen: 'Clopidogrel + Aspirin นาน 21 วัน (Clopidogrel Loading 300 mg วันแรก → 75 mg OD + ASA 81–100 mg OD)',
+        nextStep: 'ครบ 21 วัน ลดเหลือยาต้านเกล็ดเลือดเดี่ยว (SAPT)',
+        caution: 'ต้องประเมินว่าไม่มีเลือดออกในสมองและไม่ได้รับ IV Thrombolysis ภายใน 24 ชม. ก่อนหน้า'
+      },
+      {
+        id: 'asa-tica-chance2',
+        category: 'minor',
+        title: 'Ticagrelor + ASA × 21 วัน (CYP2C19 Loss-of-Function Carrier)',
+        trial: 'CHANCE-2 Trial — 2026 AHA/ASA Figure 2',
+        cor: 'Class IIb',
+        corClass: 'badge-cor2b',
+        loe: 'LOE B-R',
+        border: 'border-amber-300 bg-amber-50/40',
+        icon: 'dna',
+        iconColor: 'text-amber-600',
+        indication: 'ผู้ป่วย Minor AIS (NIHSS ≤3) หรือ High-risk TIA (ABCD2 ≥4) ที่ตรวจพบยีน CYP2C19 Loss-of-Function allele (ดื้อ Clopidogrel)',
+        regimen: 'Ticagrelor (Load 180 mg → 90 mg BID) + ASA (75–100 mg OD) นาน 21 วัน → ต่อด้วย Ticagrelor 90 mg BID เดี่ยว (Monotherapy)',
+        nextStep: 'พิจารณาปรับเป็น SAPT ระยะยาวตามความเสี่ยงเลือดออกและการติดตามของแพทย์',
+        caution: 'ห้ามใช้ ASA เกิน 100 mg/วัน ร่วมกับ Ticagrelor ระวังอาการเหนื่อย (Dyspnea) และเลือดออกมากกว่า Clopidogrel'
       },
       {
         id: 'asa-clopi-90',
@@ -912,7 +947,7 @@
     }
 
     // =========================================================================
-    // TAB 1: ACUTE 4.5H, THROMBOLYTIC CALCULATOR & DAPT
+    // TAB 1: ACUTE ISCHEMIC STROKE 2026 (AHA/ASA + CIRCULATION PRIMER) & DAPT
     // =========================================================================
     function renderAcuteTab() {
       const calc = calcThrombolytic(state.weightKg);
@@ -920,32 +955,195 @@
         ? DAPT_REGIMENS
         : DAPT_REGIMENS.filter(d => d.category === state.daptFilter);
 
+      const sec = state.aisSection;
+      const showSec = (key) => sec === 'all' || sec === key;
+
+      // Interactive 2026 EVT Pathway Data (Gonzalez & Bushnell, Circulation 2026; Table 1 & Fig 1)
+      const EVT_PATHWAYS = {
+        early_lvo: {
+          title: 'Anterior LVO ≤ 6 ชม. (Proximal ICA / M1)',
+          cor: 'Class I, LOE A',
+          corClass: 'badge-cor1',
+          boxClass: 'border-emerald-300 bg-emerald-50/40',
+          criteria: 'NIHSS ≥ 6 • Pre-stroke mRS 0–1 • หลอดเลือดอุดตันที่ Proximal ICA หรือ M1',
+          points: [
+            '<strong>ASPECTS 6–10:</strong> แนะนำทำ EVT ทันที (<strong>Class 1, LOE A</strong> — <em>HERMES IPD 5 trials</em>) ทุก 1 ชม. ที่ล่าช้าลดโอกาสฟื้นตัว (cOR 0.84; ARD −6.7%)',
+            '<strong>Large Predicted Core (ASPECTS 3–5):</strong> ขยายข้อบ่งชี้แนะนำทำ EVT (<strong>Class 1, LOE A</strong> — <em>RESCUE-Japan LIMIT, SELECT2, ANGEL-ASPECT, TENSION, LASTE, TESLA</em>)',
+            '<strong>Very Large Core (ASPECTS 0–2, อายุ &lt; 80 ปี, ไม่มี Mass effect):</strong> สมเหตุสมผลในการทำ EVT ภายใน 6 ชม. (<strong>Class 2a, LOE B-R</strong>)',
+            '<strong>Imaging ที่ใช้:</strong> Noncontrast CT + CTA เพียงพอ ไม่จำเป็นต้องรอ CT Perfusion ในช่วง ≤ 6 ชม. เพื่อไม่ให้ Door-to-Puncture ล่าช้า'
+          ]
+        },
+        late_lvo: {
+          title: 'Anterior LVO 6–24 ชม. (รวม Large Core)',
+          cor: 'Class I, LOE A',
+          corClass: 'badge-cor1',
+          boxClass: 'border-blue-300 bg-blue-50/40',
+          criteria: 'NIHSS ≥ 6 • Pre-stroke mRS 0–1 • LKN 6–24 ชม. • Proximal ICA / M1',
+          points: [
+            '<strong>ASPECTS ≥ 6:</strong> แนะนำทำ EVT (<strong>Class 1, LOE A</strong>) — <em>DAWN</em> (mRS 0–2: 49% vs 13%), <em>DEFUSE-3</em> (45% vs 17%), <em>MR CLEAN-LATE</em> (CTA collaterals ไม่ต้องใช้ Perfusion: aCOR 1.67), <em>AURORA</em> (aCOR 2.54)',
+            '<strong>Large Core (ASPECTS 3–5, อายุ &lt; 80 ปี, ไม่มี Significant mass effect):</strong> แนะนำทำ EVT ช่วง 6–24 ชม. (<strong>Class 1, LOE A</strong>)',
+            '<strong>ATLAS Meta-analysis (Lancet 2026 — 6 Large-Core Trials):</strong> ยืนยัน EVT เพิ่ม Functional outcome และลด Mortality ใน 24 ชม. <em>ข้อยกเว้น: Core ≥ 150 mL หลัง 6 ชม. หลักฐานยังจำกัด (ควรใช้ Volumetric imaging ช่วยประเมิน)</em>',
+            '<strong>Perfusion Imaging เสริม (CTP/MRP):</strong> มีประโยชน์หากทำได้ทันที (<strong>Class 2a, LOE A</strong>) แต่ 4 Meta-analyses (n=12,199) พบว่า NCCT+CTA ไม่ด้อยกว่าด้าน Functional independence (รอผล <em>NO-SELECT</em>)'
+          ]
+        },
+        basilar: {
+          title: 'Basilar Artery Occlusion (≤ 24 ชม.)',
+          cor: 'Class I, LOE A',
+          corClass: 'badge-cor1',
+          boxClass: 'border-indigo-300 bg-indigo-50/40',
+          criteria: 'Baseline mRS 0–1 • NIHSS ≥ 10 • Posterior Circulation ASPECTS (PC-ASPECTS) ≥ 6',
+          points: [
+            '<strong>คำแนะนำหลัก 2026:</strong> แนะนำทำ EVT ภายใน 24 ชม. จากเวลาที่ปกติครั้งสุดท้าย (<strong>Class 1, LOE A</strong>)',
+            '<strong>หลักฐานรองรับ:</strong> <em>ATTENTION</em> และ <em>BAOCHE</em> trials แสดงการลดความพิการและอัตราการเสียชีวิตอย่างชัดเจนในภาวะ Basilar occlusion',
+            '<strong>อาการที่ต้องสงสัยเร็ว:</strong> เวียนศีรษะรุนแรง (Vertigo), เห็นภาพซ้อน (Diplopia), พูดไม่ชัด/กลืนลำบาก, เดินเซ (Ataxia), Crossed sensorimotor signs หรือซึมลง'
+          ]
+        },
+        mevo: {
+          title: 'Medium-Vessel Occlusion (MeVO)',
+          cor: 'Class IIa / III',
+          corClass: 'badge-cor2b',
+          boxClass: 'border-amber-300 bg-amber-50/40',
+          criteria: 'แยกตามตำแหน่งและ Dominance ของหลอดเลือด (Dominant M2 vs Distal MCA / ACA / PCA)',
+          points: [
+            '<strong>Dominant Proximal M2 (≤ 6 ชม., mRS 0–1, NIHSS ≥ 6, ASPECTS ≥ 6):</strong> สมเหตุสมผลในการพิจารณา EVT (<strong>Class 2a, LOE B-NR</strong>)',
+            '<strong>Nondominant / Codominant M2, Distal MCA, ACA, PCA:</strong> <strong>ไม่แนะนำ EVT (Class 3: No Benefit, LOE A)</strong> ตามผล <em>DISTAL</em> และ <em>ESCAPE-MeVO</em>',
+            '<strong>หลักฐานใหม่หลัง Guideline — ORIENTAL-MeVO (NEJM 2026, n=563):</strong> MeVO ที่มี NIHSS ≥ 6 ≤ 24 ชม. (มี Salvageable tissue หลัง 6 ชม.) ได้ mRS 0–2 <strong>58.6% vs 46.6%</strong> (aRR 1.24; ประโยชน์ชัดเจนเฉพาะ <strong>NIHSS ≥ 8</strong>; sICH 4.7% vs 2.2%) → พิจารณารายบุคคลโดยทีมศูนย์โรคหลอดเลือดสมอง'
+          ]
+        },
+        pediatric: {
+          title: 'Pediatric Reperfusion (คำแนะนำเด็กครั้งแรกในปี 2026)',
+          cor: 'Class IIa / IIb',
+          corClass: 'badge-cor2a',
+          boxClass: 'border-teal-300 bg-teal-50/40',
+          criteria: 'AIS ในเด็ก (2–8 ต่อ 100,000/ปี) มักมาด้วยชัก ซึม หรืออาการไม่จำเพาะ — ใช้ Pediatric NIHSS',
+          points: [
+            '<strong>Imaging เด็ก:</strong> แนะนำ <strong>MRI-first protocol</strong> โดยตั้งเป้า <strong>Door-to-Imaging ≤ 25 นาที</strong> (หากไม่พร้อมให้ใช้ NCCT + CTA แทน)',
+            '<strong>อายุ ≥ 6 ปี + LVO:</strong> พิจารณา EVT ได้ผลดีภายใน ≤ 6 ชม. และช่วง 6–24 ชม. หากพบ Salvageable tissue (<strong>Class 2a</strong> — <em>Save ChildS Pro</em>)',
+            '<strong>อายุ 28 วัน ถึง &lt; 6 ปี + LVO:</strong> อาจพิจารณา EVT ได้เมื่อทำโดยทีม <strong>Neuropediatric Interventionalist</strong> (<strong>Class 2b</strong>)',
+            '<strong>Pediatric IV Thrombolysis:</strong> พิจารณาเป็นรายบุคคล (Individualized decision-making; <em>TIPS</em> trial ยุติก่อนกำหนด)'
+          ]
+        }
+      };
+      const curEvt = EVT_PATHWAYS[state.aisEvt] || EVT_PATHWAYS.early_lvo;
+
+      // Interactive 2026 AHA/ASA Figure 2 Antiplatelet Algorithm Evaluator
+      const alg = state.aisDaptAlg;
+      let algRes = {};
+      if (alg.lkn === 'lt24') {
+        if (alg.sev === 'minor') {
+          if (alg.cyp === 'yes') {
+            algRes = {
+              cor: 'Class IIb, LOE B-R',
+              corClass: 'badge-cor2b',
+              boxClass: 'border-amber-300 bg-amber-50/60',
+              title: 'Ticagrelor + ASA × 21 วัน → ต่อด้วย Ticagrelor เดี่ยว (CHANCE-2)',
+              detail: 'เหมาะสำหรับผู้ป่วยที่ตรวจพบยีน CYP2C19 Loss-of-Function allele เพื่อเลี่ยงภาวะดื้อ Clopidogrel (Loading Ticagrelor 180 mg + ASA 75–100 mg → Ticagrelor 90 mg BID + ASA 75–100 mg OD × 21 วัน)',
+              note: 'ห้ามใช้ Ticagrelor เดี่ยวแทน ASA ในกลุ่ม NIHSS ≤3 / High-risk TIA โดยไม่มีเหตุผล (Class 3: No Benefit, LOE B-R)'
+            };
+          } else {
+            algRes = {
+              cor: 'Class I, LOE A',
+              corClass: 'badge-cor1',
+              boxClass: 'border-emerald-300 bg-emerald-50/60',
+              title: 'Clopidogrel + ASA × 21 วัน → ต่อด้วย SAPT (CHANCE / POINT)',
+              detail: 'เริ่มภายใน 24 ชม. ด้วย Clopidogrel Loading (300–600 mg) + ASA (160–325 mg) → ต่อด้วย Clopidogrel 75 mg + ASA 81–100 mg OD นาน 21 วัน แล้วลดเหลือยาเดี่ยว (ตัวเลือกรอง: Ticagrelor + ASA × 30 วัน — Class 2b, THALES)',
+              note: 'ใช้ในผู้ป่วย Non-cardioembolic AIS (NIHSS ≤3) หรือ High-risk TIA (ABCD2 ≥4) ที่ไม่ได้รับ IVT/EVT'
+            };
+          }
+        } else {
+          // NIHSS 4-5 within 24h
+          if (alg.athero) {
+            algRes = {
+              cor: 'Class IIa, LOE B-R',
+              corClass: 'badge-cor2a',
+              boxClass: 'border-blue-300 bg-blue-50/60',
+              title: 'Clopidogrel + ASA × 21 วัน (INSPIRES) หรือ Ticagrelor + ASA × 30 วัน (THALES — Class 2b)',
+              detail: 'สำหรับ NIHSS 4–5 ภายใน 24 ชม. ที่สงสัยสาเหตุจาก Atherosclerosis (หลอดเลือดตีบ ≥50% หรือ Large-artery infarct): ให้ Clopidogrel + ASA × 21 วัน แล้วลดเหลือ SAPT (Class 2a, LOE B-R)',
+              note: 'ตัวเลือกรองในกลุ่ม NIHSS 4–5: Ticagrelor + ASA × 30 วัน (Class 2b, THALES)'
+            };
+          } else {
+            algRes = {
+              cor: 'Class IIb / SAPT',
+              corClass: 'badge-cor2b',
+              boxClass: 'border-slate-300 bg-slate-50',
+              title: 'พิจารณา SAPT (หรือ Ticagrelor + ASA × 30 วัน — Class 2b, THALES)',
+              detail: 'หาก NIHSS 4–5 โดยไม่ได้สงสัย Large-artery atherosclerosis (ตีบ &lt;50%) แนวทาง 2026 Figure 2 ไม่ได้จัด Clopidogrel+ASA เป็น Class 2a — ให้พิจารณา SAPT หรือ Ticagrelor + ASA × 30 วัน (Class 2b) ตามความเสี่ยงเลือดออก',
+              note: 'ประเมินซ้ำว่ามีข้อบ่งชี้ Revascularization (IVT/EVT) หรือภาวะ AF แฝงหรือไม่'
+            };
+          }
+        }
+      } else {
+        // LKN 24-72h
+        if (alg.athero) {
+          algRes = {
+            cor: 'Class IIa, LOE B-R',
+            corClass: 'badge-cor2a',
+            boxClass: 'border-blue-300 bg-blue-50/60',
+            title: 'Clopidogrel + ASA × 21 วัน → ต่อด้วย SAPT (INSPIRES)',
+            detail: 'ที่มาช้า 24–72 ชม. โดยมี NIHSS ≤5 หรือ ABCD2 ≥4 และสงสัย Atherosclerosis (ตีบ ≥50%): สมเหตุสมผลในการเริ่ม Clopidogrel + ASA นาน 21 วัน (Class 2a, LOE B-R)',
+            note: 'หากหลอดเลือดสมองในกะโหลกศีรษะตีบรุนแรง 70–99% พิจารณาสูตร SAMMPRIS 90 วันร่วมด้วย'
+          };
+        } else {
+          algRes = {
+            cor: 'SAPT (ยาต้านเกล็ดเลือดเดี่ยว)',
+            corClass: 'badge-cor1',
+            boxClass: 'border-slate-300 bg-slate-50',
+            title: 'ให้ยาต้านเกล็ดเลือดเดี่ยว (SAPT: ASA หรือ Clopidogrel)',
+            detail: 'ผู้ป่วยที่มาหลัง 24 ชม. (24–72 ชม.) โดยไม่มีหลักฐาน Atherosclerosis ตีบ ≥50% แนะนำให้ SAPT แทน DAPT เพื่อหลีกเลี่ยงความเสี่ยงเลือดออกโดยไม่จำเป็น',
+            note: 'ควบคุมความดัน ไขมัน และค้นหาสาเหตุ Cardioembolic (เช่น Holter/ECG monitoring)'
+          };
+        }
+      }
+
       return `
         <div class="space-y-6">
-          <!-- Golden Time Banner -->
-          <div class="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-2xl p-5 text-white shadow-md">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <!-- Golden Time Banner (Updated 2026 AHA/ASA + Circulation Clinical Primer) -->
+          <div class="bg-gradient-to-r from-blue-600 via-indigo-700 to-slate-900 rounded-2xl p-5 text-white shadow-md">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div>
                 <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-full mb-2">
-                  <i data-lucide="clock" class="w-3.5 h-3.5"></i> Acute Ischemic Stroke (≤ 4.5 ชั่วโมง) — 2026 AHA/ASA
+                  <i data-lucide="clock" class="w-3.5 h-3.5"></i> 2026 AHA/ASA AIS Guideline • Circulation Clinical Primer (Dec 2026)
                 </div>
-                <h2 class="text-xl sm:text-2xl font-extrabold">การเลือกยาและคำนวณขนาด Thrombolytic + DAPT</h2>
-                <p class="text-sm text-blue-100 mt-1">Door-to-CT ≤ 25 นาที • Door-to-Interpretation ≤ 45 นาที • Door-to-Needle ≤ 60 นาที</p>
+                <h2 class="text-xl sm:text-2xl font-extrabold">แนวทางการรักษา Acute Ischemic Stroke 2026 (IVT • EVT • DAPT • 48h Care)</h2>
+                <p class="text-xs sm:text-sm text-blue-100 mt-1">ขยายขอบเขต TNK (Class 1 A), IVT สูงสุด 9–24 ชม. (Perfusion/FLAIR), EVT Large Core &amp; Basilar ≤24 ชม., เด็กครั้งแรก และ DAPT Algorithm ใหม่</p>
               </div>
-              <div class="grid grid-cols-2 gap-2 text-center shrink-0">
-                <div class="bg-white/15 backdrop-blur rounded-xl px-3.5 py-2 border border-white/20">
-                  <div class="text-[11px] text-blue-100">BP ก่อนให้ยา</div>
-                  <div class="text-base font-extrabold">&lt; 185/110</div>
+              <div class="grid grid-cols-3 gap-2 text-center shrink-0">
+                <div class="bg-white/15 backdrop-blur rounded-xl px-2.5 py-2 border border-white/20">
+                  <div class="text-[10px] sm:text-[11px] text-blue-100">BP ก่อน IVT/EVT</div>
+                  <div class="text-sm sm:text-base font-extrabold">&lt; 185/110</div>
                 </div>
-                <div class="bg-white/15 backdrop-blur rounded-xl px-3.5 py-2 border border-white/20">
-                  <div class="text-[11px] text-blue-100">BP หลังให้ 24h</div>
-                  <div class="text-base font-extrabold">&lt; 180/105</div>
+                <div class="bg-white/15 backdrop-blur rounded-xl px-2.5 py-2 border border-white/20">
+                  <div class="text-[10px] sm:text-[11px] text-blue-100">BP หลังให้ 24h</div>
+                  <div class="text-sm sm:text-base font-extrabold">&lt; 180/105</div>
+                </div>
+                <div class="bg-white/15 backdrop-blur rounded-xl px-2.5 py-2 border border-white/20">
+                  <div class="text-[10px] sm:text-[11px] text-blue-100">Glucose เป้าหมาย</div>
+                  <div class="text-sm sm:text-base font-extrabold">140–180</div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Weight-Based Thrombolytic Calculator -->
+          <!-- AIS 2026 Section Filter Bar -->
+          <div class="flex flex-wrap gap-1.5 bg-white p-2.5 rounded-2xl border border-slate-200 shadow-sm">
+            ${[
+              ['all', 'ดูทั้งหมด (ครบ 4 Phase)'],
+              ['ivt', '1. IVT & คำนวณขนาดยา'],
+              ['evt', '2. EVT & Imaging 2026'],
+              ['medical', '3. 48h Care (BP/น้ำตาล/AF)'],
+              ['dapt', '4. DAPT 2026 (Fig 2)'],
+              ['trials', '5. ตาราง Trials (Table 1)']
+            ].map(([k, lbl]) => `
+              <button data-ais-sec="${k}" class="ais-sec-btn px-3 py-1.5 min-h-[36px] rounded-xl text-xs font-bold border transition ${
+                sec === k
+                  ? 'bg-blue-700 text-white border-blue-700 shadow-sm'
+                  : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+              }">${lbl}</button>
+            `).join('')}
+          </div>
+
+          ${showSec('ivt') ? `
+          <!-- SECTION 1: Weight-Based Thrombolytic Calculator & Extended IVT Windows -->
           <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
               <div class="flex items-center gap-2.5">
@@ -953,8 +1151,8 @@
                   <i data-lucide="calculator" class="w-5 h-5"></i>
                 </div>
                 <div>
-                  <h3 class="text-base sm:text-lg font-bold text-slate-900">เครื่องคำนวณขนาดยาละลายลิ่มเลือด (IV Thrombolysis)</h3>
-                  <p class="text-xs text-slate-500">ปรับน้ำหนักผู้ป่วยเพื่อคำนวณขนาด Bolus, Infusion และปริมาตรการผสมอัตโนมัติ</p>
+                  <h3 class="text-base sm:text-lg font-bold text-slate-900">1. เครื่องคำนวณขนาดยาละลายลิ่มเลือด (IV Thrombolysis ≤ 4.5 ชม.)</h3>
+                  <p class="text-xs text-slate-500">Door-to-CT ≤ 25 นาที • NCCT เพียงพอสำหรับตัดสินใจให้ IVT ในผู้ป่วยส่วนใหญ่ (ปรับน้ำหนักเพื่อคำนวณอัตโนมัติ)</p>
                 </div>
               </div>
               <div class="flex flex-wrap items-center justify-between sm:justify-start gap-2.5 sm:gap-3 bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200 w-full sm:w-auto">
@@ -1018,35 +1216,271 @@
                   </div>
                   <div class="text-xs text-slate-700 space-y-1.5 bg-white p-3 rounded-lg border border-slate-200">
                     <p><strong class="text-emerald-800">การผสม (5 mg/mL):</strong> ขวด 50 mg + SWI 10 mL (หมุนเบาๆ ห้ามเขย่า) ดูดเฉพาะ <strong>${calc.tnkVol} mL</strong> แล้วฉีด <strong>Single IV Bolus ใน 5–10 วินาที</strong> (Flush ด้วย NSS ก่อนและหลัง ห้ามใช้ Dextrose)</p>
-                    <p><strong class="text-emerald-800">จุดเด่นคลินิก:</strong> ไม่ต้องต่อสาย Infusion 60 นาที ลดความคลาดเคลื่อนและสะดวกมากในผู้ป่วย LVO ที่ต้องส่งต่อทำ Mechanical Thrombectomy (EVT)</p>
+                    <p><strong class="text-emerald-800">จุดเด่นคลินิก (AcT, TRACE-2):</strong> จับ Fibrin จำเพาะสูงกว่า ไม่ต้องต่อสาย Infusion 60 นาที ลดความคลาดเคลื่อน ส่งต่อทำ EVT หรือย้ายโรงพยาบาลได้เร็วขึ้น</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- Post-IVT & Extended Window Strip -->
-            <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-              <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 flex items-start gap-2.5">
-                <i data-lucide="alert-circle" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
-                <div><strong>ข้อควรระวังหลังให้ IVT:</strong> งดยาต้านเกล็ดเลือด (ASA/Clopidogrel) และยาต้านการแข็งตัวของเลือดทุกชนิดอย่างน้อย <strong>24 ชั่วโมง</strong> จนกว่า Follow-up CT Brain ที่ 24 ชม. จะยืนยันว่าไม่มีเลือดออกในสมอง</div>
+            <!-- Extended IVT Windows (Beyond 4.5h) & Risk Stratification (2026 Primer) -->
+            <div class="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-1">
+                <div class="flex items-center justify-between gap-1">
+                  <strong class="text-indigo-950">Wake-up / Unknown &gt;4.5h</strong>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold badge-cor2a">Class 2a, B-R</span>
+                </div>
+                <p class="text-slate-700 leading-relaxed">ใช้ <strong>MRI Diffusion–FLAIR mismatch</strong> เพื่อคัดเลือกให้ IVT ตาม <em>WAKE-UP</em> trial (ห้ามให้เกิน 4.5 ชม. โดยไม่มี Tissue imaging)</p>
               </div>
-              <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 flex items-start gap-2.5">
-                <i data-lucide="sparkles" class="w-4 h-4 text-indigo-600 shrink-0 mt-0.5"></i>
-                <div><strong>Extended Window (4.5–9 ชม. / Wake-up Stroke — Class IIa, LOE B-R):</strong> พิจารณาให้ IVT ได้ในรายที่มี Salvageable penumbra จาก Automated perfusion imaging หรือ DWI-FLAIR mismatch</div>
+              <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200 space-y-1">
+                <div class="flex items-center justify-between gap-1">
+                  <strong class="text-blue-950">4.5–9 ชม. (Perfusion)</strong>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold badge-cor2a">Class 2a</span>
+                </div>
+                <p class="text-slate-700 leading-relaxed">LKN 4.5–9 ชม. หรือตื่นนอนภายใน 9 ชม. จากจุดกึ่งกลางการนอน ที่มี Salvageable penumbra บน Automated perfusion (<em>EXTEND</em>)</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1">
+                <div class="flex items-center justify-between gap-1">
+                  <strong class="text-emerald-950">4.5–24 ชม. + LVO (No EVT)</strong>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">TRACE-III</span>
+                </div>
+                <p class="text-slate-700 leading-relaxed"><strong>Tenecteplase</strong> ในผู้ป่วย LVO ที่ไม่สามารถทำ EVT และมี Perfusion mismatch ช่วยเพิ่มผลลัพธ์ทางคลินิก</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-purple-50/70 border border-purple-200 space-y-1">
+                <div class="flex items-center justify-between gap-1">
+                  <strong class="text-purple-950">4.5–24 ชม. Non-LVO (ใหม่ 2026)</strong>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-800">OPTION (JAMA)</span>
+                </div>
+                <p class="text-slate-700 leading-relaxed">TNK ใน Non-LVO ที่มี Salvageable tissue: mRS 0–1 <strong>43.6% vs 34.2%</strong> (RR 1.28) — <em>หลักฐานใหม่หลัง Guideline รอการยืนยัน</em></p>
+              </div>
+            </div>
+
+            <!-- Practical IVT Safety Strip (DOAC 48h, Disabling Minor, Post-IVT 24h) -->
+            <div class="mt-3 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 flex items-start gap-2">
+                <i data-lucide="alert-circle" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+                <div><strong>หลังให้ IVT:</strong> งด Antiplatelet และ Anticoagulant ทุกชนิดอย่างน้อย <strong>24 ชม.</strong> จนกว่า CT Brain ที่ 24 ชม. ยืนยันไม่มีเลือดออก</div>
+              </div>
+              <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-950 flex items-start gap-2">
+                <i data-lucide="shield-alert" class="w-4 h-4 text-rose-600 shrink-0 mt-0.5"></i>
+                <div><strong>ผู้ป่วยใช้ DOAC:</strong> กินภายใน <strong>48 ชม.</strong> = Relative contraindication ต่อ IVT (&gt;48 ชม. + ไตปกติ หรือ Drug-specific assay ปกติ พิจารณาได้) แต่ <strong>ไม่ห้ามทำ EVT</strong></div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 flex items-start gap-2">
+                <i data-lucide="info" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i>
+                <div><strong>Minor Stroke (NIHSS ≤5):</strong> พิจารณา IVT เมื่อมี <strong>Disabling deficit</strong> (กระทบ ADL/การทำงาน) หาก Nondisabling ไม่ได้ประโยชน์ (<em>PRISMS</em>)</div>
               </div>
             </div>
           </section>
+          ` : ''}
 
-          <!-- DAPT Section -->
-          <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          ${showSec('evt') ? `
+          <!-- SECTION 2: 2026 EVT & EMERGENCY IMAGING SELECTOR -->
+          <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center">
+                  <i data-lucide="brain-circuit" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="text-base sm:text-lg font-bold text-slate-900">2. การคัดกรองภาพถ่ายสมอง &amp; เกณฑ์ Endovascular Thrombectomy (EVT) 2026</h3>
+                  <p class="text-xs text-slate-500">เลือกกลุ่มผู้ป่วยเพื่อดูเกณฑ์ ASPECTS, ช่วงเวลา และระดับคำแนะนำล่าสุด (รวม Large Core, Basilar, MeVO และเด็ก)</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive EVT Pathway Tabs -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+              ${[
+                ['early_lvo', 'Anterior ≤6 ชม.'],
+                ['late_lvo', 'Anterior 6–24 ชม.'],
+                ['basilar', 'Basilar ≤24 ชม.'],
+                ['mevo', 'Medium Vessel (MeVO)'],
+                ['pediatric', 'เด็ก (Pediatric 2026)']
+              ].map(([id, lbl]) => `
+                <button data-ais-evt="${id}" class="ais-evt-btn px-3 py-2 min-h-[40px] rounded-xl text-xs font-bold border transition text-center ${
+                  state.aisEvt === id
+                    ? 'bg-indigo-700 text-white border-indigo-700 shadow-sm'
+                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                }">${lbl}</button>
+              `).join('')}
+            </div>
+
+            <!-- Active EVT Pathway Result Card -->
+            <div class="rounded-2xl border-2 ${curEvt.boxClass} p-4 sm:p-5 space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h4 class="text-base font-extrabold text-slate-900">${curEvt.title}</h4>
+                  <p class="text-xs font-semibold text-slate-600 mt-0.5">${curEvt.criteria}</p>
+                </div>
+                <span class="self-start sm:self-auto text-xs font-bold px-3 py-1 rounded-full ${curEvt.corClass}">${curEvt.cor}</span>
+              </div>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-800 list-disc pl-5 leading-relaxed">
+                ${curEvt.points.map(p => `<li>${p}</li>`).join('')}
+              </ul>
+            </div>
+
+            <!-- Imaging Pearls & Adjunctive IA Lysis Strip -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200">
+                <div class="font-extrabold text-emerald-900 mb-1 flex items-center gap-1.5">
+                  <i data-lucide="scan-line" class="w-4 h-4 text-emerald-600"></i> CTA/MRA (Class 1, LOE A) &amp; ไต
+                </div>
+                <p class="text-slate-700 leading-relaxed">ทำ CTA/MRA ทุกรายที่สงสัย LVO ไม่จำกัดเวลา <strong>ความกังวลเรื่อง Contrast-AKI ไม่ควรทำให้ Stroke imaging ล่าช้า</strong> (แม้ eGFR &lt;30 แทบไม่เป็นข้อห้าม และไม่ต้องเลื่อน Hemodialysis)</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200">
+                <div class="font-extrabold text-amber-900 mb-1 flex items-center gap-1.5">
+                  <i data-lucide="eye" class="w-4 h-4 text-amber-600"></i> Perfusion (Class 2a, A) &amp; Ghost Core
+                </div>
+                <p class="text-slate-700 leading-relaxed">CTP/MRP ช่วยแยก Stroke mimics (เช่น ชักไม่กระตุกเห็น Hyperperfusion) แต่ใช้เวลาเพิ่ม ~20 นาที และอาจเกิด <strong>"Ghost infarct core"</strong> (ประเมิน Core เกินจริง โดยเฉพาะภายใน 1 ชม. แรก)</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-rose-50/60 border border-rose-200">
+                <div class="font-extrabold text-rose-900 mb-1 flex items-center gap-1.5">
+                  <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-600"></i> Adjunctive IA Lysis หลัง EVT
+                </div>
+                <p class="text-slate-700 leading-relaxed">หลักฐานยังขัดแย้ง (<em>CHOICE, POST-UK, POST-TNK, ATTENTION-IA</em>) โดย <strong>CHOICE-2 (JAMA 2026)</strong> แม้เพิ่ม Excellent outcome แต่พบ <strong>อัตราเสียชีวิตสูงขึ้น</strong> จึงยังไม่แนะนำเป็นมาตรฐาน</p>
+              </div>
+            </div>
+          </section>
+          ` : ''}
+
+          ${showSec('medical') ? `
+          <!-- SECTION 3: PHASE 4 — FIRST 48 HOURS MEDICAL MANAGEMENT -->
+          <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center">
+                <i data-lucide="heart-pulse" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900">3. การดูแลทางอายุรกรรมใน 48 ชั่วโมงแรก (Phase 4 — 2026 AHA/ASA)</h3>
+                <p class="text-xs text-slate-500">การคุมความดันโลหิตหลัง Reperfusion, ระดับน้ำตาลในเลือด และการเริ่มยาละลายลิ่มเลือด (DOAC) ในผู้ป่วย AF</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+              <!-- BP Management -->
+              <div class="rounded-xl border-2 border-rose-200 bg-rose-50/30 p-4 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-extrabold text-slate-900 text-sm flex items-center gap-1.5">
+                    <i data-lucide="gauge" class="w-4 h-4 text-rose-600"></i> ความดันโลหิต (BP Targets)
+                  </h4>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold badge-cor3h">ห้ามลดต่ำเกิน!</span>
+                </div>
+                <ul class="space-y-1.5 text-slate-700 list-disc pl-4 leading-relaxed">
+                  <li><strong>ก่อน IVT / EVT:</strong> ลดให้ <strong>&lt; 185/110 mmHg</strong></li>
+                  <li><strong>หลัง IVT / EVT ≥ 24 ชม.:</strong> คุมให้ <strong>&lt; 180/105 mmHg</strong></li>
+                  <li><span class="font-bold text-rose-800">SBP &lt; 140 mmHg หลัง IVT</span> (Mild–Moderate AIS): <strong>ไม่แนะนำ (Class 3: No Benefit)</strong></li>
+                  <li><span class="font-bold text-rose-800">SBP &lt; 140 mmHg หลัง Successful EVT:</span> <strong>เป็นอันตราย (Class 3: Harm)</strong> เสี่ยง Penumbral hypoperfusion</li>
+                  <li><strong>ไม่ได้ทำ IVT/EVT:</strong> ลด BP เร็วเฉพาะเมื่อมีโรคร่วมฉุกเฉิน (ACS, Acute HF, Preeclampsia/Eclampsia)</li>
+                </ul>
+              </div>
+
+              <!-- Glucose Management -->
+              <div class="rounded-xl border-2 border-amber-200 bg-amber-50/30 p-4 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-extrabold text-slate-900 text-sm flex items-center gap-1.5">
+                    <i data-lucide="droplets" class="w-4 h-4 text-amber-600"></i> ระดับน้ำตาล (Glucose)
+                  </h4>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold badge-cor2a">140–180 mg/dL</span>
+                </div>
+                <ul class="space-y-1.5 text-slate-700 list-disc pl-4 leading-relaxed">
+                  <li><strong>เป้าหมายที่เหมาะสม:</strong> คุมระดับน้ำตาลให้อยู่ในช่วง <strong>140–180 mg/dL</strong> (Reasonable)</li>
+                  <li><strong class="text-rose-800">ห้ามคุมเข้มงวด 80–130 mg/dL:</strong> ไม่ช่วยเพิ่ม 3-month functional outcome และเพิ่มความเสี่ยง <strong>Severe Hypoglycemia</strong> อย่างมีนัยสำคัญ</li>
+                  <li><strong>แรกรับ ER:</strong> ต้องตรวจ Blood glucose ทุกรายเพื่อแยกภาวะ Hypoglycemia ซึ่งเป็น Stroke mimic ที่พบบ่อย</li>
+                </ul>
+              </div>
+
+              <!-- Early Anticoagulation in AF -->
+              <div class="rounded-xl border-2 border-emerald-200 bg-emerald-50/30 p-4 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-extrabold text-slate-900 text-sm flex items-center gap-1.5">
+                    <i data-lucide="timer" class="w-4 h-4 text-emerald-600"></i> เริ่ม DOAC ใน AF หลัง AIS
+                  </h4>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold badge-cor1">ELAN / OPTIMAS / TIMING</span>
+                </div>
+                <ul class="space-y-1.5 text-slate-700 list-disc pl-4 leading-relaxed">
+                  <li><strong>หลักฐานรวม 3 RCTs (ELAN, OPTIMAS, TIMING):</strong> การเริ่ม DOAC เร็วภายใน <strong>48 ชั่วโมง ถึง 4 วัน</strong> ไม่ด้อยกว่าการรอช้า (Noninferior)</li>
+                  <li><strong>ข้อควรพิจารณา:</strong> ปรับเวลาเริ่มตามขนาด Infarct (Minor/Moderate/Major), ความรุนแรง NIHSS และการตรวจติดตาม <strong>Hemorrhagic transformation</strong></li>
+                  <li><em>ดูตารางแยกตามขนาดรอยโรคแบบละเอียด (ELAN vs 1-3-6-12 Rule) ได้ในแท็บ "OPD Case &amp; ปรับยา"</em></li>
+                </ul>
+              </div>
+            </div>
+          </section>
+          ` : ''}
+
+          ${showSec('dapt') ? `
+          <!-- SECTION 4: INTERACTIVE 2026 DAPT ALGORITHM (FIGURE 2) + DAPT CARDS -->
+          <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-5">
+            <!-- Interactive Figure 2 Algorithm -->
+            <div class="rounded-2xl border-2 border-indigo-200 bg-indigo-50/30 p-4 sm:p-5 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0">
+                    <i data-lucide="git-branch" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <h3 class="text-base sm:text-lg font-extrabold text-slate-900">เครื่องมือเลือกสูตร Antiplatelet 2026 (AHA/ASA Figure 2 Algorithm)</h3>
+                    <p class="text-xs text-slate-600">สำหรับผู้ป่วย Acute Non-cardioembolic AIS / High-risk TIA ที่ไม่ได้รับ IVT/EVT</p>
+                  </div>
+                </div>
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 self-start sm:self-auto">Prabhakaran et al. 2026</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-1.5">
+                  <div class="font-bold text-slate-800">1. เวลาตั้งแต่ปกติ (LKN)</div>
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <button data-alg-k="lkn" data-alg-v="lt24" class="ais-alg-btn py-1.5 px-2 rounded-lg font-bold border ${alg.lkn === 'lt24' ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 text-slate-700 border-slate-200'}">&lt; 24 ชม.</button>
+                    <button data-alg-k="lkn" data-alg-v="24to72" class="ais-alg-btn py-1.5 px-2 rounded-lg font-bold border ${alg.lkn === '24to72' ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 text-slate-700 border-slate-200'}">24–72 ชม.</button>
+                  </div>
+                </div>
+                <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-1.5">
+                  <div class="font-bold text-slate-800">2. ความรุนแรง (NIHSS / TIA)</div>
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <button data-alg-k="sev" data-alg-v="minor" class="ais-alg-btn py-1.5 px-2 rounded-lg font-bold border ${alg.sev === 'minor' ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 text-slate-700 border-slate-200'}">NIHSS ≤3 / ABCD2 ≥4</button>
+                    <button data-alg-k="sev" data-alg-v="mod" class="ais-alg-btn py-1.5 px-2 rounded-lg font-bold border ${alg.sev === 'mod' ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 text-slate-700 border-slate-200'}">NIHSS 4–5</button>
+                  </div>
+                </div>
+                <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-1.5">
+                  <div class="font-bold text-slate-800">3. สงสัย Atherosclerosis ≥50%</div>
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <button data-alg-k="athero" data-alg-v="true" class="ais-alg-btn py-1.5 px-2 rounded-lg font-bold border ${alg.athero ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 text-slate-700 border-slate-200'}">ใช่ (≥50%)</button>
+                    <button data-alg-k="athero" data-alg-v="false" class="ais-alg-btn py-1.5 px-2 rounded-lg font-bold border ${!alg.athero ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 text-slate-700 border-slate-200'}">ไม่ใช่ / ไม่พบ</button>
+                  </div>
+                </div>
+                <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-1.5">
+                  <div class="font-bold text-slate-800">4. ยีน CYP2C19 LOF Allele</div>
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <button data-alg-k="cyp" data-alg-v="no" class="ais-alg-btn py-1.5 px-2 rounded-lg font-bold border ${alg.cyp === 'no' ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 text-slate-700 border-slate-200'}">ไม่ตรวจ / ปกติ</button>
+                    <button data-alg-k="cyp" data-alg-v="yes" class="ais-alg-btn py-1.5 px-2 rounded-lg font-bold border ${alg.cyp === 'yes' ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 text-slate-700 border-slate-200'}">พบยีน LOF</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Algorithm Recommendation Output -->
+              <div class="rounded-xl border-2 ${algRes.boxClass} p-4 space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="font-extrabold text-sm sm:text-base text-slate-900">${algRes.title}</div>
+                  <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${algRes.corClass}">${algRes.cor}</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${algRes.detail}</p>
+                <p class="text-xs text-slate-600 italic">${algRes.note}</p>
+              </div>
+
+              <!-- ABCD2 Score Reference Strip -->
+              <div class="bg-white/90 rounded-xl border border-slate-200 p-3 text-xs text-slate-700">
+                <strong class="text-slate-900">เกณฑ์คะแนน ABCD² Score (0–7 คะแนน สำหรับ High-risk TIA ≥ 4):</strong>
+                <strong>A</strong>ge ≥60 ปี (1) • <strong>B</strong>P ≥140/90 (1) • <strong>C</strong>linical: แขนขาอ่อนแรงข้างเดียว (2) หรือพูดลำบากโดยไม่อ่อนแรง (1) • <strong>D</strong>uration ≥60 นาที (2) หรือ 10–59 นาที (1) • <strong>D</strong>iabetes (1)
+              </div>
+            </div>
+
+            <!-- DAPT Regimen Cards -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
               <div class="flex items-center gap-2.5">
                 <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
                   <i data-lucide="pill" class="w-5 h-5"></i>
                 </div>
                 <div>
-                  <h3 class="text-base sm:text-lg font-bold text-slate-900">สูตรยาต้านเกล็ดเลือดคู่ (DAPT) ในโรคหลอดเลือดสมอง</h3>
-                  <p class="text-xs text-slate-500">เปรียบเทียบ Clopidogrel, Aspirin (ASA), Ticagrelor และ Cilostazol ตามข้อบ่งชี้</p>
+                  <h3 class="text-base sm:text-lg font-bold text-slate-900">4. รายละเอียดสูตรยาต้านเกล็ดเลือดคู่ (DAPT) ตาม Trial</h3>
+                  <p class="text-xs text-slate-500">CHANCE/POINT, INSPIRES, CHANCE-2, THALES, SAMMPRIS 90 วัน และ CSPS.com (Cilostazol)</p>
                 </div>
               </div>
               <div class="flex flex-wrap gap-1.5" id="dapt-filters">
@@ -1107,10 +1541,58 @@
               `).join('')}
             </div>
           </section>
+          ` : ''}
+
+          ${showSec('trials') ? `
+          <!-- SECTION 5: 2026 LANDMARK TRIALS SUMMARY (TABLE 1) -->
+          <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center">
+                <i data-lucide="book-open" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900">5. สรุปงานวิจัยสำคัญที่กำหนดแนวทาง 2026 AHA/ASA AIS (Table 1)</h3>
+                <p class="text-xs text-slate-500">อ้างอิง Gonzalez &amp; Bushnell, Circulation 2026;154:2453–2462 และ Prabhakaran et al., Stroke 2026</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+              <div class="rounded-xl border border-blue-200 bg-blue-50/30 p-4 space-y-2">
+                <div class="font-extrabold text-blue-900 text-sm">IV Thrombolysis Trials</div>
+                <ul class="space-y-1.5 text-slate-700 leading-relaxed">
+                  <li><strong>NINDS / ECASS III:</strong> Alteplase ≤3 ชม. และ 3–4.5 ชม. (NCCT) เพิ่ม 90-day outcome</li>
+                  <li><strong>AcT / TRACE-2:</strong> Tenecteplase 0.25 mg/kg ≤4.5 ชม. Noninferior ต่อ Alteplase (Class 1 A)</li>
+                  <li><strong>PRISMS:</strong> NIHSS ≤5 Nondisabling ≤3 ชม. ไม่มีประโยชน์ (ยุติก่อนกำหนด)</li>
+                  <li><strong>WAKE-UP / EXTEND:</strong> DWI-FLAIR mismatch และ Perfusion 4.5–9 ชม. ได้ผลดี (Class 2a)</li>
+                  <li><strong>TRACE-III / OPTION (2026):</strong> TNK 4.5–24 ชม. (Perfusion) ใน LVO ไม่มี EVT และ Non-LVO (OPTION: mRS 0–1 43.6% vs 34.2%, RR 1.28)</li>
+                </ul>
+              </div>
+              <div class="rounded-xl border border-indigo-200 bg-indigo-50/30 p-4 space-y-2">
+                <div class="font-extrabold text-indigo-900 text-sm">Endovascular Thrombectomy (EVT)</div>
+                <ul class="space-y-1.5 text-slate-700 leading-relaxed">
+                  <li><strong>HERMES (5 trials):</strong> Anterior LVO ≤6 ชม. ประโยชน์สูงมากและขึ้นกับเวลาอย่างยิ่ง</li>
+                  <li><strong>DAWN / DEFUSE-3 / MR CLEAN-LATE / AURORA:</strong> EVT 6–24 ชม. (aCOR 1.67–2.54) ทั้งแบบ Perfusion และ NCCT+CTA</li>
+                  <li><strong>Large Core (6 trials) + ATLAS (Lancet 2026):</strong> ASPECTS 3–5 ≤24 ชม. และ 0–2 ≤6 ชม. ลดพิการและลดตาย (ยกเว้น Core ≥150 mL &gt;6 ชม.)</li>
+                  <li><strong>ATTENTION / BAOCHE:</strong> Basilar occlusion ≤24 ชม. เพิ่มผลลัพธ์ชัดเจน (Class 1 A)</li>
+                  <li><strong>DISTAL / ESCAPE-MeVO vs ORIENTAL-MeVO (2026):</strong> MeVO ทั่วไปไม่พบประโยชน์ แต่ ORIENTAL-MeVO พบประโยชน์ในกลุ่ม NIHSS ≥8 (58.6% vs 46.6%)</li>
+                </ul>
+              </div>
+              <div class="rounded-xl border border-emerald-200 bg-emerald-50/30 p-4 space-y-2">
+                <div class="font-extrabold text-emerald-900 text-sm">Imaging, Pediatric &amp; Medical</div>
+                <ul class="space-y-1.5 text-slate-700 leading-relaxed">
+                  <li><strong>CLEAR / STAR (n=12,199) &amp; NO-SELECT:</strong> การเลือกด้วย NCCT+CTA vs Perfusion ไม่ต่างกันด้าน Functional independence</li>
+                  <li><strong>CHOICE / CHOICE-2 (2026):</strong> Adjunctive IA lysis หลัง EVT ผลขัดแย้ง (CHOICE-2 เพิ่ม Mortality)</li>
+                  <li><strong>Save ChildS Pro / TIPS:</strong> ฐานข้อมูลหลักของ Pediatric EVT (Class 2a อายุ ≥6 ปี)</li>
+                  <li><strong>CHANCE / POINT / THALES / INSPIRES / CHANCE-2:</strong> ลดการตีบซ้ำใน Minor AIS/TIA ตาม NIHSS, เวลา และ CYP2C19</li>
+                  <li><strong>ELAN / OPTIMAS / TIMING:</strong> เริ่ม DOAC เร็ว 48 ชม.–4 วัน ใน AF ไม่ด้อยกว่าการรอช้า</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+          ` : ''}
         </div>
       `;
     }
-
     // =========================================================================
     // TAB 2: LEVEL OF EVIDENCE, COR & RISK/BENEFIT
     // =========================================================================
@@ -2699,6 +3181,28 @@
       document.querySelectorAll('.comorbid-filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.comorbidFilter = btn.dataset.comorbid;
+          renderApp();
+        });
+      });
+
+      // AIS 2026 tab events (Section filter, EVT pathway selector, Figure 2 DAPT algorithm)
+      document.querySelectorAll('.ais-sec-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.aisSection = btn.dataset.aisSec;
+          renderApp();
+        });
+      });
+      document.querySelectorAll('.ais-evt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.aisEvt = btn.dataset.aisEvt;
+          renderApp();
+        });
+      });
+      document.querySelectorAll('.ais-alg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.algK;
+          const v = btn.dataset.algV;
+          state.aisDaptAlg[k] = k === 'athero' ? (v === 'true') : v;
           renderApp();
         });
       });
