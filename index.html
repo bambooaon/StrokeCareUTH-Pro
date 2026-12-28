@@ -94,7 +94,7 @@
       </div>
 
       <!-- Always-Visible Single-View 8-Tab Grid (4x2 Mobile/iPad Portrait, 8x1 iPad Landscape/Desktop) -->
-      <nav id="main-tabs" class="mt-2 sm:mt-2.5 grid grid-cols-4 xl:grid-cols-8 gap-1 sm:gap-1.5" aria-label="หัวข้อคลินิก"></nav>
+      <nav id="main-tabs" class="mt-2 sm:mt-2.5 grid grid-cols-3 lg:grid-cols-9 gap-1 sm:gap-1.5" aria-label="หัวข้อคลินิก"></nav>
     </div>
   </header>
 
@@ -108,7 +108,7 @@
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
       <p class="flex items-center gap-1.5 justify-center">
         <i data-lucide="shield-check" class="w-4 h-4 text-blue-600"></i>
-        อ้างอิง: 2026 AHA/ASA Acute Ischemic Stroke Guideline, 2021 AHA/ASA Secondary Prevention, CHANCE/POINT/THALES/CSPS.com, 2025 DOAC Clinical Guidance
+        อ้างอิง: 2026 AHA/ASA AIS &amp; Spontaneous ICH Guidelines (Ziai et al.), 2021 Secondary Prevention, ENRICH, INTERACT3/4, TRIDENT, ELAN, SAMMPRIS, CSPS.com
       </p>
       <p class="text-slate-400">เพื่อช่วยตัดสินใจทางคลินิก — โปรดตรวจสอบร่วมกับบริบทผู้ป่วยและแนวทางโรงพยาบาล</p>
     </div>
@@ -162,11 +162,15 @@
       crcl: { age: 72, weight: 62, scr: 1.4, sex: 'M', childPugh: 'A' },
       ddi: { primary: 'apixaban', comed: 'phenytoin', search: '' },
       comorbidFilter: 'all',
-      mobileMenuOpen: false
+      mobileMenuOpen: false,
+      ichSection: 'all',
+      ichBp: { highSbp: false, lateOnset: false, largeVol: false, ckd: false },
+      ichRevDrug: 'vka_high'
     };
 
     const TABS = [
       { id: 'acute', shortLabel: 'Acute 4.5h', label: 'Acute 4.5h & DAPT', icon: 'zap', iconActive: 'text-blue-600', iconIdle: 'text-cyan-300' },
+      { id: 'ich', shortLabel: 'ICH 2026', label: 'ICH 2026 (เลือดออก)', icon: 'droplet', iconActive: 'text-rose-600', iconIdle: 'text-rose-300' },
       { id: 'evidence', shortLabel: 'COR / LOE', label: 'COR/LOE & Risk', icon: 'award', iconActive: 'text-emerald-600', iconIdle: 'text-emerald-300' },
       { id: 'emergency', shortLabel: 'ฉุกเฉิน/ผสมยา', label: 'ฉุกเฉิน & ผสมยา', icon: 'siren', iconActive: 'text-rose-600', iconIdle: 'text-rose-300' },
       { id: 'opd', shortLabel: 'OPD ปรับยา', label: 'OPD Case & ปรับยา', icon: 'stethoscope', iconActive: 'text-indigo-600', iconIdle: 'text-indigo-300' },
@@ -2126,12 +2130,459 @@
     }
 
     // =========================================================================
+    // TAB 9: 2026 AHA/ASA SPONTANEOUS INTRACEREBRAL HEMORRHAGE (ICH)
+    // =========================================================================
+    const ICH_REVERSAL_MAP = {
+      vka_high: {
+        title: 'Warfarin / VKA (INR ≥ 2.0)',
+        cor: 'Class I',
+        corClass: 'badge-cor1',
+        loe: 'LOE B-R / C-LD',
+        primary: '4-Factor PCC (4F-PCC) ขนาด 25–50 IU/kg IV (หรือ Fixed-dose 1,500 U) — แนะนำเหนือกว่า FFP (INCH Trial)',
+        adjunct: 'ให้ IV Vitamin K 10 mg ฉีดช้าๆ ทันทีหลังให้ 4F-PCC เพื่อป้องกัน Rebound INR เพิ่มขึ้นใน 12–24 ชม. (COR 1, LOE C-LD)',
+        timing: 'หยุดยาทันทีและเริ่ม Reversal ภายใน ≤ 60 นาที จาก ED arrival (อย่ารอผล INR หากประวัติชัดเจน; เป้าหมาย INR < 1.3–1.5)'
+      },
+      vka_mid: {
+        title: 'Warfarin / VKA (INR 1.3 – 1.9)',
+        cor: 'Class IIb',
+        corClass: 'badge-cor2b',
+        loe: 'LOE C-LD',
+        primary: 'พิจารณา 4F-PCC ขนาดต่ำ 10–20 IU/kg IV เพื่อลดความเสี่ยง VTE จาก PCC ขนาดสูงเกินจำเป็น',
+        adjunct: 'ร่วมกับ IV Vitamin K 5–10 mg',
+        timing: 'เริ่มเร็วที่สุดภายใน ≤ 60 นาที เพื่อลด Hematoma Expansion (HE)'
+      },
+      dabigatran: {
+        title: 'Dabigatran (Direct Thrombin Inhibitor)',
+        cor: 'Class IIa',
+        corClass: 'badge-cor2a',
+        loe: 'LOE B-NR',
+        primary: 'Idarucizumab (Praxbind) 5 g IV (แบ่งฉีด 2.5 g × 2 Boluses ติดกัน) — ยาต้านฤทธิ์จำเพาะอันดับแรก',
+        adjunct: 'หากกินยาภายใน 2 ชม. (สูงสุด 8 ชม.): พิจารณา Activated Charcoal (COR 2b) • หากไม่มี Idarucizumab: ใช้ 4F-PCC / aPCC (FEIBA 50 U/kg) และ/หรือ Hemodialysis (RRT) (COR 2b)',
+        timing: 'หยุดยาทันทีและให้ภายใน ≤ 60 นาที จาก ED arrival โดยไม่ต้องรอผล Diluted Thrombin Time'
+      },
+      fxa: {
+        title: 'Factor Xa Inhibitors (Apixaban, Rivaroxaban, Edoxaban)',
+        cor: 'Class IIb',
+        corClass: 'badge-cor2b',
+        loe: 'LOE B-NR',
+        primary: '4-Factor PCC (37.5–50 IU/kg IV) หรือ Activated PCC (aPCC) เพื่อช่วยการแข็งตัวของเลือด',
+        adjunct: 'หากกินยาภายใน 2–8 ชม.: พิจารณา Activated Charcoal (COR 2b) • หมายเหตุสำคัญ 2026: Andexanet alfa ถูกถอนออกจากตลาดสหรัฐฯ ใน ธ.ค. 2025 เนื่องจากเพิ่มความเสี่ยงลิ่มเลือดอุดตันและ Ischemic stroke (6.5% vs 1.5% ใน ANNEXA-I) จึงถูกตัดออกจากคำแนะนำ AHA 2026',
+        timing: 'หยุดยาทันทีและเริ่ม Reversal ภายใน ≤ 60 นาที จาก ED arrival ตามประวัติเวลากินยามื้อสุดท้ายและค่าไต'
+      },
+      heparin: {
+        title: 'Unfractionated Heparin (UFH) & LMWH (Enoxaparin)',
+        cor: 'Class IIa / IIb',
+        corClass: 'badge-cor2a',
+        loe: 'LOE C-LD',
+        primary: 'UFH: IV Protamine Sulfate (COR 2a) • LMWH: IV Protamine Sulfate (COR 2b — ต้านฤทธิ์ได้บางส่วน)',
+        adjunct: 'ห้ามฉีด Protamine เร็วเกิน 50 mg ใน 10 นาที (เสี่ยง Hypotension และ Bronchoconstriction); แนะนำแบ่งให้ขนาดย่อยซ้ำตามความเหมาะสม',
+        timing: 'หยุด Heparin ทันทีและคำนวณขนาด Protamine ตามเวลาที่ได้รับยามื้อล่าสุด'
+      },
+      antiplatelet: {
+        title: 'Antiplatelet-Related ICH (Aspirin / Clopidogrel / Ticagrelor)',
+        cor: 'Class III: Harm (ไม่ผ่าตัด)',
+        corClass: 'badge-cor3h',
+        loe: 'LOE B-R',
+        primary: 'ผู้ป่วยที่ไม่ได้วางแผนผ่าตัดฉุกเฉิน: ห้ามให้ Platelet Transfusion เด็ดขาด! (PATCH Trial พบเพิ่มความพิการ/ผลลัพธ์แย่ลง)',
+        adjunct: 'ข้อยกเว้น (COR 2b, LOE C-LD): หากกิน Aspirin และต้องผ่าตัดสมองฉุกเฉิน อาจพิจารณาให้ Platelet 1 U ก่อนผ่าตัด • Ticagrelor ไม่ถูกต้านฤทธิ์ด้วยเกล็ดเลือด • Desmopressin (DDAVP 0.3–0.4 µg/kg), rFVIIa และ TXA ประสิทธิภาพต่อ Functional outcome ยังไม่แน่นอน (COR 2b)',
+        timing: 'หยุดยาต้านเกล็ดเลือดทันทีและเน้นการคุมความดันโลหิตตาม Code ICH'
+      }
+    };
+
+    function renderIchTab() {
+      const bp = state.ichBp;
+      const anyRisk = bp.highSbp || bp.lateOnset || bp.largeVol || bp.ckd;
+      const rev = ICH_REVERSAL_MAP[state.ichRevDrug];
+      const sec = state.ichSection;
+      const show = (k) => sec === 'all' || sec === k;
+
+      return `
+        <div class="space-y-6">
+          <!-- 2026 AHA/ASA Spontaneous ICH Hero Banner -->
+          <div class="bg-gradient-to-r from-rose-700 via-red-700 to-slate-900 rounded-2xl p-5 text-white shadow-md">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-full mb-2">
+                  <i data-lucide="book-open" class="w-3.5 h-3.5"></i> 2026 AHA/ASA Spontaneous ICH Guideline (Ziai et al., Stroke 2026)
+                </div>
+                <h2 class="text-xl sm:text-2xl font-extrabold">Management of Spontaneous Intracerebral Hemorrhage (ICH)</h2>
+                <p class="text-xs sm:text-sm text-rose-100 mt-1">แทนที่แนวทางปี 2022 • อัปเดตใหญ่: Code ICH Bundle, Acute BP (INTERACT3/4), ตัด Andexanet alfa, MIS Lobar ICH (ENRICH — Class 1) และ TRIDENT Triple-Pill</p>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-center shrink-0">
+                <div class="bg-white/15 backdrop-blur rounded-xl px-3 py-2 border border-white/20">
+                  <div class="text-[10px] text-rose-100">Code ICH: CT / Reversal</div>
+                  <div class="text-sm sm:text-base font-extrabold">≤25m / ≤60m</div>
+                </div>
+                <div class="bg-white/15 backdrop-blur rounded-xl px-3 py-2 border border-white/20">
+                  <div class="text-[10px] text-rose-100">Acute SBP Target</div>
+                  <div class="text-sm sm:text-base font-extrabold">130–140 mmHg</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section Quick Filter Pills -->
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              ${[
+                ['all', 'แสดงครบทุกหมวด'],
+                ['bundle_bp', '1. Code ICH & Acute BP'],
+                ['reversal', '2. Reversal & Hemostasis'],
+                ['icu', '3. Neuro-ICU / ชัก / ICP'],
+                ['surgery', '4. การผ่าตัด (MIS/EVD)'],
+                ['prevention', '5. ป้องกันซ้ำ & ฟื้นฟู']
+              ].map(([k, lbl]) => `
+                <button data-ich-sec="${k}" class="ich-sec-btn px-3 py-1.5 min-h-[36px] rounded-xl text-xs font-bold border transition ${
+                  sec === k
+                    ? 'bg-white text-rose-900 border-white shadow-sm'
+                    : 'bg-white/10 text-white border-white/20 hover:bg-white/20'
+                }">${lbl}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- 1. CODE ICH BUNDLED CARE & ACUTE BP LOWERING -->
+          ${show('bundle_bp') ? `
+          <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center"><i data-lucide="timer" class="w-5 h-5"></i></span>
+                <div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900">1. Code ICH Bundled Care &amp; เกณฑ์เวลาคุณภาพ (Section 2.2)</h3>
+                  <p class="text-xs text-slate-500">INTERACT3 (n=7,036): Care Bundle ภายใน 6 ชม. ลด Poor outcome 14% (cOR 0.86) • COR 1, LOE B-R</p>
+                </div>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full badge-cor1">Bundle ≤6h: Class I, LOE B-R</span>
+            </div>
+
+            <!-- Time-based Metrics Strip -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center text-xs">
+              <div class="p-3 rounded-xl bg-blue-50 border border-blue-200">
+                <div class="text-[11px] font-semibold text-blue-700">Door-to-CT/MRI</div>
+                <div class="text-lg font-extrabold text-blue-900">≤ 25 นาที</div>
+                <div class="text-[10px] text-slate-500">COR 2a, C-EO</div>
+              </div>
+              <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+                <div class="text-[11px] font-semibold text-rose-700">Reversal ยาละลายฯ</div>
+                <div class="text-lg font-extrabold text-rose-900">≤ 60 นาที</div>
+                <div class="text-[10px] text-slate-500">COR 2a, C-LD</div>
+              </div>
+              <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+                <div class="text-[11px] font-semibold text-amber-800">First BP Drug</div>
+                <div class="text-lg font-extrabold text-amber-900">≤ 60 นาที</div>
+                <div class="text-[10px] text-slate-500">Target ใน ≤30m</div>
+              </div>
+              <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200">
+                <div class="text-[11px] font-semibold text-indigo-700">Neurosurg Consult</div>
+                <div class="text-lg font-extrabold text-indigo-900">≤ 60 นาที</div>
+                <div class="text-[10px] text-slate-500">Vol ≥20mL / IVH</div>
+              </div>
+              <div class="col-span-2 sm:col-span-1 p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                <div class="text-[11px] font-semibold text-emerald-700">ED-to-ICU Transfer</div>
+                <div class="text-lg font-extrabold text-emerald-900">≤ 3 ชั่วโมง</div>
+                <div class="text-[10px] text-slate-500">COR 2a, C-LD</div>
+              </div>
+            </div>
+
+            <!-- Interactive Acute BP Lowering Triage (Figure 2 of 2026 Guideline) -->
+            <div class="rounded-2xl border-2 border-amber-300 bg-amber-50/40 p-4 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="font-extrabold text-amber-950 text-sm sm:text-base flex items-center gap-2">
+                  <i data-lucide="gauge" class="w-4 h-4 text-amber-600"></i> เครื่องมือประเมินความเร็วในการลดความดันฉุกเฉิน (Figure 2 — Section 4.1)
+                </h4>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full badge-cor1">SBP 140–220: Class I, LOE A</span>
+              </div>
+              <p class="text-xs text-slate-700">ติ๊กเลือกปัจจัยที่มีในผู้ป่วย (Prognostic Variables) เพื่อดูความเร็วในการปรับลด SBP:</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs">
+                ${[
+                  ['highSbp', 'SBP แรกรับ > 220 mmHg'],
+                  ['lateOnset', 'ระยะเวลา > 6 ชม. จาก Onset'],
+                  ['largeVol', 'Hematoma Volume > 30 mL'],
+                  ['ckd', 'มีโรคไตเรื้อรัง (CKD)']
+                ].map(([k, lbl]) => `
+                  <label class="flex items-center gap-2.5 p-3 rounded-xl border-2 cursor-pointer transition ${
+                    bp[k] ? 'bg-amber-100 border-amber-500 text-amber-950 font-bold' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                  }">
+                    <input type="checkbox" data-ich-bp="${k}" ${bp[k] ? 'checked' : ''} class="ich-bp-check w-4 h-4 accent-amber-600 shrink-0" />
+                    <span>${lbl}</span>
+                  </label>
+                `).join('')}
+              </div>
+
+              <div class="rounded-xl p-4 border-2 ${anyRisk ? 'bg-amber-100/80 border-amber-400 text-amber-950' : 'bg-emerald-50 border-emerald-400 text-emerald-950'}">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                  <div class="font-extrabold text-sm sm:text-base">
+                    ${anyRisk
+                      ? '⚠️ พบปัจจัยเสี่ยง ≥ 1 ข้อ → ลดความดันแบบค่อยเป็นค่อยไป (> 1 ชั่วโมง)'
+                      : '✅ ไม่พบปัจจัยเสี่ยง (SBP 140–220, ≤6h, <30 mL) → ลดความดันเร็ว (< 1 ชั่วโมง / 30–60 นาที)'}
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-white border border-black/10">Target SBP: 130–140 mmHg</span>
+                </div>
+                <p class="text-xs leading-relaxed">
+                  ${anyRisk
+                    ? '<strong>คำแนะนำ (COR 2a, LOE B-NR/C-LD):</strong> ค่อยๆ ปรับลด SBP ลงสู่เป้าหมาย <strong>130–140 mmHg</strong> ในช่วงเวลานานกว่า 1 ชม. หรือลดระยะแรก <strong>&lt; 30%</strong> (เช่น 160–180 mmHg ในรายที่ SBP &gt;220) เพื่อป้องกัน <strong>AKI</strong> และ Cerebral hypoperfusion (ATACH-II)'
+                    : '<strong>คำแนะนำ (COR 1, LOE A):</strong> ลด SBP ลงสู่ <strong>130–140 mmHg ภายใน 30–60 นาที</strong> (ขอบล่าง <strong>130 mmHg</strong> เป็นจุดหยุดปรับเพิ่มยา) เพื่อลด Hematoma expansion, ความพิการ และการเสียชีวิต • หลีกเลี่ยง BP แกว่งตัวสูงและห้ามใช้ Venous vasodilators ที่เพิ่ม ICP'}
+                </p>
+              </div>
+            </div>
+
+            <!-- Prehospital & Etiology Pearls -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-950">
+                <div class="font-extrabold mb-1">🚑 Prehospital (INTERACT4 / RACECAT — Section 2.1)</div>
+                <p>• <strong>Undifferentiated Stroke (ยังไม่รู้ว่าตีบ/แตก):</strong> <strong>ห้ามลด BP เข้มงวดบนรถพยาบาล</strong> (COR 3: No Benefit, LOE B-R — ทำร้ายผู้ป่วย Ischemic stroke)<br/>• <strong>Nonurban Diagnosed ICH:</strong> ไม่ควร Bypass รพ.ใกล้เคียงที่มีระบบส่งต่อดีไปยังศูนย์ Thrombectomy (COR 3: No Benefit)</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-950">
+                <div class="font-extrabold mb-1">🧠 Diagnostic Etiology &amp; ARIA-H (Section 3.1.3)</div>
+                <p>• <strong>CTA ± CTV (COR 1):</strong> Lobar ICH อายุ &lt;70 ปี, Deep/Posterior fossa อายุ &lt;45 ปี หรือ 45–70 ปีที่ไม่มี HTN<br/>• <strong>Anti-Amyloid mAbs (Lecanemab/Aducanumab):</strong> แนะนำทำ <strong>MRI GRE/SWI</strong> เพื่อตรวจ <strong>ARIA-H</strong> (COR 2a, LOE C-LD)</p>
+              </div>
+            </div>
+          </section>
+          ` : ''}
+
+          <!-- 2. HEMOSTASIS & COAGULOPATHY REVERSAL -->
+          ${show('reversal') ? `
+          <section class="bg-white rounded-2xl border-2 border-rose-300 shadow-sm p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-rose-600 text-white flex items-center justify-center"><i data-lucide="shield-plus" class="w-5 h-5"></i></span>
+                <div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900">2. การต้านฤทธิ์ยาต้านการแข็งตัวของเลือดและเกล็ดเลือด (Figure 3 — Section 4.2)</h3>
+                  <p class="text-xs text-slate-500">หยุดยาทันทีและเริ่ม Reversal ภายใน <strong>≤ 60 นาที</strong> จาก ED arrival • เลือกชนิดยาที่ผู้ป่วยรับประทาน:</p>
+                </div>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full badge-cor1">DTT ≤ 60m: COR 2a</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+              ${[
+                ['vka_high', 'Warfarin (INR ≥2)'],
+                ['vka_mid', 'Warfarin (INR 1.3–1.9)'],
+                ['dabigatran', 'Dabigatran'],
+                ['fxa', 'Factor Xa (Apix/Riva/Edox)'],
+                ['heparin', 'UFH / LMWH'],
+                ['antiplatelet', 'Antiplatelets']
+              ].map(([k, lbl]) => `
+                <button data-ich-rev="${k}" class="ich-rev-btn px-2.5 py-2.5 min-h-[44px] rounded-xl text-xs font-bold border-2 transition text-center leading-tight ${
+                  state.ichRevDrug === k
+                    ? 'bg-rose-600 text-white border-rose-600 shadow-sm'
+                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-rose-50'
+                }">${lbl}</button>
+              `).join('')}
+            </div>
+
+            <div class="rounded-2xl border-2 border-rose-200 bg-rose-50/40 p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">${rev.title}</h4>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${rev.corClass}">${rev.cor}</span>
+                  <span class="text-xs font-semibold text-slate-500">${rev.loe}</span>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+                <div class="bg-white rounded-xl p-3.5 border border-rose-200">
+                  <div class="font-extrabold text-rose-800 mb-1">ยาต้านฤทธิ์หลัก (Primary Reversal)</div>
+                  <p class="text-slate-800 font-semibold">${rev.primary}</p>
+                </div>
+                <div class="bg-white rounded-xl p-3.5 border border-slate-200">
+                  <div class="font-extrabold text-slate-900 mb-1">ยาเสริม &amp; ข้อควรระวังสำคัญ</div>
+                  <p class="text-slate-700">${rev.adjunct}</p>
+                </div>
+                <div class="bg-white rounded-xl p-3.5 border border-blue-200">
+                  <div class="font-extrabold text-blue-900 mb-1">เวลาและแนวทางบริหาร</div>
+                  <p class="text-slate-700">${rev.timing}</p>
+                </div>
+              </div>
+            </div>
+          </section>
+          ` : ''}
+
+          <!-- 3. NEUROINTENSIVE CARE, COMPLICATIONS, SEIZURES & ICP -->
+          ${show('icu') ? `
+          <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+            <div class="flex items-center gap-2.5 pb-3 border-b border-slate-100">
+              <span class="w-9 h-9 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center"><i data-lucide="activity" class="w-5 h-5"></i></span>
+              <div>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900">3. Neuro-ICU, ภาวะแทรกซ้อน, อาการชัก &amp; ICP (Sections 4.3 – 4.5)</h3>
+                <p class="text-xs text-slate-500">อัปเดตหลักฐานใหม่ 2026: PROPHY-VAP, TRAIN, INTREPID, SETPOINT2, PEACH &amp; 2HELPS2B</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+              <!-- Medical Complications -->
+              <div class="rounded-xl border border-blue-200 bg-blue-50/30 p-4 space-y-2">
+                <h4 class="font-extrabold text-blue-950 flex items-center gap-1.5"><i data-lucide="hospital" class="w-4 h-4 text-blue-600"></i> การป้องกันภาวะแทรกซ้อนในหอผู้ป่วย</h4>
+                <ul class="space-y-1.5 text-slate-700 list-disc pl-4">
+                  <li><strong>Stroke Unit / Neuro-ICU</strong> &amp; <strong>Dysphagia screening</strong> ก่อนรับประทานทางปาก (<span class="font-bold text-emerald-700">COR 1</span>)</li>
+                  <li><strong>PROPHY-VAP (NEW):</strong> ผู้ป่วยใส่ท่อช่วยหายใจคาดว่า &gt;48 ชม. → <strong>Ceftriaxone 2 g IV single dose ภายใน 12 ชม.</strong> ลด Early VAP (<span class="font-bold text-amber-800">COR 2b, B-NR</span>)</li>
+                  <li><strong>TRAIN Trial (NEW):</strong> ผู้ป่วยซีด (ไม่มี active bleeding) → ให้ RBC เป้าหมาย <strong>Hb ≥ 9 g/dL</strong> (<span class="font-bold text-amber-800">COR 2b, B-NR</span>)</li>
+                  <li><strong>น้ำตาลในเลือด:</strong> ป้องกัน/แก้ Hypoglycemia &lt;40–60 mg/dL (<span class="font-bold text-emerald-700">COR 1</span>); รักษา Hyperglycemia &gt;180–200 mg/dL (<span class="font-bold text-blue-700">COR 2a</span>)</li>
+                  <li><strong class="text-rose-700">ไม่แนะนำ (COR 3: No Benefit):</strong> Early tracheostomy ≤5 วัน (SETPOINT2) และ Surface cooling device ป้องกันไข้ (INTREPID)</li>
+                </ul>
+              </div>
+
+              <!-- VTE Prophylaxis -->
+              <div class="rounded-xl border border-teal-200 bg-teal-50/30 p-4 space-y-2">
+                <h4 class="font-extrabold text-teal-950 flex items-center gap-1.5"><i data-lucide="shield-check" class="w-4 h-4 text-teal-600"></i> การป้องกันและรักษา VTE (DVT / PE)</h4>
+                <ul class="space-y-1.5 text-slate-700 list-disc pl-4">
+                  <li><strong>IPC (Intermittent Pneumatic Compression):</strong> เริ่มตั้งแต่วันแรกที่วินิจฉัยในผู้ป่วยที่เดินไม่ได้ (<span class="font-bold text-emerald-700">COR 1, B-R</span>)</li>
+                  <li><strong>Low-dose UFH / LMWH Prophylaxis:</strong> พิจารณาเริ่มที่ <strong>24–48 ชม.</strong> หลังเลือดหยุดเพื่อลด PE (<span class="font-bold text-blue-700">COR 2a / 2b</span>)</li>
+                  <li><strong class="text-rose-700">Graduated Compression Stockings เดี่ยว:</strong> ไม่มีประโยชน์ (<span class="font-bold text-rose-700">COR 3: No Benefit</span>)</li>
+                  <li><strong>หากเกิด Proximal DVT / PE:</strong> ใช้ Retrievable IVC filter ชั่วคราว (<span class="font-bold text-blue-700">COR 2a</span>) และชะลอ Therapeutic UFH/LMWH อย่างน้อย <strong>1–2 สัปดาห์</strong> (ปรับแบบ Stepwise escalation — COR 2b)</li>
+                </ul>
+              </div>
+
+              <!-- Seizures & ASMs -->
+              <div class="rounded-xl border border-purple-200 bg-purple-50/30 p-4 space-y-2">
+                <h4 class="font-extrabold text-purple-950 flex items-center gap-1.5"><i data-lucide="zap-off" class="w-4 h-4 text-purple-600"></i> อาการชักและยากันชัก (Section 4.4 — PEACH / 2HELPS2B)</h4>
+                <ul class="space-y-1.5 text-slate-700 list-disc pl-4">
+                  <li><strong>ชักทางคลินิก หรือ Electrographic Seizure:</strong> ให้ <strong>ASM ทันที</strong> (<span class="font-bold text-emerald-700">COR 1</span>)</li>
+                  <li><strong>Continuous EEG:</strong> แนะนำในผู้ป่วยซึม/ระดับความรู้สึกตัวแปรปรวนโดยไม่ทราบสาเหตุ (<span class="font-bold text-blue-700">COR 2a</span>)</li>
+                  <li><strong>NEW 2026 (COR 2b, C-LD):</strong> พิจารณา Prophylactic ASM ระยะสั้น (7 วัน) เฉพาะรายที่มี <strong>High-risk EEG patterns</strong> หรือ <strong>2HELPS2B ≥ 1</strong> (หากใช้ <strong>Levetiracetam</strong> ในผู้ป่วยวิกฤต CrCl &gt;30 อาจต้องให้ <strong>750–1,000 mg BID</strong> จาก Augmented renal clearance)</li>
+                  <li><strong class="text-rose-700">ไม่มีชักและไม่มี High-risk EEG:</strong> <strong>ห้ามให้ Prophylactic ASM</strong> (<span class="font-bold text-rose-700">COR 3: No Benefit, B-R</span>)</li>
+                </ul>
+              </div>
+
+              <!-- ICP & Hyperosmolar Therapy -->
+              <div class="rounded-xl border border-indigo-200 bg-indigo-50/30 p-4 space-y-2">
+                <h4 class="font-extrabold text-indigo-950 flex items-center gap-1.5"><i data-lucide="brain-circuit" class="w-4 h-4 text-indigo-600"></i> ความดันในกะโหลกศีรษะสูง (ICP) &amp; Hyperosmolar (Section 4.5)</h4>
+                <ul class="space-y-1.5 text-slate-700 list-disc pl-4">
+                  <li><strong>Hydrocephalus + ซึมลง:</strong> ใส่สายระบายน้ำในโพรงสมอง (<strong>EVD</strong>) เพื่อลดอัตราการตาย (<span class="font-bold text-emerald-700">COR 1, B-NR</span>)</li>
+                  <li><strong>Bolus Hyperosmolar Therapy (Mannitol / Hypertonic Saline):</strong> พิจารณาเพื่อลด ICP ชั่วคราว (<span class="font-bold text-amber-800">COR 2b, C-LD</span>; HTS มีแนวโน้มลด ICP ดีกว่า และระวัง Mannitol ในผู้ป่วย AKI)</li>
+                  <li><strong>Prophylactic Hyperosmolar Therapy:</strong> ประสิทธิภาพยังไม่ชัดเจน (<span class="font-bold text-amber-800">COR 2b, B-NR</span>)</li>
+                  <li><strong class="text-rose-700">Corticosteroids (Dexamethasone):</strong> <strong>ห้ามใช้รักษา ICP สูงใน ICH</strong> (<span class="font-bold text-rose-700">COR 3: No Benefit, B-R</span>)</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+          ` : ''}
+
+          <!-- 4. SURGICAL INTERVENTIONS & GOALS OF CARE -->
+          ${show('surgery') ? `
+          <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center"><i data-lucide="scissors" class="w-5 h-5"></i></span>
+                <div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900">4. การผ่าตัดรักษา ICH / IVH &amp; Goals of Care (Sections 5 – 6)</h3>
+                  <p class="text-xs text-slate-500">จุดเปลี่ยนสำคัญปี 2026: <strong>ENRICH Trial</strong> ยกระดับ MIS / Stereotactic Craniotomy ใน Lobar ICH เป็น <strong>Class I</strong></p>
+                </div>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full badge-cor1">Lobar MIS: NEW Class I, B-R</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+              <div class="rounded-xl border-2 border-emerald-300 bg-emerald-50/40 p-4 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-extrabold text-emerald-950">Lobar Supratentorial ICH (ENRICH Trial)</h4>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold badge-cor1">COR 1, B-R</span>
+                </div>
+                <p class="text-slate-700"><strong>เกณฑ์ครบทุกข้อ:</strong> Lobar ICH <strong>30–80 mL</strong>, mRS เดิม 0–1, <strong>GCS 5–14</strong>, อายุ <strong>&lt; 80 ปี</strong></p>
+                <p class="text-slate-800 font-semibold">• แนะนำ <strong>Minimally Invasive Evacuation (MIS) ภายใน 24–48 ชม.</strong> หรือ <strong>Stereotactic-guided Craniotomy ภายใน 24 ชม.</strong> → เพิ่ม Functional outcome ชัดเจน (ENRICH: mRS 0–3 ที่ 180 วัน 50.3% vs 41.0%)</p>
+                <p class="text-xs text-slate-600">• <strong>Deep ICH (Basal ganglia/Thalamus):</strong> MIS/Craniotomy ต่อ Functional outcome ยังไม่แน่นอน (<strong>COR 2b</strong>); แต่ MIS 30–80 mL ช่วยลดอัตราตายได้ (<strong>COR 2a, B-R</strong>)</p>
+              </div>
+
+              <div class="rounded-xl border-2 border-blue-300 bg-blue-50/40 p-4 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-extrabold text-blue-950">Posterior Fossa / Cerebellar ICH &amp; IVH</h4>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold badge-cor1">COR 1, B-NR</span>
+                </div>
+                <p class="text-slate-800 font-semibold">• <strong>Cerebellar ICH:</strong> ผ่าตัดเอาเลือดออกฉุกเฉิน (± EVD) เมื่ออาการแย่ลง, กดก้านสมอง, Hydrocephalus, หรือ <strong>ขนาด ≥ 15 mL</strong> เพื่อลดอัตราตาย (หลีกเลี่ยงการใส่ EVD เดี่ยวหาก Basal cisterns ถูกกด)</p>
+                <p class="text-slate-700">• <strong>IVH (CLEAR III):</strong> Large IVH + ซึมลง → <strong>EVD (COR 1)</strong>; หาก ICH &lt;30 mL + GCS &gt;3 → <strong>EVD + Intraventricular Thrombolytic ภายใน 72 ชม.</strong> ลดอัตราตาย (<strong>COR 2a, B-R</strong>; ภายใน 48 ชม. อาจเพิ่ม functional outcome COR 2b)</p>
+              </div>
+
+              <div class="rounded-xl border border-amber-200 bg-amber-50/40 p-4 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-extrabold text-amber-950">Decompressive Craniectomy (CARICH / SWITCH)</h4>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold badge-cor2b">COR 2b</span>
+                </div>
+                <p class="text-slate-700">• การทำ DC เสริมในผู้ป่วยที่ผ่าตัด Craniotomy เอาเลือดออกอยู่แล้ว (30–80 mL, GCS ≥5) ไม่ได้ประโยชน์เพิ่มเติม (CARICH — COR 2b)</p>
+                <p class="text-slate-700">• Deep ICH 30–100 mL, อายุ &lt;75 ปี, GCS 8–13, NIHSS 10–30: อาจพิจารณา DC ภายใน 72 ชม. เพื่อลดอัตราตาย (SWITCH — COR 2b)</p>
+              </div>
+
+              <div class="rounded-xl border border-slate-300 bg-slate-50 p-4 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-extrabold text-slate-900">Prognosis &amp; การจำกัดการรักษา (Section 6)</h4>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold badge-cor2a">COR 2a / 3</span>
+                </div>
+                <p class="text-slate-700">• <strong>ชะลอคำสั่ง DNAR ใหม่หรือการหยุดการรักษาอย่างน้อย 48 ชั่วโมง</strong> ในรายที่ไม่มีเอกสารจำกัดการรักษาเดิม (COR 2a, B-NR) เพื่อป้องกัน Self-fulfilling prophecy</p>
+                <p class="text-rose-800 font-semibold">• <strong>ห้ามใช้ Baseline ICH Score เพียงอย่างเดียว</strong> ในการตัดสินใจจำกัดการรักษา (<strong>COR 3: No Benefit</strong>); DNAR ใช้เฉพาะ CPR เท่านั้น ห้ามนำไปลดการรักษามาตรฐานอื่น (<strong>COR 3: Harm</strong>)</p>
+              </div>
+            </div>
+          </section>
+          ` : ''}
+
+          <!-- 5. SECONDARY PREVENTION & REHABILITATION -->
+          ${show('prevention') ? `
+          <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center"><i data-lucide="shield-check" class="w-5 h-5"></i></span>
+                <div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900">5. การป้องกันซ้ำระยะยาว &amp; การฟื้นฟูหลัง ICH (Sections 7 – 8)</h3>
+                  <p class="text-xs text-slate-500">คำนึงถึงทั้งความเสี่ยง <strong>Recurrent ICH</strong> และ <strong>Ischemic Stroke / MACE</strong> (TRIDENT, RESTART, PRESTIGE-AF)</p>
+                </div>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full badge-cor1">TRIDENT Triple-Pill: COR 1</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+              <!-- Secondary BP Control (TRIDENT) -->
+              <div class="rounded-xl border-2 border-emerald-300 bg-emerald-50/40 p-4 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-extrabold text-emerald-950">คุมความดันระยะยาว — TRIDENT Trial (NEW 2026!)</h4>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold badge-cor1">COR 1, B-R</span>
+                </div>
+                <p class="text-slate-800 font-semibold">• ในผู้ป่วย ICH ที่มี SBP 130–160 mmHg: แนะนำเพิ่มยา <strong>Single-pill low-dose combination ("Triple-Pill")</strong> เพื่อลด SBP ให้ <strong>&lt; 130 mmHg</strong> (TRIDENT ลด Recurrent ICH 60%, Recurrent Stroke 49%, MACE 43%)</p>
+                <p class="text-slate-700">• เป้าหมายระยะยาว: <strong>BP &lt; 130/80 mmHg</strong> (COR 2a, B-NR) ร่วมกับ <strong>ลดเกลือ / Salt substitute</strong> (COR 1, B-R) และงดแอลกอฮอล์ (COR 2a)</p>
+              </div>
+
+              <!-- Resuming Antithrombotics -->
+              <div class="rounded-xl border border-amber-300 bg-amber-50/40 p-4 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-extrabold text-amber-950">การกลับมาเริ่ม Antithrombotics หลัง ICH (Section 8.1.3)</h4>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold badge-cor2b">COR 2a / 2b</span>
+                </div>
+                <ul class="space-y-1 text-slate-700 list-disc pl-4">
+                  <li><strong>Mechanical Valve / LVAD:</strong> พิจารณาเริ่ม Anticoagulant เร็ว <strong>6–14 วัน</strong> หลัง ICH (<span class="font-bold text-blue-800">COR 2a, C-LD</span>)</li>
+                  <li><strong>Antiplatelet (RESTART / E-start):</strong> หากมีข้อบ่งชี้ เริ่มได้ค่อนข้างปลอดภัยเพื่อป้องกัน MACE (<span class="font-bold text-amber-800">COR 2b, B-R</span>)</li>
+                  <li><strong>NVAF + ICH (PRESTIGE-AF):</strong> DOAC ลด Ischemic stroke (0.8% vs 8.6%/ปี) แต่เพิ่ม Recurrent ICH (5.0% vs 0.8%/ปี) — <strong>Net benefit ยังไม่แน่นอน (COR 2b, B-R)</strong> ระวังสูงใน Lobar ICH / Probable CAA (ENRICH-AF หยุดรับกลุ่ม CAA); LAA Closure (<span class="font-bold text-amber-800">COR 2b</span>)</li>
+                </ul>
+              </div>
+
+              <!-- Other Meds & Risk Stratification -->
+              <div class="rounded-xl border border-rose-200 bg-rose-50/30 p-4 space-y-1.5">
+                <h4 class="font-extrabold text-rose-950">ยาอื่นที่ต้องระวัง &amp; ปัจจัยเสี่ยง ICH ซ้ำ vs MACE</h4>
+                <ul class="space-y-1 text-slate-700 list-disc pl-4">
+                  <li><strong class="text-rose-700">NSAIDs ระยะยาว:</strong> <strong>ห้ามใช้ประจำ</strong> เพราะเพิ่มความเสี่ยง ICH ซ้ำ (<span class="font-bold text-rose-700">COR 3: Harm, B-NR</span>)</li>
+                  <li><strong>Statin:</strong> ชั่งน้ำหนักความเสี่ยง ASCVD เทียบ Recurrent ICH (<span class="font-bold text-amber-800">COR 2b, B-NR</span>; รอผล SATURN trial)</li>
+                  <li><strong>เสี่ยง ICH ซ้ำสูง (CAA):</strong> Lobar ICH, Finger-like projections/cSAH บน CT, Lobar microbleeds, <strong>Disseminated cortical superficial siderosis</strong> (HR 4.69), APOE ε2/ε4</li>
+                  <li><strong>เสี่ยง Ischemic/MACE สูง:</strong> Deep (nonlobar) ICH, AF, DM, HTN, CKD, เคยเป็น Ischemic stroke/CAD</li>
+                </ul>
+              </div>
+
+              <!-- Rehabilitation & Neurobehavioral -->
+              <div class="rounded-xl border border-indigo-200 bg-indigo-50/30 p-4 space-y-1.5">
+                <h4 class="font-extrabold text-indigo-950">การฟื้นฟูสมรรถภาพ &amp; ภาวะซึมเศร้า (Section 7)</h4>
+                <ul class="space-y-1 text-slate-700 list-disc pl-4">
+                  <li><strong>Multidisciplinary Rehab &amp; Early Supported Discharge (ESD):</strong> <span class="font-bold text-emerald-700">COR 1, LOE A</span> • เริ่มฟื้นฟูช่วง <strong>24–48 ชม.</strong> (COR 2b)</li>
+                  <li><strong class="text-rose-700">ห้ามทำ Intensive Mobilization ใน 24 ชม.แรก (AVERT):</strong> ลดโอกาสฟื้นตัวดี (<span class="font-bold text-rose-700">COR 3: Harm, B-R</span>)</li>
+                  <li><strong>คัดกรองซึมเศร้า &amp; ความจำ (PHQ-9 / MoCA):</strong> <span class="font-bold text-emerald-700">COR 1</span> • <strong class="text-rose-700">ห้ามให้ Fluoxetine</strong> เพื่อกระตุ้นการฟื้นตัวในผู้ที่ไม่ได้เป็นซึมเศร้า (<span class="font-bold text-rose-700">COR 3: No Benefit, B-R</span>)</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // =========================================================================
     // MAIN RENDER & EVENT BINDING
     // =========================================================================
     function renderApp() {
       renderTabs();
       const root = document.getElementById('app-content');
       if (state.activeTab === 'acute') root.innerHTML = renderAcuteTab();
+      else if (state.activeTab === 'ich') root.innerHTML = renderIchTab();
       else if (state.activeTab === 'evidence') root.innerHTML = renderEvidenceTab();
       else if (state.activeTab === 'emergency') root.innerHTML = renderEmergencyTab();
       else if (state.activeTab === 'opd') root.innerHTML = renderOpdTab();
@@ -2248,6 +2699,26 @@
       document.querySelectorAll('.comorbid-filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.comorbidFilter = btn.dataset.comorbid;
+          renderApp();
+        });
+      });
+
+      // ICH 2026 tab events
+      document.querySelectorAll('.ich-sec-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.ichSection = btn.dataset.ichSec;
+          renderApp();
+        });
+      });
+      document.querySelectorAll('.ich-bp-check').forEach(chk => {
+        chk.addEventListener('change', () => {
+          state.ichBp[chk.dataset.ichBp] = chk.checked;
+          renderApp();
+        });
+      });
+      document.querySelectorAll('.ich-rev-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.ichRevDrug = btn.dataset.ichRev;
           renderApp();
         });
       });
